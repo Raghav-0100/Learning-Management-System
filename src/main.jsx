@@ -1,14 +1,14 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import React from "react";
+import ReactDOM from "react-dom";
+import App from "./App";
 import { BrowserRouter } from "react-router-dom";
 
-import './components/Footer.css'
-import App from './App.jsx'
-
-createRoot(document.getElementById('root')).render(
+ReactDOM.render(
   <BrowserRouter>
-  <StrictMode>
-    <App />
-  </StrictMode>
-</BrowserRouter>
-)
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  </BrowserRouter>,
+  document.getElementById("root")
+);
+
