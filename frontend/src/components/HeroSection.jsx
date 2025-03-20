@@ -1,0 +1,55 @@
+import React from 'react';
+import { Container, Paper, Typography, Box } from '@mui/material';
+import { styled } from '@mui/material/styles';
+
+const HeroWrapper = styled(Box)(({ theme }) => ({
+  backgroundImage: 'url(https://s.udemycdn.com/browse_components/billboard/fallback_banner_image_udlite.jpg)',
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundRepeat: 'no-repeat',
+  width: '1340 px',
+  minHeight: '400px', 
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  position: 'relative',
+  paddingBottom:'30px',
+}));
+
+const HeroSection = () => {
+  return (
+    <div>
+      <HeroWrapper>
+        <Container>
+          <Paper
+            sx={{
+              maxWidth: 300,
+              maxHeight: 200,
+              p: 4,
+              backgroundColor: 'white',
+              boxShadow: '0 2px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.08)',
+            }}
+          >
+            <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1.5rem' }}>
+              Learning that gets you
+            </Typography>
+            <Typography variant="h6" sx={{ color: '#1c1d1f', mb: 3, fontWeight: 'normal' }}>
+            Expand your horizons with learning that’s worldwide from ₹499.
+            </Typography>
+          </Paper>
+        </Container>
+      </HeroWrapper>
+      
+      <Box sx={{ textAlign: "center", mt: 4, mb: 4 }}>
+        <Typography variant="h4" sx={{ fontWeight: "bold", color: "#1c1d1f" }}>
+          All the skills you need in one place
+        </Typography>
+        <Typography variant="h6" sx={{ color: "#4a4a4a", mt: 1 }}>
+          From critical skills to technical topics, LMS supports your professional development.
+        </Typography>
+      </Box>
+    </div>
+  );
+};
+
+export default HeroSection;

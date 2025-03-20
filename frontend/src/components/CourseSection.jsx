@@ -1,0 +1,170 @@
+import React, { useState } from "react";
+import {
+  Container,
+  Typography,
+  Tabs,
+  Tab,
+  Paper,
+  Button,
+  Box,
+  MobileStepper,
+  IconButton,
+  Grid,
+} from "@mui/material";
+import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
+import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
+import SwipeableViews from "react-swipeable-views";
+import CourseCard from "./CourseCard.jsx";
+
+const courseCategories = {
+  Python: [
+    {
+      id: 1,
+      title: "100 Days of Code: Python",
+      instructor: "Dr. Angela Yu",
+      rating: 4.7,
+      ratingCount: 241563,
+      price: 84.99,
+      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
+    },
+  ],
+  Excel: [
+    {
+      id: 1,
+      title: "The Complete Excel Bootcamp",
+      instructor: "Dr. Angela Yu",
+      rating: 4.8,
+      ratingCount: 185634,
+      price: 89.99,
+      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
+    },
+  ],
+  "Web Development": [
+    {
+      id: 1,
+      title: "The Complete Web Dev Bootcamp",
+      instructor: "Dr. Angela Yu",
+      rating: 4.8,
+      ratingCount: 185634,
+      price: 89.99,
+      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
+    },
+  ],
+  JavaScript: [
+    {
+      id: 1,
+      title: "The Complete JavaScript Bootcamp",
+      instructor: "Dr. Angela Yu",
+      rating: 4.8,
+      ratingCount: 185634,
+      price: 89.99,
+      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
+    },
+  ],
+  "Data Science": [
+    {
+      id: 1,
+      title: "The Complete Data Science Bootcamp",
+      instructor: "Dr. Angela Yu",
+      rating: 4.8,
+      ratingCount: 185634,
+      price: 89.99,
+      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
+    },
+  ],
+  "AWS Certification": [
+    {
+      id: 1,
+      title: "The Complete AWS Bootcamp",
+      instructor: "Dr. Angela Yu",
+      rating: 4.8,
+      ratingCount: 185634,
+      price: 89.99,
+      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
+    },
+  ],
+  Drawing: [
+    {
+      id: 1,
+      title: "The Complete Drawing Bootcamp",
+      instructor: "Dr. Angela Yu",
+      rating: 4.8,
+      ratingCount: 185634,
+      price: 89.99,
+      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
+    },
+  ],
+};
+
+const CourseSection = () => {
+  const [category, setCategory] = useState("Python");
+  const [activeStep, setActiveStep] = useState(0);
+
+  const handleNext = () => {
+    if (activeStep < courseCategories[category].length - 1) {
+      setActiveStep((prevStep) => prevStep + 1);
+    }
+  };
+
+  const handleBack = () => {
+    if (activeStep > 0) {
+      setActiveStep((prevStep) => prevStep - 1);
+    }
+  };
+
+  return (
+    <Container sx={{ mt: 8 }}>
+      <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
+        A broad selection of courses
+      </Typography>
+      <Tabs
+        value={category}
+        onChange={(e, newValue) => {
+          setCategory(newValue);
+          setActiveStep(0); 
+        }}
+        sx={{ mb: 4 }}
+      >
+        {Object.keys(courseCategories).map((course, index) => (
+          <Tab key={index} label={course} value={course} />
+        ))}
+      </Tabs>
+
+      <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
+        <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
+          Explore {category} Courses
+        </Typography>
+
+        <Box sx={{ position: "relative", mt: 3 }}>
+          <SwipeableViews index={activeStep} onChangeIndex={setActiveStep} enableMouseEvents>
+            {courseCategories[category].map((course) => (
+              <Grid item xs={12} sm={6} md={3} key={course.id}>
+                <CourseCard course={course} />
+              </Grid>
+            ))}
+          </SwipeableViews>
+
+          <MobileStepper
+            variant="dots"
+            steps={courseCategories[category].length}
+            position="static"
+            activeStep={activeStep}
+            sx={{ mt: 2, display: "flex", justifyContent: "center", alignItems: "center" }}
+            nextButton={
+              <IconButton onClick={handleNext} disabled={activeStep === courseCategories[category].length - 1}>
+                <KeyboardArrowRight />
+              </IconButton>
+            }
+            backButton={
+              <IconButton onClick={handleBack} disabled={activeStep === 0}>
+                <KeyboardArrowLeft />
+              </IconButton>
+            }
+          />
+        </Box>
+      </Paper>
+    </Container>
+  );
+};
+
+export default CourseSection;
