@@ -3,6 +3,7 @@ import Footer from "./Footer.jsx";
 import Companies from './Companies.jsx';
 import Courses from './CourseSection.jsx'
 import Navbar from './Navbar.jsx';
+import HeroSection from './HeroSection.jsx';
 
 
 
@@ -10,7 +11,8 @@ export default function Home() {
   
     return (
       <div>
-    <Navbar/>
+       <Navbar/>
+<HeroSection/>
    <Courses/>
    <Companies/>
    <Footer/>

@@ -205,7 +205,7 @@ function Navbar() {
       </Container>
     </AppBar>
     
-    <div style={{ width: "100%", maxWidth: "1340px", margin: "auto", overflow: "hidden" }}>
+    {/* <div style={{ width: "100%", maxWidth: "1340px", margin: "auto", overflow: "hidden" }}>
       <SwipeableViews enableMouseEvents>
         {banners.map((banner) => (
           <div
@@ -227,15 +227,8 @@ function Navbar() {
           </div>
         ))}
       </SwipeableViews>
-    </div>
-<Box sx={{ textAlign: "center", mt: 4, mb: 4 }}>
-  <Typography variant="h4" sx={{ fontWeight: "bold", color: "#1c1d1f" }}>
-    All the skills you need in one place
-  </Typography>
-  <Typography variant="h6" sx={{ color: "#4a4a4a", mt: 1 }}>
-    From critical skills to technical topics, LMS supports your professional development.
-  </Typography>
-</Box>
+    </div> */}
+
 </div>
 </div>
 
