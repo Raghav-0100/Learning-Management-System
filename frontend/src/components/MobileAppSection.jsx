@@ -3,7 +3,8 @@ import {Box,Container,Grid,Typography} from '@mui/material';
 
 const MobileAppSection =()=> {
   return (
-    <Box sx={{py:8}}>
+
+    <Box sx={{py:8,backgroundColor: 'grey'}}>
       <Container>
         <Grid container spacing={6} alignItems="center">
            <Grid item xs={12} md={6}>
@@ -29,6 +30,7 @@ const MobileAppSection =()=> {
          </Grid>
       </Container>
     </Box>
+
   )
 }
 

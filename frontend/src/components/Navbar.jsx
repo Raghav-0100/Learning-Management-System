@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Link } from 'react-router-dom';
 import { styled, alpha } from '@mui/material/styles';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
@@ -20,6 +21,12 @@ import SwipeableViews from "react-swipeable-views";
 import Badge, { badgeClasses } from '@mui/material/Badge';
 import Stack from '@mui/material/Stack';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
+import UdemyBusiness from './NavbarLinks/UdemyBusiness.jsx';
+import Courses from './NavbarLinks/Courses.jsx';
+import Explore from './NavbarLinks/Explore.jsx';
+import PlansPricing from './NavbarLinks/PlansPricing.jsx';
+import TeachOnUdemy from './NavbarLinks/TeachOnUdemy.jsx';
+
 
 const banners = [
     { id: 1, image: "https://s.udemycdn.com/browse_components/billboard/fallback_banner_image_udlite.jpg" },
@@ -28,7 +35,7 @@ const banners = [
   ];
   
 
-  
+
   const Search = styled('div')(({ theme }) => ({
     position: 'relative',
     borderRadius: theme.shape.borderRadius,
@@ -80,8 +87,17 @@ const banners = [
     right: -6px;
   }
 `;
-  
-  const pages = ['Explore', 'Plans & Pricing', 'Courses','Teach on Udemy','Udemy Business'];
+
+
+const pages = [
+  { name: 'Explore', path: '/explore' },
+  { name: 'Courses', path: '/courses' },
+  { name: 'Plans & Pricing', path: '/plans-pricing' },
+  { name: 'TeachOnUdemy', path: '/teach-on-udemy' },
+  { name: 'UdemyBusiness', path: '/udemy-business' },
+];
+
+//  const pages=['Explore','Plans & Pricing','Courses','TeachOnUdemy','UdemyBusiness'];
 
 function Navbar() {
 
@@ -97,9 +113,10 @@ function Navbar() {
     };
   
     const handleCloseNavMenu = () => {
-      setAnchorElNav(null);
+      console.log('Menu closed');
+     // setAnchorElNav(null);
     };
-  
+
     const handleCloseUserMenu = () => {
       setAnchorElUser(null);
     };
@@ -115,7 +132,6 @@ function Navbar() {
   return (
    <div> 
         <div>
-       {/* <AppBar position="static"> */}
        <AppBar position="static" sx={{ backgroundColor: 'white'}}>
   <Container maxWidth="xl">
     <Toolbar disableGutters>
@@ -172,7 +188,7 @@ function Navbar() {
             >
               {pages.map((page) => (
                 <MenuItem key={page} onClick={handleCloseNavMenu}>
-                  <Typography sx={{ textAlign: 'center' }}>{page}</Typography>
+                  <Typography sx={{ textAlign: 'center' }}>{page.name}</Typography>
                 </MenuItem>
               ))}
             </Menu>
@@ -197,19 +213,22 @@ function Navbar() {
             
             LMS
           </Typography>
-          <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-            {pages.map((page) => (
-            <Button
-            key={page}
-            onClick={handleCloseNavMenu}
-            sx={{ my: 2, color: 'black', display: 'block', textTransform: 'none' }}
-          >
-            {page}
-          </Button>
-          
-            ))}
-            
-          </Box>
+<Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
+  {pages.map((page) => (
+    <Link
+      key={page.name}
+      to={page.path} 
+      style={{ textDecoration: 'none' }}
+    >
+      <Button
+        onClick={handleCloseNavMenu}
+        sx={{ my: 2, color: 'black', display: 'block', textTransform: 'none' }}
+      >
+        {page.name}
+      </Button>
+    </Link>
+  ))}
+</Box>
           <Search>
         <SearchIconWrapper>
           <SearchIcon />

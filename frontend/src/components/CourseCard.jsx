@@ -12,6 +12,7 @@ import {
 } from '@mui/material';
 
 
+
 const CourseCard = ({ course }) => {
   return (
     <Card sx={{ maxWidth: 280, height: '100%', display: 'flex', flexDirection: 'column' }}>
