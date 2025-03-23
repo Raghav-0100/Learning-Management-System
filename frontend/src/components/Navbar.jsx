@@ -26,6 +26,8 @@ import Courses from './NavbarLinks/Courses.jsx';
 import Explore from './NavbarLinks/Explore.jsx';
 import PlansPricing from './NavbarLinks/PlansPricing.jsx';
 import TeachOnUdemy from './NavbarLinks/TeachOnUdemy.jsx';
+import Logout from './Logout.jsx';
+import Signup from './Signup.jsx';
 
 
 const banners = [
@@ -97,7 +99,10 @@ const pages = [
   { name: 'UdemyBusiness', path: '/udemy-business' },
 ];
 
-//  const pages=['Explore','Plans & Pricing','Courses','TeachOnUdemy','UdemyBusiness'];
+
+const settings = [{name:'Profile', path:'/Profile'},
+  {name:'Account',path:'/Account'},
+  {name:'Dashboard',path:'/Dashboard'}];
 
 function Navbar() {
 
@@ -246,7 +251,8 @@ function Navbar() {
       <Stack direction="row" spacing={2}>
       <Button
   variant="outlined"
-  href="#outlined-buttons"
+   component={Link}
+  to="/Logout"
   sx={{
     color: "black",     
     backgroundColor: "white" ,
@@ -255,19 +261,64 @@ function Navbar() {
 >
   Log in
 </Button>
+
 <Button
   variant="outlined"
-  href="#outlined-buttons"
+  component={Link}
+  to="/Signup"
   sx={{
-    color: "black",  
-    backgroundColor: "#6d28d2", 
-    paddingleft:'10px'
+    color: "black",
+    backgroundColor: "#6d28d2",
+    paddingleft: '10px'
   }}
 >
   Sign up
 </Button>
-    </Stack>
 
+
+<Box sx={{ flexGrow: 0 }}>
+  <Tooltip title="Open settings">
+    <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+      <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
+    </IconButton>
+  </Tooltip>
+  <Menu
+    sx={{ mt: '45px' }}
+    id="menu-appbar"
+    anchorEl={anchorElUser}
+    anchorOrigin={{
+      vertical: 'top',
+      horizontal: 'right',
+    }}
+    keepMounted
+    transformOrigin={{
+      vertical: 'top',
+      horizontal: 'right',
+    }}
+    open={Boolean(anchorElUser)}
+    onClose={handleCloseUserMenu}
+  >
+    {settings.map((setting) => (
+      <MenuItem key={setting.name} onClick={handleCloseUserMenu}>
+        <Link
+          to={setting.path}
+          style={{
+            textDecoration: 'none',
+            color: 'inherit',
+            width: '100%',
+            display: 'block',
+            textAlign: 'center',
+          }}
+        >
+          <Typography>{setting.name}</Typography>
+        </Link>
+      </MenuItem>
+    ))}
+  </Menu>
+</Box>
+
+
+    </Stack>
         </Toolbar>
       </Container>
     </AppBar>

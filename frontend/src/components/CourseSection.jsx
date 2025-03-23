@@ -27,6 +27,24 @@ const courseCategories = {
       price: 84.99,
       image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
     },
+    {
+      id: 2,
+      title: "100 Days of Code: Python",
+      instructor: "Dr. Angela Yu",
+      rating: 4.7,
+      ratingCount: 241563,
+      price: 84.99,
+      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
+    },
+    {
+      id: 3,
+      title: "100 Days of Code: Python",
+      instructor: "Dr. Angela Yu",
+      rating: 4.7,
+      ratingCount: 241563,
+      price: 84.99,
+      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
+    },
   ],
   Excel: [
     {
@@ -112,6 +130,18 @@ const CourseSection = () => {
     }
   };
 
+  
+const chunkCourses = (courses, size) => {
+  const chunks = [];
+  for (let i = 0; i < courses.length; i += size) {
+    chunks.push(courses.slice(i, i + size));
+  }
+  return chunks;
+};
+
+const courseChunks = chunkCourses(courseCategories[category], 4);
+
+
   return (
     <Container sx={{ mt: 8 }}>
       <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
@@ -137,16 +167,21 @@ const CourseSection = () => {
 
         <Box sx={{ position: "relative", mt: 3 }}>
           <SwipeableViews index={activeStep} onChangeIndex={setActiveStep} enableMouseEvents>
-            {courseCategories[category].map((course) => (
-              <Grid item xs={12} sm={6} md={3} key={course.id}>
-                <CourseCard course={course} />
-              </Grid>
-            ))}
+          {courseChunks.map((chunk, index) => (
+  <Grid container spacing={2} key={index}>
+    {chunk.map((course) => (
+      <Grid item xs={12} sm={6} md={3} key={course.id}>
+        <CourseCard course={course} />
+      </Grid>
+    ))}
+  </Grid>
+))}
+
           </SwipeableViews>
 
           <MobileStepper
             variant="dots"
-            steps={courseCategories[category].length}
+            steps={courseChunks.length}
             position="static"
             activeStep={activeStep}
             sx={{ mt: 2, display: "flex", justifyContent: "center", alignItems: "center" }}
