@@ -7,7 +7,7 @@ import TeachOnUdemy from './components/NavbarLinks/TeachOnUdemy.jsx';
 import UdemyBusiness from './components/NavbarLinks/UdemyBusiness.jsx';
 import Navbar from './components/Navbar';
 import Profile from './components/Profile';
-import Logout from './components/Logout.jsx';
+import Login from './components/Login.jsx';
 import Signup from './components/Signup.jsx';
 
 
@@ -21,7 +21,7 @@ const App = () => (
       <Route path="/teach-on-udemy" element={<TeachOnUdemy />} /> 
       <Route path="/udemy-business" element={<UdemyBusiness />} />  
       <Route path="/Profile" element={<Profile />} />
-      <Route path="/Logout" element={<Logout />} />
+      <Route path="/Login" element={<Login/>} />
       <Route path="/Signup" element={<Signup />} />
     </Routes>
 );

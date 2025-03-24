@@ -26,7 +26,7 @@ import Courses from './NavbarLinks/Courses.jsx';
 import Explore from './NavbarLinks/Explore.jsx';
 import PlansPricing from './NavbarLinks/PlansPricing.jsx';
 import TeachOnUdemy from './NavbarLinks/TeachOnUdemy.jsx';
-import Logout from './Logout.jsx';
+import Login from './Login.jsx';
 import Signup from './Signup.jsx';
 
 
@@ -156,6 +156,7 @@ function Navbar() {
           textDecoration: 'none',
         }}
       >
+      
         <img
           src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy-inverted.svg"
           alt="Udemy logo"
@@ -244,15 +245,15 @@ function Navbar() {
          />
        </Search>
        <IconButton>
-      <ShoppingCartIcon fontSize="small" paddingLeft="10px" />
-      <CartBadge badgeContent={2} color="primary" overlap="circular" />
+      <ShoppingCartIcon fontSize="small" paddingLeft="10px" padding="20px" />
+      <CartBadge badgeContent={2} color="primary" overlap="circular" paddingLeft="10px" paddingRight="10px"  />
       </IconButton>
 
       <Stack direction="row" spacing={2}>
       <Button
   variant="outlined"
    component={Link}
-  to="/Logout"
+  to="/Login"
   sx={{
     color: "black",     
     backgroundColor: "white" ,
