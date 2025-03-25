@@ -246,7 +246,7 @@ function Navbar() {
        </Search>
        <IconButton>
       <ShoppingCartIcon fontSize="small" paddingLeft="10px" padding="20px" />
-      <CartBadge badgeContent={2} color="primary" overlap="circular" paddingLeft="10px" paddingRight="10px"  />
+      <CartBadge  color="primary" overlap="circular" paddingLeft="1px" paddingRight="1px"  />
       </IconButton>
 
       <Stack direction="row" spacing={2}>
@@ -257,7 +257,9 @@ function Navbar() {
   sx={{
     color: "black",     
     backgroundColor: "white" ,
-    paddingleft:'50px'
+    paddingleft:'50px',
+    marginleft:'50px',
+    margin:'50px'
   }}
 >
   Log in

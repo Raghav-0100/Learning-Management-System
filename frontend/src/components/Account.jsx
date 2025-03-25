@@ -9,6 +9,8 @@ import {
   Snackbar,
   Alert,
 } from "@mui/material";
+import EditIcon from '@mui/icons-material/Edit';
+import InputAdornment from "@mui/material/InputAdornment";
 
 
 function Account() {
@@ -39,36 +41,53 @@ function Account() {
 
     <Box sx={{ flexGrow: 1 }}>
 
-                    <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
+                    <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold", ml:33 }}>
                       Account
                     </Typography>
-                    <Typography variant="h8" gutterBottom>
-                    Edit your account settings & change your password here.
-                    </Typography>
+                      <Typography variant="body1" sx={{ color: '#666', ml:12,mb:2 }}>
+                          Edit your account settings & change your password here.
+                       </Typography>
+    <TextField
+    fullWidth
+      label="Email"
+      name="email"
+      id="outlined-size-small"
+      defaultValue="Small"
+      size="small"
+      value={profile.email}
+      onChange={handleInputChange}
+      sx={{ mb: 2 }}
+      InputProps={{
+        endAdornment: (
+          <InputAdornment position="end">
+            <EditIcon />
+          </InputAdornment>
+        ),
+      }}
+    />
                     <TextField
                       fullWidth
-                      label="Email"
-                      name="email"
-                      value={profile.email}
-                      onChange={handleInputChange}
-                      sx={{ mb: 2 }}
-                    />
-                    <TextField
-                      fullWidth
-                      label="password"
+                      label="Enter current password"
                       name="password"
+                      id="outlined-size-small"
+                      defaultValue="Small"
+                      size="small"
                       value={profile.password}
                       onChange={handleInputChange}
                       sx={{ mb: 2 }}
                     />
                     <TextField
                       fullWidth
-                      label="newpassword"
+                      label="Enter new password"
                       name="newpassword"
+                      id="outlined-size-small"
+                      defaultValue="Small"
+                      size="small"
                       value={profile.newpassword}
                       onChange={handleInputChange}
                       sx={{ mb: 2 }}
                     />
+                      
                     <Button variant="contained" onClick={handleSaveChanges} sx={{backgroundColor: "#6d28d2"}}>
                       Change Password
                     </Button>
