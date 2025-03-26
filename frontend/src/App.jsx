@@ -9,7 +9,8 @@ import Navbar from './components/Navbar';
 import Profile from './components/Profile';
 import Login from './components/Login.jsx';
 import Signup from './components/Signup.jsx';
-
+import Shoppincart from './components/Shoppincart.jsx';
+import MyLearning from './components/MyLearning.jsx';
 
 
 const App = () => (
@@ -23,7 +24,9 @@ const App = () => (
       <Route path="/Profile" element={<Profile />} />
       <Route path="/Login" element={<Login/>} />
       <Route path="/Signup" element={<Signup />} />
-    </Routes>
+      <Route path="/Cart" element={<Shoppincart/>}/>
+      <Route path="/MyLearning" element={<MyLearning/>}/>
+    </Routes >
 );
 
 export default App;

@@ -28,6 +28,8 @@ import PlansPricing from './NavbarLinks/PlansPricing.jsx';
 import TeachOnUdemy from './NavbarLinks/TeachOnUdemy.jsx';
 import Login from './Login.jsx';
 import Signup from './Signup.jsx';
+import Cart from "./Shoppincart.jsx";
+import Mylearning from "./MyLearning.jsx"; 
 
 
 const banners = [
@@ -97,12 +99,15 @@ const pages = [
   { name: 'Plans & Pricing', path: '/plans-pricing' },
   { name: 'TeachOnUdemy', path: '/teach-on-udemy' },
   { name: 'UdemyBusiness', path: '/udemy-business' },
+  {name:'My learning' , path: '/Mylearning'}
 ];
 
 
 const settings = [{name:'Profile', path:'/Profile'},
   {name:'Account',path:'/Account'},
   {name:'Dashboard',path:'/Dashboard'}];
+
+
 
 function Navbar() {
 
@@ -145,7 +150,7 @@ function Navbar() {
         variant="h6"
         noWrap
         component="a"
-        href="#app-bar-with-responsive-menu"
+        href="/"
         sx={{
           mr: 2,
           display: { xs: 'none', md: 'flex' },
@@ -241,13 +246,15 @@ function Navbar() {
         </SearchIconWrapper>
         <StyledInputBase
           placeholder="Search for anything…"
+          label="Search for anything"
           inputProps={{ 'aria-label': 'search' }}
          />
        </Search>
-       <IconButton>
-      <ShoppingCartIcon fontSize="small" paddingLeft="10px" padding="20px" />
-      <CartBadge  color="primary" overlap="circular" paddingLeft="1px" paddingRight="1px"  />
-      </IconButton>
+<IconButton component={Link} to="/Cart">
+  <ShoppingCartIcon fontSize="small" />
+  <CartBadge color="primary" overlap="circular" style={{ paddingLeft: "1px", paddingRight: "1px" }} />
+</IconButton>
+
 
       <Stack direction="row" spacing={2}>
       <Button

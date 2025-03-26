@@ -89,9 +89,9 @@ const Profile = () => {
   return (
     <div>
       <Navbar/>
-     {/* <Box sx={{ p: 6, display: "flex", justifyContent: "center", mt: 2 }}> */}
-      <Box sx={{ p: 6, display: "flex", justifyContent: "center", mt: 2, width: "100%" }}>
 
+      <Box sx={{ p: 6, display: "flex", justifyContent: "center", mt: 2, width: "100%" }}>
+      
         <Paper
           elevation={3}
           sx={{
@@ -104,11 +104,11 @@ const Profile = () => {
             gap: 4,
           }}
         >
-          <Box sx={{ flexShrink: 0, textAlign: "center" }}>
+          <Box sx={{ flexShrink: 0, textAlign: "center"}}>
             <Avatar
               alt={profile.name || "User"}
               src="https://www.pngmart.com/files/23/Profile-PNG-Photo.png"
-              sx={{ width: 120, height: 120, margin: "0 auto", mb: 2 }}
+              sx={{ width: 80, height: 80, margin: "0 auto", mb: 2 }}
             />
             <Typography variant="h5" sx={{ fontWeight: "bold" }}>
               {profile.name || "Username"}
