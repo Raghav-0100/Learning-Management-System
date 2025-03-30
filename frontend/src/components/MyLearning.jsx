@@ -1,92 +1,58 @@
-import React from 'react'
-import { Typography,Box,Tab,Tabs } from '@mui/material'
-import Navbar from './Navbar'
-import Footer from './Footer'
-import PropTypes from 'prop-types';
-
-
-function CustomTabPanel(props) {
-    const { children, value, index, ...other } = props;
-  
-    return (
-      <div
-        role="tabpanel"
-        hidden={value !== index}
-        id={`simple-tabpanel-${index}`}
-        aria-labelledby={`simple-tab-${index}`}
-        {...other}
-      >
-        {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
-      </div>
-    );
-  }
-  
-  CustomTabPanel.propTypes = {
-    children: PropTypes.node,
-    index: PropTypes.number.isRequired,
-    value: PropTypes.number.isRequired,
-  };
-  
-  function a11yProps(index) {
-    return {
-      id: `simple-tab-${index}`,
-      'aria-controls': `simple-tabpanel-${index}`,
-    };
-  }
+import React from "react";
+import { Typography, Box, Tab, Tabs } from "@mui/material";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
+import AllCourses from "./AllCourses";
+import MyLists from "./MyLists";
+import Wishlist from "./Wishlist";
+import Certifications from "./Certifications";
+import Archived from "./Archived";
+import Learningtools from "./Learningtools";
 
 function MyLearning() {
-    const [value, setValue] = React.useState(0);
+    const [value, setValue] = React.useState(0); 
 
     const handleChange = (event, newValue) => {
-      setValue(newValue);
+        setValue(newValue);
     };
 
-    
-  return (
-    <div>
-     <Navbar/>
-     <Box sx={{ mr: 10, mb: 10, background: "black", width: '100%' }}>
-<Box  sx={{mb:2}}>
-  <Typography variant="h4" sx={{ fontWeight: "bold", ml: 7, color: "white" }}>
-    My Learning
-  </Typography>
+    return (
+        <div>
+            <Navbar />
+            <Box sx={{ background: "#1c1c1c", color: "white", p: 3 }}>
+                <Typography variant="h4" sx={{ fontWeight: "bold", mb: 2 }}>
+                    My Learning
+                </Typography>
 
-  <Box sx={{ borderBottom: 1, borderColor: 'divider', fontWeight: "bold", color: "white", ml:5 }}>
-    <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-      <Tab label="All Courses" {...a11yProps(0)} sx={{ color: "white", fontWeight: "bold" }} />
-      <Tab label="My Lists" {...a11yProps(1)} sx={{ color: "white", fontWeight: "bold" }} />
-      <Tab label="Wishlist" {...a11yProps(2)} sx={{ color: "white", fontWeight: "bold" }} />
-      <Tab label="Certifications" {...a11yProps(3)} sx={{ color: "white", fontWeight: "bold" }} />
-      <Tab label="Archived" {...a11yProps(4)} sx={{ color: "white", fontWeight: "bold" }} />
-      <Tab label="Learning Tools" {...a11yProps(5)} sx={{ color: "white", fontWeight: "bold" }} />
-    </Tabs>
-  </Box>
+                {/* Tabs Navigation */}
+                <Tabs
+                    value={value}
+                    onChange={handleChange}
+                    sx={{ mb: 2 }}
+                    TabIndicatorProps={{ sx: { backgroundColor: "white" } }}
+                >
+                    <Tab label="All Courses" sx={{ color: "white", textTransform: "none" }} />
+                    <Tab label="My Lists" sx={{ color: "white", textTransform: "none" }} />
+                    <Tab label="Wishlist" sx={{ color: "white", textTransform: "none" }} />
+                    <Tab label="Certifications" sx={{ color: "white", textTransform: "none" }} />
+                    <Tab label="Archived" sx={{ color: "white", textTransform: "none" }} />
+                    <Tab label="Learning tools" sx={{ color: "white", textTransform: "none" }} />
+                </Tabs>
+            </Box>
 
-  <CustomTabPanel value={value} index={0}>
-    Item One
-  </CustomTabPanel>
-  <CustomTabPanel value={value} index={1}>
-    Item Two
-  </CustomTabPanel>
-  <CustomTabPanel value={value} index={2}>
-    Item Three
-  </CustomTabPanel>
-  <CustomTabPanel value={value} index={3}>
-    Item Four
-  </CustomTabPanel>
-  <CustomTabPanel value={value} index={4}>
-    Item Five
-  </CustomTabPanel>
-  <CustomTabPanel value={value} index={5}>
-    Item Six
-  </CustomTabPanel>
-</Box>
-</Box>
-            <Footer/>
-    </div>
-  )
+            {/* Rendering Content Based on Tab Selection */}
+            <Box sx={{ minHeight: "60vh" }}>
+                {value === 0 && <AllCourses />}
+                {value === 1 && <MyLists />}
+                {value === 2 && <Wishlist />}
+                {value === 3 && <Certifications />}
+                {value === 4 && <Archived />}
+                {value === 5 && <Learningtools />}
+            </Box>
+
+            <Footer />
+        </div>
+    );
 }
 
-export default MyLearning
-
-
+export default MyLearning;

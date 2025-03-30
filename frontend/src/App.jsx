@@ -11,6 +11,9 @@ import Login from './components/Login.jsx';
 import Signup from './components/Signup.jsx';
 import Shoppincart from './components/Shoppincart.jsx';
 import MyLearning from './components/MyLearning.jsx';
+import Course from './components/NavbarLinks/Course.jsx';
+import GotoCourse from './components/NavbarLinks/GotoCourse.jsx';
+
 
 
 const App = () => (
@@ -26,6 +29,8 @@ const App = () => (
       <Route path="/Signup" element={<Signup />} />
       <Route path="/Cart" element={<Shoppincart/>}/>
       <Route path="/MyLearning" element={<MyLearning/>}/>
+      <Route path="/course/:id" element={<Course />} />
+      <Route path="/gotocourse" element={<GotoCourse />} />
     </Routes >
 );
 
