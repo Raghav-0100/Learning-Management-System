@@ -192,7 +192,7 @@ function Courses() {
           Explore {category} Courses
         </Typography>
 
-        <Box sx={{ position: "relative", mt: 3 }}>
+        <Box sx={{ position: "relative", mt: 3,fontFamily:'inter san seriff' }}>
           <SwipeableViews index={activeStep} onChangeIndex={setActiveStep} enableMouseEvents>
           {courseChunks.map((chunk, index) => (
   <Grid container spacing={2} key={index}>

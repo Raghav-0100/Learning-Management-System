@@ -48,17 +48,16 @@ function Photo() {
         border: '1px solid #ddd',
         borderRadius: '8px',
         backgroundColor: '#f8f9fa',
+          fontFamily: 'Inter, sans-serif'
       }}
     >
-      <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#333' }}>
+      <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#333',  fontFamily: 'Inter, sans-serif' }}>
         Photo
       </Typography>
-      <Typography variant="body1" sx={{ color: '#666' }}>
+      <Typography variant="body1" sx={{ color: '#666' ,  fontFamily: 'Inter, sans-serif'}}>
         Add a nice photo of yourself for your profile.
       </Typography>
 
-  
-      {/* Image Preview Box */}
       <Box
         sx={{
           width: '100%',
@@ -71,6 +70,7 @@ function Photo() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+            fontFamily: 'Inter, sans-serif'
         }}
       >
         {previewImage ? (
@@ -86,13 +86,13 @@ function Photo() {
         )}
       </Box>
     
-      {/* File Name and Buttons */}
           <Box
         sx={{
           display: 'flex',
           alignItems: 'center',
           gap: 2,
           width: '100%',
+            fontFamily: 'Inter, sans-serif'
         }}
       >
         <TextField

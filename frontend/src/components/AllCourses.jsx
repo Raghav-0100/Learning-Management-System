@@ -3,16 +3,16 @@ import { Typography, Box, Grid, Card, CardMedia, Button, TextField } from "@mui/
 
 function AllCourses() {
     return (
-        <Box sx={{ background: "#FFFFFF", color: "black", p: 4 }}> {/* Changed background to white */}
-            {/* Filters & Search */}
+        <Box sx={{ background: "#FFFFFF", color: "black", p: 4 ,fontFamily:"Inter,san-serif"}}> 
+
             <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
-                <Button variant="outlined" sx={{ color: "#6d28d2", borderColor: "#6d28d2", mr: 2 }}>
+                <Button variant="outlined" sx={{ color: "#6d28d2", borderColor: "#6d28d2", mr: 2 ,fontFamily:"Inter,san-serif"}}>
                     Recently Accessed
                 </Button>
-                <Button variant="outlined" sx={{ color: "#6d28d2", borderColor: "#6d28d2", mr: 2 }}>
+                <Button variant="outlined" sx={{ color: "#6d28d2", borderColor: "#6d28d2", mr: 2,fontFamily:"Inter,san-serif"}}>
                     Categories
                 </Button>
-                <Button variant="outlined" sx={{ color: "#6d28d2", borderColor: "#6d28d2", mr: 2 }}>
+                <Button variant="outlined" sx={{ color: "#6d28d2", borderColor: "#6d28d2", mr: 2,fontFamily:"Inter,san-serif" }}>
                     Progress
                 </Button>
                 <TextField
@@ -23,11 +23,11 @@ function AllCourses() {
                 />
             </Box>
 
-            {/* Course Thumbnails */}
+     
             <Grid container spacing={3}>
                 {[1, 2, 3, 4].map((course, index) => (
                     <Grid item xs={12} sm={6} md={3} key={index}>
-                        <Card sx={{ background: "#F9F9F9" }}> {/* Light gray background */}
+                        <Card sx={{ background: "#F9F9F9" }}> 
                             <CardMedia
                                 component="img"
                                 height="150"

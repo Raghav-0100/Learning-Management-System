@@ -9,10 +9,11 @@ import {
 } from '@mui/material';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import {Link} from "react-router-dom";
 
 function Login() {
   const [Login, setLogin] = useState({
-    identifier:'',
+    identifier: '',
     password: '',
   });
 
@@ -28,73 +29,112 @@ function Login() {
   };
 
   return (
-    <div>
-    <Navbar />
+    <div style={{ fontFamily: 'Inter, sans-serif' }}>
+      <Navbar />
 
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '3rem', gap: '3rem' , marginBottom:'2rem'}}>
-      <img
-        alt="Signup Illustration"
-        src="https://frontends.udemycdn.com/components/auth/desktop-illustration-x1.webp"
+      <div
         style={{
-          width: '350px',
-          height: 'auto',
-          objectFit: 'cover',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          marginTop: '3rem',
+          gap: '3rem',
+          marginBottom: '2rem',
+          fontFamily: 'Inter, sans-serif',
         }}
-      />
-
-      <Paper elevation={3} style={{ padding: '2rem', width: '400px', textAlign: 'center' }}>
-        <Typography variant="h5" gutterBottom>
-          Login with email
-        </Typography>
-
-        <TextField
-          fullWidth
-          label="Either Username or Email"
-          name="identifier"
-          value={Login.identifier}
-          onChange={handleChange}
-          style={{ marginBottom: '1rem' }}
-        />
-        <TextField
-          fullWidth
-          label="Password"
-          name="password"
-          value={Login.password}
-          onChange={handleChange}
-          style={{ marginBottom: '1rem' }}
+      >
+        <img
+          alt="Signup Illustration"
+          src="https://frontends.udemycdn.com/components/auth/desktop-illustration-x1.webp"
+          style={{
+            width: '350px',
+            height: 'auto',
+            objectFit: 'cover',
+          }}
         />
 
-        <Button variant="contained" onClick={handleSave}
-        sx={{
-          color: "black",
-          backgroundColor: "#6d28d2",
-          paddingleft: '10px',
-          fontWeight: "bold" 
-        }}>
-          Login
-        </Button>
-      </Paper>
+        <Paper
+          elevation={3}
+          sx={{
+            padding: '2rem',
+            width: '400px',
+            textAlign: 'center',
+            fontFamily: 'Inter, sans-serif',
+          }}
+        >
+          <Typography
+            variant="h5"
+            gutterBottom
+            sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold' }}
+          >
+            Log in to continue your
+          </Typography>
+
+          <Typography
+            variant="h5"
+            gutterBottom
+            sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold' }}
+          >   
+          learning journey
+          </Typography>
+
+          <TextField
+            fullWidth
+            label="Either Username or Email"
+            name="identifier"
+            value={Login.identifier}
+            onChange={handleChange}
+            sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
+          />
+          <TextField
+            fullWidth
+            label="Password"
+            name="password"
+            value={Login.password}
+            onChange={handleChange}
+            type="password"
+            sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
+          />
+
+          <Button
+            variant="contained"
+            onClick={handleSave}
+            sx={{
+              color: 'white',
+              backgroundColor: '#6d28d2',
+              paddingLeft: '10px',
+              fontWeight: 'bold',
+              fontFamily: 'Inter, sans-serif',
+            }}
+          >
+            Login
+          </Button>
+
+          <Typography   variant="body2"
+            gutterBottom
+            sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold',mt:2,mr:7,ml:8 }}>
+          Don't have an account? 
+          <Link>Sign up</Link>
+            </Typography>
+        </Paper>
+      </div>
+
+      <Snackbar
+        open={showSuccess}
+        autoHideDuration={3000}
+        onClose={() => setShowSuccess(false)}
+      >
+        <Alert
+          severity="success"
+          sx={{ width: '100%', fontFamily: 'Inter, sans-serif' }}
+        >
+          Login successfully!
+        </Alert>
+      </Snackbar>
+
+      <Footer />
     </div>
-
-    <Snackbar
-      open={showSuccess}
-      autoHideDuration={3000}
-      onClose={() => setShowSuccess(false)}
-    >
-      <Alert severity="success" style={{ width: '100%' }}>
-        Login successfully!
-      </Alert>
-    </Snackbar>
-
-    <Footer />
-  </div>
-  )
+  );
 }
 
-export default Login
-
-
-
-
-
-
+export default Login;

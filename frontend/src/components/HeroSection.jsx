@@ -14,6 +14,7 @@ const HeroWrapper = styled(Box)(({ theme }) => ({
   justifyContent: 'center',
   position: 'relative',
   paddingBottom:'30px',
+  fontFamily: "Inter, sans-serif"
 }));
 
 const HeroSection = () => {
@@ -28,19 +29,20 @@ const HeroSection = () => {
               p: 4,
               backgroundColor: 'white',
               boxShadow: '0 2px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.08)',
+              fontFamily: "Inter, sans-serif"
             }}
           >
-            <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1.5rem' }}>
+            <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1.5rem' ,fontFamily: "Inter, sans-serif"}}>
               Learning that gets you
             </Typography>
-            <Typography variant="h6" sx={{ color: '#1c1d1f', mb: 3, fontWeight: 'normal' }}>
-            Expand your horizons with learning that’s worldwide from ₹499.
+            <Typography variant="h6" sx={{ color: '#1c1d1f', mb: 3, fontWeight: 'normal',fontFamily: "Inter, sans-serif" }}>
+            Expand your horizons with learning that’s worldwide from  $99.
             </Typography>
           </Paper>
         </Container>
       </HeroWrapper>
       
-      <Box sx={{ textAlign: "center", mt: 4, mb: 4 }}>
+      <Box sx={{ textAlign: "center", mt: 4, mb: 4 ,fontFamily: "Inter, sans-serif"}}>
         <Typography variant="h4" sx={{ fontWeight: "bold", color: "#1c1d1f" }}>
           All the skills you need in one place
         </Typography>

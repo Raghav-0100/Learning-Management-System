@@ -8,10 +8,10 @@ function Newspaper() {
     <div className="headline-container">
 
       <div className="headline">
-         <Typography variant='h4' gutterBottom sx={{fontWeight:"bold"}}>
+         <Typography variant='h4' gutterBottom sx={{fontWeight:"bold",fontFamily:'Inter,san-serif'}}>
          Top trends for the future of work
          </Typography>
-         <Typography variant='body1' paragraph sx={{fontsize:'1.1rem', maxWidth:500}}>
+         <Typography variant='body1' paragraph sx={{fontsize:'1.1rem', maxWidth:500,fontFamily:'Inter,san-serif'}}>
          Our 2025 Global Learning & Skills Trends Report is out now! Find out how to
          build the skills to keep pace with change.         
          </Typography>
@@ -20,9 +20,11 @@ function Newspaper() {
           variant="outlined"
           href="#outlined-buttons"
           sx={{
-            color: 'black',
+            color: 'white',
             backgroundColor: '#6d28d2',
             paddingLeft: '20px',
+            fontFamily:'Inter,san-serif',
+            fontWeight:"bold"
           }}
         >
           Get the report

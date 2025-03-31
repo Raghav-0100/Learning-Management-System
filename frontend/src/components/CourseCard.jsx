@@ -22,6 +22,7 @@ const CourseCard = ({ course, onClick }) => {
         display: 'flex',
         flexDirection: 'column',
         cursor: 'pointer',
+      
       }}
     >
       <CardActionArea sx={{ flexGrow: 1 }}>
@@ -32,18 +33,18 @@ const CourseCard = ({ course, onClick }) => {
           alt={course.title}
         />
         <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-          <Typography gutterBottom variant="h6" component="div" sx={{ fontWeight: 'bold', fontSize: '1rem' }}>
+          <Typography gutterBottom variant="h6" component="div" sx={{ fontWeight: 'bold', fontSize: '1rem' ,fontFamily:'Inter,san-serif'}}>
             {course.title}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="text.secondary" sx={{fontFamily:"Inter,san-serif"}}>
             {course.instructor}
           </Typography>
-          <Box sx={{ display: 'flex', alignItems: 'center', mt: 1 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', mt: 1 ,fontFamily:"Inter,san-serif"}}>
             <Typography variant="body2" color="primary" sx={{ fontWeight: 'bold', mr: 1 }}>
               {course.rating}
             </Typography>
             <Rating value={course.rating} precision={0.5} readOnly size="small" />
-            <Typography variant="body2" color="text.secondary" sx={{ ml: 1 }}>
+            <Typography variant="body2" color="text.secondary" sx={{ ml: 1,fontFamily:"Inter,san-serif" }}>
               ({course.ratingCount})
             </Typography>
           </Box>
@@ -67,7 +68,13 @@ const CourseCard = ({ course, onClick }) => {
           </Box>
         </CardContent>
       </CardActionArea>
-      <Button variant="contained" fullWidth>
+      <Button variant="contained" fullWidth 
+       sx={{
+        color: "white",
+        backgroundColor: "#6d28d2",
+        fontFamily: 'Inter, sans-serif',
+        fontWeight: "bold"
+      }}>
         Add to Cart
       </Button>
     </Card>

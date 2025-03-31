@@ -9,6 +9,7 @@ import {
 } from '@mui/material';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import {Link} from 'react-router-dom';
 
 function Signup() {
   const [Signup, setSignup] = useState({
@@ -29,10 +30,20 @@ function Signup() {
   };
 
   return (
-    <div>
+    <div style={{ fontFamily: 'Inter, sans-serif' }}>
       <Navbar />
 
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '3rem', gap: '3rem' , marginBottom:'2rem'}}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          marginTop: '3rem',
+          gap: '3rem',
+          marginBottom: '2rem',
+          fontFamily: 'Inter, sans-serif',
+        }}
+      >
         <img
           alt="Signup Illustration"
           src="https://frontends.udemycdn.com/components/auth/desktop-illustration-x1.webp"
@@ -43,8 +54,20 @@ function Signup() {
           }}
         />
 
-        <Paper elevation={3} style={{ padding: '2rem', width: '400px', textAlign: 'center' }}>
-          <Typography variant="h5" gutterBottom>
+        <Paper
+          elevation={3}
+          sx={{
+            padding: '2rem',
+            width: '400px',
+            textAlign: 'center',
+            fontFamily: 'Inter, sans-serif',
+          }}
+        >
+          <Typography
+            variant="h5"
+            gutterBottom
+            sx={{ fontWeight: 'bold', fontFamily: 'Inter, sans-serif' }}
+          >
             Sign up with email
           </Typography>
 
@@ -54,7 +77,7 @@ function Signup() {
             name="Username"
             value={Signup.Username}
             onChange={handleChange}
-            style={{ marginBottom: '1rem' }}
+            sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
           />
           <TextField
             fullWidth
@@ -62,7 +85,7 @@ function Signup() {
             name="email"
             value={Signup.email}
             onChange={handleChange}
-            style={{ marginBottom: '1rem' }}
+            sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
           />
           <TextField
             fullWidth
@@ -70,18 +93,30 @@ function Signup() {
             name="password"
             value={Signup.password}
             onChange={handleChange}
-            style={{ marginBottom: '1rem' }}
+            sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
           />
 
-          <Button variant="contained" onClick={handleSave}
-          sx={{
-            color: "black",
-            backgroundColor: "#6d28d2",
-            paddingleft: '10px',
-             fontWeight: "bold" 
-          }}>
+          <Button
+            variant="contained"
+            onClick={handleSave}
+            sx={{
+              color: 'white',
+              backgroundColor: '#6d28d2',
+              paddingLeft: '10px',
+              fontWeight: 'bold',
+              fontFamily: 'Inter, sans-serif',
+            }}
+          >
             Signup
           </Button>
+
+            <Typography   variant="body2"
+                      gutterBottom
+                      sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold',mt:2,mr:7,ml:8 }}>
+                    Already have an account?
+                    <Link>Log in</Link>
+                      </Typography>
+                
         </Paper>
       </div>
 
@@ -90,7 +125,10 @@ function Signup() {
         autoHideDuration={3000}
         onClose={() => setShowSuccess(false)}
       >
-        <Alert severity="success" style={{ width: '100%' }}>
+        <Alert
+          severity="success"
+          sx={{ width: '100%', fontFamily: 'Inter, sans-serif' }}
+        >
           Signup successfully!
         </Alert>
       </Snackbar>

@@ -20,6 +20,9 @@ import {
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
+import Footer from '../Footer';
+import Navbar from '../Navbar';
+import InnerNavbar from './InnerNavbar';
 
 const sectionsData = [
   {
@@ -76,24 +79,22 @@ const GotoCourse = () => {
   };
 
   return (
+    <div>
+      <InnerNavbar/>
     <Box sx={{ display: 'flex', height: '100vh', bgcolor: '#0f172a' }}>
-      {/* Video and Tabs Section */}
       <Box sx={{ flex: 1, p: 2, overflowY: 'auto' }}>
-        <Typography variant="h6" color="white" mb={1}>
-          100 Days of Code: The Complete Python Pro Bootcamp
-        </Typography>
         <Box
           component="iframe"
           width="100%"
           height="500px"
-          src="https://www.youtube.com/embed/4F2m91eKmts"
+          src=""
           title="YouTube video player"
           frameBorder="0"
           allowFullScreen
           sx={{ borderRadius: 2 }}
         />
 
-        {/* Tabs */}
+
         <Box sx={{ mt: 2, bgcolor: '#fff', p: 2, borderRadius: 2 }}>
           <Tabs
             value={selectedTab}
@@ -130,7 +131,6 @@ const GotoCourse = () => {
         </Box>
       </Box>
 
-      {/* Sidebar Drawer */}
       <Drawer
         variant="permanent"
         anchor="right"
@@ -215,6 +215,8 @@ const GotoCourse = () => {
         ))}
       </Drawer>
     </Box>
+    <Footer/>
+    </div>
   );
 };
 

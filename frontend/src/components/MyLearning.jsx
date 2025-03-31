@@ -19,29 +19,27 @@ function MyLearning() {
     return (
         <div>
             <Navbar />
-            <Box sx={{ background: "#1c1c1c", color: "white", p: 3 }}>
+            <Box sx={{ background: "#1c1c1c", color: "white", p: 3, fontFamily: "Inter, sans-serif" }}>
                 <Typography variant="h4" sx={{ fontWeight: "bold", mb: 2 }}>
                     My Learning
                 </Typography>
 
-                {/* Tabs Navigation */}
                 <Tabs
                     value={value}
                     onChange={handleChange}
                     sx={{ mb: 2 }}
                     TabIndicatorProps={{ sx: { backgroundColor: "white" } }}
                 >
-                    <Tab label="All Courses" sx={{ color: "white", textTransform: "none" }} />
-                    <Tab label="My Lists" sx={{ color: "white", textTransform: "none" }} />
-                    <Tab label="Wishlist" sx={{ color: "white", textTransform: "none" }} />
-                    <Tab label="Certifications" sx={{ color: "white", textTransform: "none" }} />
-                    <Tab label="Archived" sx={{ color: "white", textTransform: "none" }} />
-                    <Tab label="Learning tools" sx={{ color: "white", textTransform: "none" }} />
+                    <Tab label="All Courses" sx={{ color: "white", textTransform: "none",fontFamily:"Inter,san-serif" }} />
+                    <Tab label="My Lists" sx={{ color: "white", textTransform: "none" ,fontFamily:"Inter,san-serif"}} />
+                    <Tab label="Wishlist" sx={{ color: "white", textTransform: "none" ,fontFamily:"Inter,san-serif"}} />
+                    <Tab label="Certifications" sx={{ color: "white", textTransform: "none" ,fontFamily:"Inter,san-serif"}} />
+                    <Tab label="Archived" sx={{ color: "white", textTransform: "none" ,fontFamily:"Inter,san-serif"}} />
+                    <Tab label="Learning tools" sx={{ color: "white", textTransform: "none" ,fontFamily:"Inter,san-serif"}} />
                 </Tabs>
             </Box>
 
-            {/* Rendering Content Based on Tab Selection */}
-            <Box sx={{ minHeight: "60vh" }}>
+            <Box sx={{ minHeight: "60vh" , fontFamily: "Inter, sans-serif"}}>
                 {value === 0 && <AllCourses />}
                 {value === 1 && <MyLists />}
                 {value === 2 && <Wishlist />}

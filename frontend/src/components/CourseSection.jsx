@@ -118,14 +118,12 @@ const courseCategories = {
 
 const CourseSection = () => {
   const navigate = useNavigate();
-
-  const handleCourseClick = (courseId) => {
-    navigate(`/course/${courseId}`); 
-  };
-
-
   const [category, setCategory] = useState("Python");
   const [activeStep, setActiveStep] = useState(0);
+
+  const handleCourseClick = (courseId) => {
+    navigate(`/course/${courseId}`);
+  };
 
   const handleNext = () => {
     if (activeStep < courseCategories[category].length - 1) {
@@ -139,76 +137,113 @@ const CourseSection = () => {
     }
   };
 
-  
-const chunkCourses = (courses, size) => {
-  const chunks = [];
-  for (let i = 0; i < courses.length; i += size) {
-    chunks.push(courses.slice(i, i + size));
-  }
-  return chunks;
-};
+  const chunkCourses = (courses, size) => {
+    const chunks = [];
+    for (let i = 0; i < courses.length; i += size) {
+      chunks.push(courses.slice(i, i + size));
+    }
+    return chunks;
+  };
 
-const courseChunks = chunkCourses(courseCategories[category], 4);
-
+  const courseChunks = chunkCourses(courseCategories[category], 4);
 
   return (
-<Container sx={{ mt: 8 }}>
-<Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
-  A broad selection of courses
-</Typography>
-<Tabs
-  value={category}
-  onChange={(e, newValue) => {
-    setCategory(newValue);
-    setActiveStep(0);
-  }}
-  sx={{ mb: 4 }}
->
-  {Object.keys(courseCategories).map((course, index) => (
-    <Tab key={index} label={course} value={course} />
-  ))}
-</Tabs>
+    <Container sx={{ mt: 8, fontFamily: "Inter, sans-serif" }}>
+      <Typography
+        variant="h4"
+        gutterBottom
+        sx={{ fontWeight: "bold", fontFamily: "Inter, sans-serif" }}
+      >
+        A broad selection of courses
+      </Typography>
 
-<Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
-  <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
-    Explore {category} Courses
-  </Typography>
+      <Tabs
+        value={category}
+        onChange={(e, newValue) => {
+          setCategory(newValue);
+          setActiveStep(0);
+        }}
+        sx={{ mb: 4, fontFamily: "Inter, sans-serif" }}
+      >
+        {Object.keys(courseCategories).map((course, index) => (
+          <Tab
+            key={index}
+            label={course}
+            value={course}
+            sx={{ fontFamily: "Inter, sans-serif" }}
+          />
+        ))}
+      </Tabs>
 
-  <Box sx={{ position: "relative", mt: 3 }}>
-    <SwipeableViews index={activeStep} onChangeIndex={setActiveStep} enableMouseEvents>
-      {courseChunks.map((chunk, index) => (
-        <Grid container spacing={2} key={index}>
-        {chunk.map((course) => (
-        <Grid item xs={12} sm={6} md={3} key={course.id}>
-          <CourseCard course={course} onClick={() => handleCourseClick(course.id)} />
-      </Grid> 
-   ))}
-        </Grid>
-      ))}
-    </SwipeableViews>
+      <Paper
+        sx={{
+          p: 4,
+          mb: 4,
+          border: "1px solid #d1d7dc",
+          fontFamily: "Inter, sans-serif",
+        }}
+      >
+        <Typography
+          variant="h5"
+          gutterBottom
+          sx={{ fontWeight: "bold", fontFamily: "Inter, sans-serif" }}
+        >
+          Explore {category} Courses
+        </Typography>
 
-    <MobileStepper
-      variant="dots"
-      steps={courseChunks.length}
-      position="static"
-      activeStep={activeStep}
-      sx={{ mt: 2, display: "flex", justifyContent: "center", alignItems: "center" }}
-      nextButton={
-        <IconButton onClick={handleNext} disabled={activeStep === courseCategories[category].length - 1}>
-          <KeyboardArrowRight />
-        </IconButton>
-      }
-      backButton={
-        <IconButton onClick={handleBack} disabled={activeStep === 0}>
-          <KeyboardArrowLeft />
-        </IconButton>
-      }
-    />
-  </Box>
-</Paper>
-</Container>
-);
+        <Box sx={{ position: "relative", mt: 3 }}>
+          <SwipeableViews
+            index={activeStep}
+            onChangeIndex={setActiveStep}
+            enableMouseEvents
+          >
+            {courseChunks.map((chunk, index) => (
+              <Grid container spacing={2} key={index}>
+                {chunk.map((course) => (
+                  <Grid item xs={12} sm={6} md={3} key={course.id}>
+                    <CourseCard
+                      course={course}
+                      onClick={() => handleCourseClick(course.id)}
+                    />
+                  </Grid>
+                ))}
+              </Grid>
+            ))}
+          </SwipeableViews>
+
+          <MobileStepper
+            variant="dots"
+            steps={courseChunks.length}
+            position="static"
+            activeStep={activeStep}
+            sx={{
+              mt: 2,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              fontFamily: "Inter, sans-serif",
+            }}
+            nextButton={
+              <IconButton
+                onClick={handleNext}
+                disabled={activeStep === courseCategories[category].length - 1}
+              >
+                <KeyboardArrowRight />
+              </IconButton>
+            }
+            backButton={
+              <IconButton
+                onClick={handleBack}
+                disabled={activeStep === 0}
+              >
+                <KeyboardArrowLeft />
+              </IconButton>
+            }
+          />
+        </Box>
+      </Paper>
+    </Container>
+  );
 };
 
 export default CourseSection;
-

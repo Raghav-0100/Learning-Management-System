@@ -37,6 +37,7 @@ function Subscriptions() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  fontFamily: 'Inter, sans-serif'
                 }}
               >
               

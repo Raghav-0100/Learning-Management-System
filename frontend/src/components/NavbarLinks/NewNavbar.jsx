@@ -111,7 +111,6 @@ function newNavbar() {
   
     const handleCloseNavMenu = () => {
       console.log('Menu closed');
-     // setAnchorElNav(null);
     };
 
     const handleCloseUserMenu = () => {
@@ -134,7 +133,7 @@ function newNavbar() {
     <Toolbar disableGutters>
       <AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
     
-          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
+          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none',fontFamily:"Inter,san-serif" } }}>
             <IconButton
               size="large"
               aria-label="account of current user"
@@ -159,7 +158,7 @@ function newNavbar() {
               }}
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}
-              sx={{ display: { xs: 'block', md: 'none' } }}
+              sx={{ display: { xs: 'block', md: 'none' ,fontFamily:"Inter,san-serif"} }}
             >
               {pages.map((page) => (
                 <MenuItem key={page} onClick={handleCloseNavMenu}>
@@ -173,7 +172,7 @@ function newNavbar() {
             variant="h5"
             noWrap
             component="a"
-            href="#app-bar-with-responsive-menu"
+            href="/"
             sx={{
               mr: 2,
               display: { xs: 'flex', md: 'none' },

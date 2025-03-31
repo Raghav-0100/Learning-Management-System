@@ -39,7 +39,7 @@ function Account() {
   return (
     <div>
 
-    <Box sx={{ flexGrow: 1 }}>
+    <Box sx={{ flexGrow: 1,  fontFamily: 'Inter, sans-serif' }}>
 
                     <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold", ml:33 }}>
                       Account
