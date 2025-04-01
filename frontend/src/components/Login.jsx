@@ -5,11 +5,17 @@ import {
   TextField,
   Button,
   Snackbar,
-  Alert
+  Alert,
+  Divider
 } from '@mui/material';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import {Link} from "react-router-dom";
+import Signup from './Signup';
+import GoogleIcon from '@mui/icons-material/Google';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import AppleIcon from '@mui/icons-material/Apple';
+
 
 function Login() {
   const [Login, setLogin] = useState({
@@ -110,12 +116,39 @@ function Login() {
             Login
           </Button>
 
+          <Divider
+           sx={{
+           mt: 3,
+            mb: 3,
+          '&::before, &::after': {
+          borderColor: '#ccc',
+          },
+        }}
+      >
+        <Typography
+        variant="body2"
+        sx={{
+      fontFamily: 'Inter, sans-serif',
+      color: '#666',
+    }}
+    >
+    Other log in options
+    </Typography>
+   </Divider>
+
+
+<Link to='https://www.google.com/'><GoogleIcon sx={{mr:3}}/></Link>
+<Link to='https://www.facebook.com/'><FacebookIcon sx={{mr:2}}/></Link>
+<Link to='https://www.apple.com/in/'><AppleIcon sx={{ml:1}}/></Link>
           <Typography   variant="body2"
             gutterBottom
             sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold',mt:2,mr:7,ml:8 }}>
           Don't have an account? 
-          <Link>Sign up</Link>
+          <Link to='/Signup'>Sign up</Link>
             </Typography>
+
+
+
         </Paper>
       </div>
 

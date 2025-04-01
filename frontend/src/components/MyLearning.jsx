@@ -7,7 +7,6 @@ import MyLists from "./MyLists";
 import Wishlist from "./Wishlist";
 import Certifications from "./Certifications";
 import Archived from "./Archived";
-import Learningtools from "./Learningtools";
 
 function MyLearning() {
     const [value, setValue] = React.useState(0); 
@@ -35,7 +34,6 @@ function MyLearning() {
                     <Tab label="Wishlist" sx={{ color: "white", textTransform: "none" ,fontFamily:"Inter,san-serif"}} />
                     <Tab label="Certifications" sx={{ color: "white", textTransform: "none" ,fontFamily:"Inter,san-serif"}} />
                     <Tab label="Archived" sx={{ color: "white", textTransform: "none" ,fontFamily:"Inter,san-serif"}} />
-                    <Tab label="Learning tools" sx={{ color: "white", textTransform: "none" ,fontFamily:"Inter,san-serif"}} />
                 </Tabs>
             </Box>
 
@@ -45,7 +43,6 @@ function MyLearning() {
                 {value === 2 && <Wishlist />}
                 {value === 3 && <Certifications />}
                 {value === 4 && <Archived />}
-                {value === 5 && <Learningtools />}
             </Box>
 
             <Footer />

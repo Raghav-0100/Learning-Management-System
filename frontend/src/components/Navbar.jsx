@@ -19,7 +19,6 @@ import AdbIcon from '@mui/icons-material/Adb';
 import Stack from '@mui/material/Stack';
 import Badge, { badgeClasses } from '@mui/material/Badge';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
-
 import UdemyBusiness from './NavbarLinks/UdemyBusiness.jsx';
 import Courses from './NavbarLinks/Courses.jsx';
 import Explore from './NavbarLinks/Explore.jsx';
@@ -29,6 +28,9 @@ import Login from './Login.jsx';
 import Signup from './Signup.jsx';
 import Cart from "./Shoppincart.jsx";
 import Mylearning from "./MyLearning.jsx";
+import { Popover } from '@mui/material';
+import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
+
 
 const banners = [
   { id: 1, image: "https://s.udemycdn.com/browse_components/billboard/fallback_banner_image_udlite.jpg" },
@@ -100,11 +102,27 @@ const pages = [
 
 const settings = [
   { name: 'Profile', path: '/Profile' },
-  { name: 'Account', path: '/Account' },
-  { name: 'Dashboard', path: '/Dashboard' }
+  { name: 'Account', path: '/Account' }
 ];
 
+
+const servicesData = {
+  "Design": ["UI/UX", "Logo Design", "Banner Design", "Graphic Design"],
+  "Development": ["Web Development", "App Development", "React.js", "Node.js"],
+  "Marketing": ["SEO", "Email Marketing", "Social Media", "Ads"],
+  "Writing": ["Blog Writing", "Copywriting", "Technical Writing", "Proofreading"],
+  "Video & Animation": ["Video Editing", "2D Animation", "3D Animation", "Explainers"],
+  "Music & Audio": ["Voice Over", "Music Production", "Mixing & Mastering", "Podcast Editing"],
+  "Business": ["Virtual Assistant", "Data Entry", "Market Research", "Business Plans"],
+  "AI Services": ["Chatbot Dev", "Data Annotation", "AI Training", "Model Tuning"],
+  "Lifestyle": ["Fitness Coaching", "Cooking Lessons", "Life Coaching", "Meditation"],
+  "Tech Support": ["IT Support", "Troubleshooting", "Remote Help", "Cloud Setup"]
+};
+
+
 function Navbar() {
+  const [anchorExplore, setAnchorExplore] = React.useState(null);
+  const [hoveredCategory, setHoveredCategory] = React.useState(null);
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
@@ -176,7 +194,7 @@ function Navbar() {
           LMS
         </Typography>
   
-        {/* Mobile menu */}
+
         <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
           <IconButton
             size="large"
@@ -223,27 +241,106 @@ function Navbar() {
           LMS
         </Typography>
   
-        {/* Desktop menu */}
-        <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-          {pages.map((page) => (
-            <Link key={page.name} to={page.path} style={{ textDecoration: 'none' }}>
-              <Button
-                onClick={handleCloseNavMenu}
-                sx={{
-                  my: 2,
-                  color: 'black',
-                  display: 'block',
-                  textTransform: 'none',
-                  fontFamily: 'Inter, sans-serif'
-                }}
-              >
-                {page.name}
-              </Button>
-            </Link>
-          ))}
+        <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } , fontFamily:"Inter,san-serif" }}>
+        {pages.map((page) => {
+  if (page.name !== 'Explore') {
+    return (
+      <Link key={page.name} to={page.path} style={{ textDecoration: 'none' }}>
+        <Button
+          onClick={handleCloseNavMenu}
+          sx={{
+            my: 2,
+            color: 'black',
+            display: 'block',
+            textTransform: 'none',
+            fontFamily: 'Inter, sans-serif'
+          }}
+        >
+          {page.name}
+        </Button>
+      </Link>
+    );
+  }
+
+  return (
+    <div key="Explore" onMouseLeave={() => setHoveredCategory(null)}>
+      <Button
+        onMouseEnter={(e) => setAnchorExplore(e.currentTarget)}
+        sx={{
+          my: 2,
+          color: 'black',
+          display: 'block',
+          textTransform: 'none',
+          fontFamily: 'Inter, sans-serif'
+        }}
+      >
+        Explore
+      </Button>
+
+      <Popover
+        open={Boolean(anchorExplore)}
+        anchorEl={anchorExplore}
+        onClose={() => setAnchorExplore(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+        PaperProps={{ onMouseLeave: () => setAnchorExplore(null) }}
+      >
+        <Box sx={{ display: 'flex' }}>
+          <Box sx={{ width: 200., fontFamily:"Inter,san-serif" }}>
+            {Object.keys(servicesData).map((category) => (
+            <Box
+            key={category}
+            onMouseEnter={() => setHoveredCategory(category)}
+            sx={{
+              px: 2,
+              py: 1,
+              cursor: 'pointer',
+              fontFamily: 'Inter, sans-serif',
+              fontSize: '0.85rem', 
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              '&:hover': { backgroundColor: '#6d28d2', color: 'white' }, 
+            }}
+          >
+            {category}
+            <KeyboardArrowRightIcon sx={{ fontSize: 16, ml: 1 }} /> 
+          </Box>
+          
+            ))}
+          </Box>
+
+          {hoveredCategory && (
+            <Box sx={{ width: 200, borderLeft: '1px solid #ddd' , fontFamily:"Inter,san-serif"}}>
+              {servicesData[hoveredCategory].map((subItem) => (
+                <Box
+                  key={subItem}
+                  sx={{
+                    px: 2,
+                    py: 1,
+                    cursor: 'pointer',
+                    fontFamily: 'Inter, sans-serif',
+                    fontSize: '0.85rem', 
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    '&:hover': { backgroundColor: '#6d28d2', color: 'white' }, 
+                  }}
+                >
+                 {subItem} 
+                    {/* <KeyboardArrowRightIcon sx={{ fontSize: 16, ml: 1 }} />  */}
+                  </Box>
+                  ))}
+                </Box>
+                )}
+             </Box>
+            </Popover>
+           </div>
+          );
+       })}
         </Box>
   
-        {/* Search + Cart + Login/Signup */}
+    
         <Search>
           <SearchIconWrapper>
             <SearchIcon />
