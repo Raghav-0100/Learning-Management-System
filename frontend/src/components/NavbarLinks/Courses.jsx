@@ -18,7 +18,7 @@ import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
 import SwipeableViews from "react-swipeable-views";
 import CourseCard from "../CourseCard.jsx";
 import Instructors from "./Instructors.jsx";
-
+import Footer from '../Footer.jsx';
 
 const courseCategories = {
   "Most popular": [
@@ -163,7 +163,7 @@ function Courses() {
     <NewNavbar/>
     <Container sx={{ mt: 8 }}>
       <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
-     Web development Courses
+      Courses
       </Typography>
       <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
       Courses to get you started
@@ -226,6 +226,7 @@ function Courses() {
       </Paper>
       <Instructors/>
       </Container>
+      <Footer/>
         </div>
   )
 }

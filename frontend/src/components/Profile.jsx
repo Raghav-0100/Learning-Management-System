@@ -59,8 +59,8 @@ const Profile = () => {
   const [profile, setProfile] = useState({
     name: "",
     email: "",
+    headline: "",
     bio: "",
-    phone: "",
   });
 
   const [language, setLanguage] = useState("");
@@ -138,10 +138,10 @@ const Profile = () => {
        
           <Box sx={{ flexGrow: 1,  fontFamily: "Inter, sans-serif"}}>
             <TabPanel value={tabValue} index={0}>
-              <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" , ml:40,fontFamily:"Inter,san-serif"}}>
+              <Typography variant="h6" gutterBottom sx={{fontWeight: "bold" , ml:40,fontFamily:"Inter,san-serif"}}>
                 Public profile
               </Typography>
-              <Typography variant="body1" sx={{ color: "#666", mb: 3 ,ml:34,fontFamily:"Inter,san-serif"}}>
+              <Typography variant="body1" sx={{ color: "#666", mt: 1 ,ml:34,fontFamily:"Inter,san-serif"}}>
                 Add information about yourself
               </Typography>
 
@@ -153,7 +153,7 @@ const Profile = () => {
                 noValidate
                 autoComplete="off"
               >
-                <Typography variant="body1" gutterBottom sx={{ mt: 5, mb: 1 ,fontWeight:"bold",fontFamily:"Inter,san-serif"}}>
+                <Typography variant="body1" gutterBottom sx={{fontWeight:"bold",fontFamily:"Inter,san-serif"}}>
                   Basics:
                 </Typography>
 
@@ -180,9 +180,9 @@ const Profile = () => {
                 <TextField
                   fullWidth
                   label="Headline"
-                  name="phone"
+                  name="headline"
                   size="small"
-                  value={profile.phone}
+                  value={profile.headline}
                   onChange={handleInputChange}
                   sx={{ mb: 2 }}
                 />

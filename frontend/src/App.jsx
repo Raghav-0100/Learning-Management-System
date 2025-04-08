@@ -1,3 +1,4 @@
+import React, { useContext } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Home from './components/Home.jsx';
 import Courses from './components/NavbarLinks/Courses.jsx';
@@ -13,31 +14,76 @@ import Shoppincart from './components/Shoppincart.jsx';
 import MyLearning from './components/MyLearning.jsx';
 import Course from './components/NavbarLinks/Course.jsx';
 import GotoCourse from './components/NavbarLinks/GotoCourse.jsx';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import Dashboard from './Dashboard';
+import AuthSuccess from './components/AuthSuccess'; 
+import Design from './components/Design.jsx';
+import Development from './components/Development.jsx';
+import Marketing from './components/Marketing.jsx';
+import Writing from './components/Writing.jsx';
+import VideoAnimation from './components/VideoAnimation.jsx';
+import MusicAudio from './components/MusicAudio.jsx';
+import Business from './components/Business.jsx';
+import AIServices from './components/AIServices.jsx';
+import Lifestyle from './components/Lifestyle.jsx';
+import TechSupport from './components/TechSupport.jsx';
+import { ThemeContext } from './main';
+import { Switch, Typography, Box } from '@mui/material';
+import Payment from './components/PaymentMethods.jsx';
 
+const App = () => {
+  const { mode, toggleTheme } = useContext(ThemeContext);
 
+  return (
+    <>
+      {/* <Box> */}
+        {/* <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+            p: 2,
+            backgroundColor: 'background.paper',
+          }}
+        >
+          <Typography sx={{ mr: 1 }}>{mode === 'light' ? 'Light Mode' : 'Dark Mode'}</Typography>
+         <Switch checked={mode === 'dark'} onChange={toggleTheme} />
+        </Box> */}
 
-const App = () => (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/explore" element={<Explore />} />
-      <Route path="/courses" element={<Courses />} />
-      <Route path="/plans-pricing" element={<PlansPricing />} />
-      <Route path="/teach-on-udemy" element={<TeachOnUdemy />} /> 
-      <Route path="/udemy-business" element={<UdemyBusiness />} />  
-      <Route path="/Profile" element={<Profile />} />
-      <Route path="/Login" element={<Login/>} />
-      <Route path="/Signup" element={<Signup />} />
-      <Route path="/Cart" element={<Shoppincart/>}/>
-      <Route path="/MyLearning" element={<MyLearning/>}/>
-      <Route path="/course/:id" element={<Course />} />
-      <Route path="/gotocourse" element={<GotoCourse />} />
-    </Routes >
-);
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/explore" element={<Explore />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/plans-pricing" element={<PlansPricing />} />
+          <Route path="/teach-on-udemy" element={<TeachOnUdemy />} />
+          <Route path="/udemy-business" element={<UdemyBusiness />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/cart" element={<Shoppincart />} />
+          <Route path="/mylearning" element={<MyLearning />} />
+          <Route path="/course/:id" element={<Course />} />
+          <Route path="/gotocourse" element={<GotoCourse />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/auth-success" element={<AuthSuccess />} />
+          <Route path="/Design" element={<Design />} />
+          <Route path="/Development" element={<Development />} />
+          <Route path="/Marketing" element={<Marketing />} />
+          <Route path="/Writing" element={<Writing />} />
+          <Route path="/VideoAnimation" element={<VideoAnimation />} />
+          <Route path="/MusicAudio" element={<MusicAudio />} />
+          <Route path="/Business" element={<Business />} />
+          <Route path="/AIServices" element={<AIServices />} />
+          <Route path="/Lifestyle" element={<Lifestyle />} />
+          <Route path="/TechSupport" element={<TechSupport />} />
+          <Route path="/Payment" element={<Payment />} />
+        </Routes>
+      {/* </Box> */}
+
+      <ToastContainer />
+    </>
+  );
+};
 
 export default App;
-
-
-
-
-
-

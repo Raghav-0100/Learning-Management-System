@@ -17,9 +17,10 @@ import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
 import SwipeableViews from "react-swipeable-views";
 import CourseCard from "./CourseCard.jsx";
 import Course from "./NavbarLinks/Course.jsx";
+import Footer from "./Footer.jsx";
 
 const courseCategories = {
-  Python: [
+  "Python": [
     {
       id: 1,
       title: "100 Days of Code: Python",
@@ -48,9 +49,9 @@ const courseCategories = {
       image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
     },
   ],
-  Excel: [
+  "Excel": [
     {
-      id: 1,
+      id: 4,
       title: "The Complete Excel Bootcamp",
       instructor: "Dr. Angela Yu",
       rating: 4.8,
@@ -61,7 +62,7 @@ const courseCategories = {
   ],
   "Web Development": [
     {
-      id: 1,
+      id: 5,
       title: "The Complete Web Dev Bootcamp",
       instructor: "Dr. Angela Yu",
       rating: 4.8,
@@ -70,9 +71,9 @@ const courseCategories = {
       image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
     },
   ],
-  JavaScript: [
+  "JavaScript": [
     {
-      id: 1,
+      id: 6,
       title: "The Complete JavaScript Bootcamp",
       instructor: "Dr. Angela Yu",
       rating: 4.8,
@@ -83,7 +84,7 @@ const courseCategories = {
   ],
   "Data Science": [
     {
-      id: 1,
+      id: 7,
       title: "The Complete Data Science Bootcamp",
       instructor: "Dr. Angela Yu",
       rating: 4.8,
@@ -94,7 +95,7 @@ const courseCategories = {
   ],
   "AWS Certification": [
     {
-      id: 1,
+      id: 8,
       title: "The Complete AWS Bootcamp",
       instructor: "Dr. Angela Yu",
       rating: 4.8,
@@ -103,9 +104,9 @@ const courseCategories = {
       image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
     },
   ],
-  Drawing: [
+  "Drawing": [
     {
-      id: 1,
+      id: 9,
       title: "The Complete Drawing Bootcamp",
       instructor: "Dr. Angela Yu",
       rating: 4.8,

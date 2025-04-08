@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React,{ useState,useContext } from 'react'
 import { Link } from 'react-router-dom';
 import { styled, alpha } from '@mui/material/styles';
 import AppBar from '@mui/material/AppBar';
@@ -19,17 +19,10 @@ import AdbIcon from '@mui/icons-material/Adb';
 import Stack from '@mui/material/Stack';
 import Badge, { badgeClasses } from '@mui/material/Badge';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
-import UdemyBusiness from './NavbarLinks/UdemyBusiness.jsx';
-import Courses from './NavbarLinks/Courses.jsx';
-import Explore from './NavbarLinks/Explore.jsx';
-import PlansPricing from './NavbarLinks/PlansPricing.jsx';
-import TeachOnUdemy from './NavbarLinks/TeachOnUdemy.jsx';
-import Login from './Login.jsx';
-import Signup from './Signup.jsx';
-import Cart from "./Shoppincart.jsx";
-import Mylearning from "./MyLearning.jsx";
 import { Popover } from '@mui/material';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
+import axios from 'axios';
+import { useCart } from './CartContext'; 
 
 
 const banners = [
@@ -40,6 +33,7 @@ const banners = [
 
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
+  p:1,
   borderRadius: theme.shape.borderRadius,
   backgroundColor: alpha(theme.palette.common.white, 0.15),
   '&:hover': {
@@ -55,6 +49,7 @@ const Search = styled('div')(({ theme }) => ({
   },
 }));
 
+
 const SearchIconWrapper = styled('div')(({ theme }) => ({
   padding: theme.spacing(0, 2),
   height: '100%',
@@ -68,7 +63,8 @@ const SearchIconWrapper = styled('div')(({ theme }) => ({
 }));
 
 const StyledInputBase = styled(InputBase)(({ theme }) => ({
-  color: 'inherit',
+  color: 'black',
+  fontSize:'0.9rem',
   width: '100%',
   fontFamily: 'Inter, sans-serif',
   '& .MuiInputBase-input': {
@@ -78,7 +74,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     [theme.breakpoints.up('sm')]: {
       width: '12ch',
       '&:focus': {
-        width: '15ch',
+        width: '19ch',
       },
     },
   },
@@ -102,22 +98,64 @@ const pages = [
 
 const settings = [
   { name: 'Profile', path: '/Profile' },
-  { name: 'Account', path: '/Account' }
+  { name: 'Account', path: '/Account' },
+  {name:'Logout',path:'/'}
 ];
 
 
-const servicesData = {
-  "Design": ["UI/UX", "Logo Design", "Banner Design", "Graphic Design"],
-  "Development": ["Web Development", "App Development", "React.js", "Node.js"],
-  "Marketing": ["SEO", "Email Marketing", "Social Media", "Ads"],
-  "Writing": ["Blog Writing", "Copywriting", "Technical Writing", "Proofreading"],
-  "Video & Animation": ["Video Editing", "2D Animation", "3D Animation", "Explainers"],
-  "Music & Audio": ["Voice Over", "Music Production", "Mixing & Mastering", "Podcast Editing"],
-  "Business": ["Virtual Assistant", "Data Entry", "Market Research", "Business Plans"],
-  "AI Services": ["Chatbot Dev", "Data Annotation", "AI Training", "Model Tuning"],
-  "Lifestyle": ["Fitness Coaching", "Cooking Lessons", "Life Coaching", "Meditation"],
-  "Tech Support": ["IT Support", "Troubleshooting", "Remote Help", "Cloud Setup"]
-};
+
+const servicesData = [
+  {
+    name: "Design",
+    services: ["UI/UX", "Logo Design", "Banner Design", "Graphic Design"],
+    path: "/Design"
+  },
+  {
+    name: "Development",
+    services: ["Web Development", "App Development", "React.js", "Node.js"],
+    path: "/Development"
+  },
+  {
+    name: "Marketing",
+    services:  ["SEO", "Email Marketing", "Social Media", "Ads"],
+    path: "/Marketing"
+  },
+  {
+    name: "Writing",
+    services: ["Blog Writing", "Copywriting", "Technical Writing", "Proofreading"],
+    path: "/Writing"
+  },
+  {
+    name: "Video & Animation",
+    services: ["Video Editing", "2D Animation", "3D Animation", "Explainers"],
+    path: "/VideoAnimation"
+  },
+  {
+    name: "Music & Audio",
+    services: ["Voice Over", "Music Production", "Mixing & Mastering", "Podcast Editing"],
+    path: "/MusicAudio"
+  },
+  {
+    name: "Business",
+    services: ["Virtual Assistant", "Data Entry", "Market Research", "Business Plans"],
+    path: "/Business"
+  },
+  {
+    name: "AI Services",
+    services: ["Chatbot Dev", "Data Annotation", "AI Training", "Model Tuning"],
+    path: "/AIServices"
+  },
+  {
+    name: "Lifestyle",
+    services: ["Fitness Coaching", "Cooking Lessons", "Life Coaching", "Meditation"],
+    path: "/Lifestyle"
+  },
+  {
+    name: "Tech Support",
+    services: ["IT Support", "Troubleshooting", "Remote Help", "Cloud Setup"],
+    path: "/TechSupport"
+  },
+];
 
 
 function Navbar() {
@@ -126,6 +164,12 @@ function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState(null);
+  const { cartItemCount } = useCart();
+
+
+  
 
   const handleOpenNavMenu = (event) => {
     setAnchorElNav(event.currentTarget);
@@ -144,15 +188,30 @@ function Navbar() {
   };
 
   React.useEffect(() => {
-
     const link = document.createElement('link');
     link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap';
     link.rel = 'stylesheet';
     document.head.appendChild(link);
-
+  
+    const token = localStorage.getItem("jwt"); 
+    if (token) {
+      setIsAuthenticated(true);
+    }
+  
     const timer = setTimeout(() => setLoading(false), 3000);
     return () => clearTimeout(timer);
   }, []);
+  
+
+  const handleLogout = () => {
+    localStorage.removeItem("jwt");
+
+    setTimeout(() => {
+      window.location.href = "http://localhost:5002/logout";
+    }, 1000);
+  };
+  
+
 
   return (
     <Box sx={{ fontFamily: 'Inter, sans-serif' }}>
@@ -241,105 +300,117 @@ function Navbar() {
           LMS
         </Typography>
   
-        <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } , fontFamily:"Inter,san-serif" }}>
-        {pages.map((page) => {
-  if (page.name !== 'Explore') {
+        <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, fontFamily: 'Inter, sans-serif' }}>
+  {pages.map((page) => {
+    if (page.name !== 'Explore') {
+      return (
+        <Link key={page.name} to={page.path} style={{ textDecoration: 'none' }}>
+          <Button
+            onClick={handleCloseNavMenu}
+            sx={{
+              my: 2,
+              color: 'black',
+              display: 'block',
+              textTransform: 'none',
+              fontFamily: 'Inter, sans-serif',
+            }}
+          >
+            {page.name}
+          </Button>
+        </Link>
+      );
+    }
+
     return (
-      <Link key={page.name} to={page.path} style={{ textDecoration: 'none' }}>
+      <div key="Explore" onMouseLeave={() => setHoveredCategory(null)}>
         <Button
-          onClick={handleCloseNavMenu}
+          onMouseEnter={(e) => setAnchorExplore(e.currentTarget)}
           sx={{
             my: 2,
             color: 'black',
             display: 'block',
             textTransform: 'none',
-            fontFamily: 'Inter, sans-serif'
+            fontFamily: 'Inter, sans-serif',
           }}
         >
-          {page.name}
+          Explore
         </Button>
-      </Link>
-    );
-  }
 
-  return (
-    <div key="Explore" onMouseLeave={() => setHoveredCategory(null)}>
-      <Button
-        onMouseEnter={(e) => setAnchorExplore(e.currentTarget)}
+        <Popover
+          open={Boolean(anchorExplore)}
+          anchorEl={anchorExplore}
+          onClose={() => setAnchorExplore(null)}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+          transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+          PaperProps={{ onMouseLeave: () => setAnchorExplore(null) }}
+        >
+          <Box sx={{ display: 'flex' }}>
+          <Box sx={{ width: 200, fontFamily: 'Inter, sans-serif' }}>
+  {servicesData.map((category) => (
+    <Link
+      key={category.name}
+      to={category.path}
+      style={{ textDecoration: 'none', color: 'inherit' }}
+      onClick={() => {
+        setAnchorExplore(null);
+        setHoveredCategory(null);
+      }}
+    >
+      <Box
+        onMouseEnter={() => setHoveredCategory(category.name)}
         sx={{
-          my: 2,
-          color: 'black',
-          display: 'block',
-          textTransform: 'none',
-          fontFamily: 'Inter, sans-serif'
+          px: 2,
+          py: 1,
+          cursor: 'pointer',
+          fontSize: '0.85rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          '&:hover': { backgroundColor: '#6d28d2', color: 'white' },
         }}
       >
-        Explore
-      </Button>
-
-      <Popover
-        open={Boolean(anchorExplore)}
-        anchorEl={anchorExplore}
-        onClose={() => setAnchorExplore(null)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-        PaperProps={{ onMouseLeave: () => setAnchorExplore(null) }}
-      >
-        <Box sx={{ display: 'flex' }}>
-          <Box sx={{ width: 200., fontFamily:"Inter,san-serif" }}>
-            {Object.keys(servicesData).map((category) => (
-            <Box
-            key={category}
-            onMouseEnter={() => setHoveredCategory(category)}
-            sx={{
-              px: 2,
-              py: 1,
-              cursor: 'pointer',
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.85rem', 
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              '&:hover': { backgroundColor: '#6d28d2', color: 'white' }, 
-            }}
-          >
-            {category}
-            <KeyboardArrowRightIcon sx={{ fontSize: 16, ml: 1 }} /> 
-          </Box>
-          
-            ))}
-          </Box>
-
-          {hoveredCategory && (
-            <Box sx={{ width: 200, borderLeft: '1px solid #ddd' , fontFamily:"Inter,san-serif"}}>
-              {servicesData[hoveredCategory].map((subItem) => (
-                <Box
-                  key={subItem}
-                  sx={{
-                    px: 2,
-                    py: 1,
-                    cursor: 'pointer',
-                    fontFamily: 'Inter, sans-serif',
-                    fontSize: '0.85rem', 
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    '&:hover': { backgroundColor: '#6d28d2', color: 'white' }, 
-                  }}
-                >
-                 {subItem} 
-                    {/* <KeyboardArrowRightIcon sx={{ fontSize: 16, ml: 1 }} />  */}
-                  </Box>
+        {category.name}
+        <KeyboardArrowRightIcon sx={{ fontSize: 16, ml: 1 }} />
+      </Box>
+    </Link>
+  ))}
+</Box>
+            {hoveredCategory && (
+              <Box
+                sx={{
+                  width: 200,
+                  borderLeft: '1px solid #ddd',
+                  fontFamily: 'Inter, sans-serif',
+                }}
+              >
+                {servicesData
+                  .find((cat) => cat.name === hoveredCategory)
+                  ?.services.map((subItem) => (
+                    <Box
+                      key={subItem}
+                      sx={{
+                        px: 2,
+                        py: 1,
+                        cursor: 'pointer',
+                        fontSize: '0.85rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        '&:hover': { backgroundColor: '#6d28d2', color: 'white' },
+                      }}
+                    >
+                      {subItem}
+                    </Box>
                   ))}
-                </Box>
-                )}
-             </Box>
-            </Popover>
-           </div>
-          );
-       })}
-        </Box>
-  
+              </Box>
+            )}
+          </Box>
+        </Popover>
+      </div>
+    );
+  })}
+</Box>
+
     
         <Search>
           <SearchIconWrapper>
@@ -348,48 +419,62 @@ function Navbar() {
           <StyledInputBase
             placeholder="Search for anything…"
             inputProps={{ 'aria-label': 'search' }}
+            color='black'
           />
+        
         </Search>
+
+       
+<IconButton component={Link} to="/Cart" sx={{ p: 1 }}>
+  <Badge badgeContent={cartItemCount} color="primary" overlap="circular">
+    <ShoppingCartIcon fontSize="small" />
+  </Badge>
+</IconButton>
+
+
   
-        <IconButton component={Link} to="/Cart">
-          <ShoppingCartIcon fontSize="small" />
-          <CartBadge color="primary" overlap="circular" />
-        </IconButton>
-  
-        <Stack direction="row" spacing={2}>
-          <Button
-            variant="outlined"
-            component={Link}
-            to="/Login"
-            sx={{
-              color: "#6d28d2",
-              backgroundColor: "white",
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: "bold",
-              borderColor: "#6d28d2",
-              '&:hover': {
-                borderColor: "#6d28d2"
-              }
-            }}
-          >
-            Log in
-          </Button>
-  
-          <Button
-            variant="outlined"
-            component={Link}
-            to="/Signup"
-            sx={{
-              color: "white",
-              backgroundColor: "#6d28d2",
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: "bold"
-            }}
-          >
-            Sign up
-          </Button>
-  
-          <Box sx={{ flexGrow: 0 }}>
+        {!isAuthenticated && (
+  <Stack direction="row" spacing={2}>
+    <Button
+      variant="outlined"
+      component={Link}
+      to="/Login"
+      sx={{
+        color: "#6d28d2",
+        backgroundColor: "white",
+        fontFamily: 'Inter, sans-serif',
+        fontWeight: "bold",
+        borderColor: "#6d28d2",
+        textTransform: "none",
+        '&:hover': {
+          borderColor: "#6d28d2"
+        }
+      }}
+    >
+      Log in
+    </Button>
+
+    <Button
+      variant="outlined"
+      component={Link}
+      to="/Signup"
+      sx={{
+        color: "white",
+        backgroundColor: "#6d28d2",
+        fontFamily: 'Inter, sans-serif',
+        fontWeight: "bold",
+        textTransform: "none",
+      }}
+    >
+      Sign up
+    </Button>
+  </Stack>
+)}
+
+
+
+        <Stack direction="row" spacing={3}>
+          <Box sx={{ flexGrow: 0 ,p:1}}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
                 <Avatar alt="User" src="/static/images/avatar/2.jpg" />
@@ -404,24 +489,43 @@ function Navbar() {
               anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
               transformOrigin={{ vertical: 'top', horizontal: 'right' }}
             >
-              {settings.map((setting) => (
-                <MenuItem key={setting.name} onClick={handleCloseUserMenu}>
-                  <Link
-                    to={setting.path}
-                    style={{
-                      textDecoration: 'none',
-                      color: 'inherit',
-                      width: '100%',
-                      display: 'block',
-                      textAlign: 'center',
-                      fontFamily: 'Inter, sans-serif'
-                    }}
-                  >
-                    <Typography>{setting.name}</Typography>
-                  </Link>
-                </MenuItem>
-              ))}
-            </Menu>
+  {settings.map((setting) => (
+    <MenuItem key={setting.name} onClick={handleCloseUserMenu}>
+      {setting.name === 'Logout' ? (
+        <button
+          onClick={handleLogout}
+          style={{
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            margin: 0,
+            width: '100%',
+            fontFamily: 'Inter, sans-serif',
+            cursor: 'pointer',
+            color: 'inherit',
+            textAlign: 'center'
+          }}
+        >
+          <Typography>Logout</Typography>
+        </button>
+      ) : (
+        <Link
+          to={setting.path}
+          style={{
+            textDecoration: 'none',
+            color: 'inherit',
+            width: '100%',
+            display: 'block',
+            textAlign: 'center',
+            fontFamily: 'Inter, sans-serif'
+          }}
+        >
+          <Typography>{setting.name}</Typography>
+        </Link>
+      )}
+    </MenuItem>
+  ))}
+</Menu>
           </Box>
         </Stack>
       </Toolbar>
@@ -432,3 +536,5 @@ function Navbar() {
 }
 
 export default Navbar;
+
+

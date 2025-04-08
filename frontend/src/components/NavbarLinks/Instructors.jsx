@@ -54,7 +54,7 @@ const instructors = [
 function Instructors() {
   return (
     <div>
-    <Box sx={{ mt: 6 }}>
+    <Box sx={{ mt: 6,p:10 }}>
   <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
     Popular Instructors
   </Typography>

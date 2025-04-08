@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import axios from "axios";
+import { toast } from 'react-toastify';
 import {
   Typography,
   Paper,
@@ -13,7 +15,7 @@ import {
 } from '@mui/material';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import {Link} from 'react-router-dom';
+import {Link,useNavigate} from 'react-router-dom';
 import Login from './Login';
 import GoogleIcon from '@mui/icons-material/Google';
 import FacebookIcon from '@mui/icons-material/Facebook';
@@ -21,22 +23,82 @@ import AppleIcon from '@mui/icons-material/Apple';
 
 
 function Signup() {
-  const [Signup, setSignup] = useState({
-    Username: '',
-    email: '',
-    password: '',
-  });
+  const [username, setUserName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState({});
+
+  const navigateTo = useNavigate();
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    const formData = { username, email, password };
+    const formErrors = validateForm(formData);
+    
+    if (Object.keys(formErrors).length > 0) {
+      setErrors(formErrors);
+      return;
+    }
+    try {
+      const { data } = await axios.post(
+        "http://localhost:5002/user/Signup",
+        {
+          username,
+          email,
+          password,
+        },
+        {
+          withCredentials: true,
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      console.log(data);
+      toast.success('User registered successfully');
+      navigateTo("/Login");
+      setUserName("");
+      setEmail("");
+      setPassword("");
+    } catch (error) {
+      console.log(error);
+      toast.error(error.response.data.errors || 'User registration failed');
+
+    }
+  };
+
+  
 
   const [showSuccess, setShowSuccess] = useState(false);
 
-  const handleChange = (e) => {
-    setSignup({ ...Signup, [e.target.name]: e.target.value });
+  const validateForm = (data) => {
+    const errors = {};
+
+    if (!data.username.trim()) {
+      errors.username = 'Username is required';
+    } else if (data.username.length < 4) {
+      errors.username = 'Username must be at least 3 characters long';
+    }
+
+    if (!data.email.trim()) {
+      errors.email = 'Email is required';
+    } else if (!/\S+@\S+\.\S+/.test(data.email)) {
+      errors.email = 'Email is invalid';
+    }
+
+    if (!data.password) {
+      errors.password = 'Password is required';
+    } else if (data.password.length <5 ) {
+      errors.password = 'Password must be at least 6 characters long';
+    }
+
+    return errors;
   };
 
-  const handleSave = () => {
-    console.log('Signup Successfully', Signup);
-    setShowSuccess(true);
+  const handleLogin1 = () => {
+    window.open("http://localhost:5002/auth/google", "_self");
   };
+
 
   return (
     <div style={{ fontFamily: 'Inter, sans-serif' }}>
@@ -90,42 +152,56 @@ function Signup() {
     }
   />
 </FormGroup>
-
-
           <TextField
             fullWidth
             label="Full Name"
             name="Username"
-            value={Signup.Username}
-            onChange={handleChange}
+            value={username}
+            onChange={(e) => setUserName(e.target.value)}
             sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
           />
+              {errors.username && (
+            <Typography color="error" variant="body2" mb={1}>
+             {errors.username}
+           </Typography>
+              )}
           <TextField
             fullWidth
             label="Email"
             name="email"
-            value={Signup.email}
-            onChange={handleChange}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
           />
+              {errors.email && (
+                  <Typography color="error" variant="body2" mb={1}>
+                  {errors.email}
+                  </Typography>
+              )}
           <TextField
             fullWidth
             label="Password"
             name="password"
-            value={Signup.password}
-            onChange={handleChange}
-            sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif',  fontSize:'10 rem' }}
           />
-
+              {errors.password && (
+                <Typography color="error" variant="body2" mb={1}> 
+                {errors.password}
+                </Typography>
+              )}
           <Button
             variant="contained"
-            onClick={handleSave}
+            onClick={handleRegister}
+            fullWidth
             sx={{
               color: 'white',
               backgroundColor: '#6d28d2',
               paddingLeft: '10px',
               fontWeight: 'bold',
               fontFamily: 'Inter, sans-serif',
+              textTransform:'none',
             }}
           >
             Signup
@@ -152,10 +228,15 @@ function Signup() {
    </Divider>
 
 
-<Link to='https://www.google.com/'><GoogleIcon sx={{mr:3}}/></Link>
-<Link to='https://www.facebook.com/'><FacebookIcon sx={{mr:2}}/></Link>
-<Link to='https://www.apple.com/in/'><AppleIcon sx={{ml:1}}/></Link>
+   <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem' }}>
+          <Link  onClick={handleLogin1}>
+  <GoogleIcon  />
+</Link>
+
+<Link to='https://www.facebook.com/'><FacebookIcon/></Link>
+<Link to='https://www.apple.com/in/'><AppleIcon /></Link>
   
+  </div>
             <Typography   variant="body2"
                       gutterBottom
                       sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold',mt:2,mr:7,ml:8 }}>

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import axios from 'axios';
+import { toast } from 'react-toastify';
 import {
   Typography,
   Paper,
@@ -8,30 +10,77 @@ import {
   Alert,
   Divider
 } from '@mui/material';
+import { Link, useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import {Link} from "react-router-dom";
-import Signup from './Signup';
 import GoogleIcon from '@mui/icons-material/Google';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import AppleIcon from '@mui/icons-material/Apple';
 
-
 function Login() {
-  const [Login, setLogin] = useState({
-    identifier: '',
-    password: '',
-  });
-
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState({});
   const [showSuccess, setShowSuccess] = useState(false);
 
-  const handleChange = (e) => {
-    setLogin({ ...Login, [e.target.name]: e.target.value });
+  const navigateTo = useNavigate();
+
+  const validateForm = (data) => {
+    const errors = {};
+
+    if (!data.identifier.trim()) {
+      errors.identifier = 'Email or Username is required';
+    }
+
+    if (!data.password) {
+      errors.password = 'Password is required';
+    } else if (data.password.length < 6) {
+      errors.password = 'Password must be at least 6 characters long';
+    }
+
+    return errors;
   };
 
-  const handleSave = () => {
-    console.log('Login Successfully', Login);
-    setShowSuccess(true);
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
+    const formData = { identifier, password };
+    const formErrors = validateForm(formData);
+
+    if (Object.keys(formErrors).length > 0) {
+      setErrors(formErrors);
+      return;
+    }
+
+    try {
+      const { data } = await axios.post(
+        'http://localhost:5002/user/Login',
+        {
+          identifier,
+          password,
+        },
+        {
+          withCredentials: true,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+
+      toast.success(data.data.message || 'User logged in successfully');
+      localStorage.setItem('jwt', data.data.token);
+      setShowSuccess(true);
+      setIdentifier('');
+      setPassword('');
+      navigateTo('/');
+    } catch (error) {
+      const errorMessage = error.response?.data?.errors || 'User login failed';
+      toast.error(errorMessage);
+    }
+  };
+
+  const handleLogin1 = () => {
+    window.open("http://localhost:5002/auth/google", "_self");
   };
 
   return (
@@ -46,109 +95,104 @@ function Login() {
           marginTop: '3rem',
           gap: '3rem',
           marginBottom: '2rem',
-          fontFamily: 'Inter, sans-serif',
         }}
       >
         <img
-          alt="Signup Illustration"
+          alt="Login Illustration"
           src="https://frontends.udemycdn.com/components/auth/desktop-illustration-x1.webp"
-          style={{
-            width: '350px',
-            height: 'auto',
-            objectFit: 'cover',
-          }}
+          style={{ width: '350px', height: 'auto', objectFit: 'cover' }}
         />
 
         <Paper
           elevation={3}
-          sx={{
-            padding: '2rem',
-            width: '400px',
-            textAlign: 'center',
-            fontFamily: 'Inter, sans-serif',
-          }}
+          sx={{ padding: '2rem', width: '400px', textAlign: 'center' }}
         >
-          <Typography
-            variant="h5"
-            gutterBottom
-            sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold' }}
-          >
+          <Typography variant="h5" gutterBottom sx={{ fontWeight: 'bold' }}>
             Log in to continue your
           </Typography>
-
-          <Typography
-            variant="h5"
-            gutterBottom
-            sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold' }}
-          >   
-          learning journey
+          <Typography variant="h5" gutterBottom sx={{ fontWeight: 'bold' }}>
+            learning journey
           </Typography>
 
           <TextField
             fullWidth
             label="Either Username or Email"
             name="identifier"
-            value={Login.identifier}
-            onChange={handleChange}
-            sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            sx={{ marginBottom: '1rem' }}
           />
+          {errors.identifier && (
+            <Typography color="error" variant="body2" mb={1}>
+              {errors.identifier}
+            </Typography>
+          )}
+
           <TextField
             fullWidth
             label="Password"
             name="password"
-            value={Login.password}
-            onChange={handleChange}
             type="password"
-            sx={{ marginBottom: '1rem', fontFamily: 'Inter, sans-serif' }}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            sx={{ marginBottom: '1rem' }}
           />
+          {errors.password && (
+            <Typography color="error" variant="body2" mb={1}>
+              {errors.password}
+            </Typography>
+          )}
 
           <Button
             variant="contained"
-            onClick={handleSave}
+            onClick={handleLogin}
+            fullWidth
             sx={{
               color: 'white',
               backgroundColor: '#6d28d2',
-              paddingLeft: '10px',
               fontWeight: 'bold',
-              fontFamily: 'Inter, sans-serif',
+              mt: 1,
+              mb: 2,
+              textTransform:'none',
             }}
           >
             Login
           </Button>
 
           <Divider
-           sx={{
-           mt: 3,
-            mb: 3,
-          '&::before, &::after': {
-          borderColor: '#ccc',
-          },
-        }}
-      >
-        <Typography
-        variant="body2"
-        sx={{
-      fontFamily: 'Inter, sans-serif',
-      color: '#666',
-    }}
-    >
-    Other log in options
-    </Typography>
-   </Divider>
-
-
-<Link to='https://www.google.com/'><GoogleIcon sx={{mr:3}}/></Link>
-<Link to='https://www.facebook.com/'><FacebookIcon sx={{mr:2}}/></Link>
-<Link to='https://www.apple.com/in/'><AppleIcon sx={{ml:1}}/></Link>
-          <Typography   variant="body2"
-            gutterBottom
-            sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold',mt:2,mr:7,ml:8 }}>
-          Don't have an account? 
-          <Link to='/Signup'>Sign up</Link>
+            sx={{
+              mt: 3,
+              mb: 3,
+              '&::before, &::after': {
+                borderColor: '#ccc',
+              },
+            }}
+          >
+            <Typography variant="body2" sx={{ color: '#666' }}>
+              Other login options
             </Typography>
+          </Divider>
 
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem' }}>
+          <Link  onClick={handleLogin1}>
+  <GoogleIcon  />
+</Link>
 
+            <Link to="https://www.facebook.com/">
+              <FacebookIcon />
+            </Link>
+            <Link to="https://www.apple.com/in/">
+              <AppleIcon />
+            </Link>
+          </div>
 
+          <Typography
+            variant="body2"
+            gutterBottom
+            sx={{ mt: 3, fontWeight: 'bold' }}
+          >
+            Don't have an account? <Link to="/Signup">Sign up</Link>
+          </Typography>
         </Paper>
       </div>
 
@@ -157,10 +201,7 @@ function Login() {
         autoHideDuration={3000}
         onClose={() => setShowSuccess(false)}
       >
-        <Alert
-          severity="success"
-          sx={{ width: '100%', fontFamily: 'Inter, sans-serif' }}
-        >
+        <Alert severity="success" sx={{ width: '100%' }}>
           Login successfully!
         </Alert>
       </Snackbar>
@@ -171,3 +212,15 @@ function Login() {
 }
 
 export default Login;
+
+
+
+
+
+
+
+
+
+    
+
+

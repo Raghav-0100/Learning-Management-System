@@ -1,5 +1,6 @@
-import React from 'react';
+import React,{ useEffect, useState } from 'react';
 import { Container, Paper, Typography, Box } from '@mui/material';
+import axios from 'axios';
 import { styled } from '@mui/material/styles';
 
 const HeroWrapper = styled(Box)(({ theme }) => ({
@@ -18,13 +19,30 @@ const HeroWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const HeroSection = () => {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    axios.get("http://localhost:5002/user", { withCredentials: true })
+      .then(res => setUser(res.data))
+      .catch(err => console.error(err));
+  }, []);
+
+  const handleLogout = () => {
+    window.open("https://accounts.google.com/Logout", "_blank");
+    setTimeout(() => {
+      window.location.href = "http://localhost:5002/Logout";
+    }, 1000);
+  };
+
+ 
   return (
     <div>
+
       <HeroWrapper>
         <Container>
           <Paper
             sx={{
-              maxWidth: 300,
+              maxWidth: 400,
               maxHeight: 200,
               p: 4,
               backgroundColor: 'white',
@@ -32,10 +50,10 @@ const HeroSection = () => {
               fontFamily: "Inter, sans-serif"
             }}
           >
-            <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1.5rem' ,fontFamily: "Inter, sans-serif"}}>
+            <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1.5rem' ,fontFamily: "Inter, sans-serif",mb:2}}>
               Learning that gets you
             </Typography>
-            <Typography variant="h6" sx={{ color: '#1c1d1f', mb: 3, fontWeight: 'normal',fontFamily: "Inter, sans-serif" }}>
+            <Typography variant="h6" sx={{ color: '#1c1d1f', fontWeight: 'normal',fontFamily: "Inter, sans-serif" }}>
             Expand your horizons with learning that’s worldwide from  $99.
             </Typography>
           </Paper>
@@ -55,3 +73,20 @@ const HeroSection = () => {
 };
 
 export default HeroSection;
+
+
+
+ 
+//   return user ? (
+//     <div>
+//       <h2>Welcome, {user.username}</h2>
+//       <h4>Email: {user.email}</h4>
+//       <button onClick={handleLogout}>Logout</button>
+//     </div>
+//   ) : (
+//     <h2>Loading...</h2>
+//   );
+// };
+
+
+
