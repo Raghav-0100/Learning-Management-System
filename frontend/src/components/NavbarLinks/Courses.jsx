@@ -20,6 +20,8 @@ import CourseCard from "../CourseCard.jsx";
 import Instructors from "./Instructors.jsx";
 import Footer from '../Footer.jsx';
 
+
+
 const courseCategories = {
   "Most popular": [
     {
@@ -27,7 +29,6 @@ const courseCategories = {
       title: "100 Days of Code: Python",
       instructor: "Dr. Angela Yu",
       rating: 4.7,
-      ratingCount: 241563,
       price: 84.99,
       image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
     },
@@ -36,7 +37,6 @@ const courseCategories = {
       title: "100 Days of Code: Python",
       instructor: "Dr. Angela Yu",
       rating: 4.7,
-      ratingCount: 241563,
       price: 84.99,
       image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
     },
@@ -45,7 +45,6 @@ const courseCategories = {
       title: "100 Days of Code: Python",
       instructor: "Dr. Angela Yu",
       rating: 4.7,
-      ratingCount: 241563,
       price: 84.99,
       image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
     },
@@ -54,7 +53,6 @@ const courseCategories = {
       title: "100 Days of Code: Python",
       instructor: "Dr. Angela Yu",
       rating: 4.7,
-      ratingCount: 241563,
       price: 84.99,
       image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
     },
@@ -63,7 +61,6 @@ const courseCategories = {
       title: "100 Days of Code: Python",
       instructor: "Dr. Angela Yu",
       rating: 4.7,
-      ratingCount: 241563,
       price: 84.99,
       image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
     },
@@ -74,7 +71,6 @@ const courseCategories = {
       title: "The Complete Excel Bootcamp",
       instructor: "Dr. Angela Yu",
       rating: 4.8,
-      ratingCount: 185634,
       price: 89.99,
       image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
     },
@@ -85,7 +81,6 @@ const courseCategories = {
       title: "The Complete Web Dev Bootcamp",
       instructor: "Dr. Angela Yu",
       rating: 4.8,
-      ratingCount: 185634,
       price: 89.99,
       image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
     },

@@ -12,18 +12,12 @@ import { Typography } from '@mui/material';
 export default function Home() {
   const [user, setUser] = useState(null);
 
-  // useEffect(() => {
-  //   axios.get("http://localhost:5002/user", { withCredentials: true })
-  //     .then(res => setUser(res.data))
-  //     .catch(err => console.error(err));
-  // }, []);
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const token = urlParams.get('token');
     if (token) {
       localStorage.setItem("jwt", token);
-      // Optionally redirect to homepage or dashboard
       window.location.href = "/";
     }
   }, []);

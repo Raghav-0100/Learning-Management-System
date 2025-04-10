@@ -54,9 +54,6 @@ const CourseCard = ({ course, onClick }) => {
               {course.rating}
             </Typography>
             <Rating value={course.rating} precision={0.5} readOnly size="small" />
-            <Typography variant="body2" color="text.secondary" sx={{ ml: 1, fontFamily: 'Inter, sans-serif' }}>
-              ({course.ratingCount})
-            </Typography>
           </Box>
           {course.bestseller && (
             <Chip

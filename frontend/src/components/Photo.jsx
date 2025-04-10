@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { styled } from '@mui/material/styles';
-import { Box, TextField, Button, Typography } from '@mui/material';
+import { Box, TextField, Button, Typography, Snackbar, Alert } from '@mui/material';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import DeleteIcon from '@mui/icons-material/Delete';
+import axios from 'axios';
 
 const VisuallyHiddenInput = styled('input')({
   clip: 'rect(0 0 0 0)',
@@ -16,9 +17,11 @@ const VisuallyHiddenInput = styled('input')({
   width: 1,
 });
 
-function Photo() {
+function Photo({ profileId ,onImageUpload}) {
   const [previewImage, setPreviewImage] = useState(null);
   const [fileName, setFileName] = useState('');
+  const [imageFile, setImageFile] = useState(null);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const handleFileChange = (event) => {
     const file = event.target.files[0];
@@ -26,14 +29,81 @@ function Photo() {
       const imageURL = URL.createObjectURL(file);
       setPreviewImage(imageURL);
       setFileName(file.name);
+      setImageFile(file); 
     }
   };
 
   const handleCancelUpload = () => {
     setPreviewImage(null);
     setFileName('');
+    setImageFile(null);
   };
 
+  const handleSaveChanges = async () => {
+    if (!imageFile) return;
+  
+    const formData = new FormData();
+    formData.append("image", imageFile);
+  
+    const token = localStorage.getItem("jwt");
+    if (!token) {
+      console.error("JWT token not found.");
+      return;
+    }
+  
+   
+    const payloadBase64 = token.split('.')[1];
+    const decodedPayload = JSON.parse(atob(payloadBase64));
+    const userId = decodedPayload.userId;
+  
+    if (!userId) {
+      console.error("userId not found in JWT.");
+      return;
+    }
+  
+    try {
+ 
+      const profileRes = await axios.get(`http://localhost:5002/profile/user/${userId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        withCredentials: true
+      });
+  
+      const profileId = profileRes.data._id;
+  
+      if (!profileId) {
+        console.error("Profile ID not found in profile response.");
+        return;
+      }
+  
+      const uploadRes = await axios.post(
+        `http://localhost:5002/profile/upload/${profileId}`,
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'multipart/form-data',
+          },
+          withCredentials: true,
+        }
+      );
+  
+      console.log(" Profile image saved:", uploadRes.data);
+      setShowSuccess(true);
+      handleCancelUpload();
+
+
+if (onImageUpload) {
+  onImageUpload();
+}
+
+    } catch (error) {
+      console.error(" Failed to upload image", error.response?.data || error.message);
+    }
+  };
+  
+  
   return (
     <Box
       sx={{
@@ -43,18 +113,17 @@ function Photo() {
         gap: 3,
         p: 3,
         maxWidth: 600,
-        maxHeight: 1000,
         margin: '0 auto',
         border: '1px solid #ddd',
         borderRadius: '8px',
         backgroundColor: '#f8f9fa',
-          fontFamily: 'Inter, sans-serif'
+        fontFamily: 'Inter, sans-serif'
       }}
     >
-      <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#333',  fontFamily: 'Inter, sans-serif' }}>
+      <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#333' }}>
         Photo
       </Typography>
-      <Typography variant="body1" sx={{ color: '#666' ,  fontFamily: 'Inter, sans-serif'}}>
+      <Typography variant="body1" sx={{ color: '#666' }}>
         Add a nice photo of yourself for your profile.
       </Typography>
 
@@ -62,7 +131,6 @@ function Photo() {
         sx={{
           width: '100%',
           maxWidth: 400,
-          maxHeight:'100%',
           height: 200,
           border: '1px solid #ccc',
           borderRadius: '8px',
@@ -70,7 +138,6 @@ function Photo() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-            fontFamily: 'Inter, sans-serif'
         }}
       >
         {previewImage ? (
@@ -85,22 +152,12 @@ function Photo() {
           </Typography>
         )}
       </Box>
-    
-          <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 2,
-          width: '100%',
-            fontFamily: 'Inter, sans-serif'
-        }}
-      >
+
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, width: '100%' }}>
         <TextField
           fullWidth
           label="File Name"
           value={fileName}
-          id="outlined-size-small"
-          defaultValue="Small"
           size="small"
           variant="outlined"
           InputProps={{
@@ -126,6 +183,7 @@ function Photo() {
             Upload
             <VisuallyHiddenInput
               type="file"
+              accept="image/*"
               onChange={handleFileChange}
             />
           </Button>
@@ -133,18 +191,23 @@ function Photo() {
       </Box>
 
       <Button
-            component="label"
-            variant="contained"
-            sx={{ backgroundColor: '#6d28d2', color: '#fff', mr:60 }}
-            startIcon={<CloudUploadIcon />}
-          >
-            Save
-            <VisuallyHiddenInput
-              type="file"
-              onChange={handleFileChange}
-            />
-          </Button>
+        variant="contained"
+        sx={{ backgroundColor: '#6d28d2', color: '#fff', alignSelf: 'flex-start' }}
+        startIcon={<CloudUploadIcon />}
+        onClick={handleSaveChanges}
+      >
+        Save
+      </Button>
 
+      <Snackbar
+        open={showSuccess}
+        autoHideDuration={3000}
+        onClose={() => setShowSuccess(false)}
+      >
+        <Alert severity="success" sx={{ width: '100%' }}>
+          Profile photo uploaded successfully!
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }
