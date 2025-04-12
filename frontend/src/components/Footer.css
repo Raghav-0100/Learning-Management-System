@@ -1,0 +1,105 @@
+   .footer {
+    background-color: #1c1d1f;
+    padding: 2rem;
+    z-index: 10;
+    font-family: 'Inter', sans-serif;
+}
+
+.topFooter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+}
+
+.Globe_Button {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+}
+
+.Links {
+    color: white;
+    text-decoration: none;
+    font-size: 90%;
+    font-family: 'Inter', sans-serif;
+}
+
+._links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+}
+
+._links>a {
+    color: white;
+    text-decoration: none;
+    font-size: 90%;
+    font-family: 'Inter', sans-serif;
+}
+
+._links>a:hover {
+    color: white;
+    text-decoration: underline;
+    font-family: 'Inter', sans-serif;
+}
+
+.button {
+    order: -1;
+    font-family: 'Inter', sans-serif;
+}
+
+.button>button {
+    background-color: transparent;
+    color: white;
+    border: solid 1px white;
+    width: 10rem;
+    padding: 0.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.bottomFooter {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 15px;
+    font-family: 'Inter', sans-serif;
+}
+
+.bottomFooter>img {
+    width: 100px;
+    margin-top: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.bottomFooter>p {
+    color: white;
+    font-size: 80%;
+    font-family: 'Inter', sans-serif;
+}
+
+.forSticky {
+    height: 50px;
+    font-family: 'Inter', sans-serif;
+}
+
+@media screen and (min-width: 701px) {
+    .topFooter {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .button {
+        order: 1;
+    }
+    .bottomFooter {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .bottomFooter>p {
+        margin-top: 40px;
+    }
+}

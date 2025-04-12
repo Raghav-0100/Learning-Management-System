@@ -1,0 +1,136 @@
+import React, { useState } from "react";
+import {
+  Box,
+  Typography,
+  TextField,
+  Button,
+  Snackbar,
+  Alert,
+  InputAdornment,
+} from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+import axios from "axios";
+
+function Account() {
+  const [profile, setProfile] = useState({
+    email: "",
+    password: "",
+    newpassword: "",
+  });
+
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [showError, setShowError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleInputChange = (e) => {
+    setProfile({ ...profile, [e.target.name]: e.target.value });
+  };
+
+  const handleSaveChanges = async () => {
+    try {
+      const token = localStorage.getItem("jwt");
+      const response = await axios.post(
+        "http://localhost:5002/user/change-password",
+        {
+          currentPassword: profile.password,
+          newPassword: profile.newpassword,
+        },
+        {
+          withCredentials: true,
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      console.log("Password Updated", response.data);
+      setShowSuccess(true);
+    } catch (error) {
+      console.error("Password change failed", error.response?.data || error);
+      setErrorMessage(
+        error.response?.data?.error || "Failed to change password"
+      );
+      setShowError(true);
+    }
+  };
+
+  return (
+    <Box sx={{ flexGrow: 1, fontFamily: "Inter, sans-serif", p: 4 }}>
+      <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold", ml: 3 }}>
+        Account
+      </Typography>
+      <Typography variant="body1" sx={{ color: "#666", ml: 3, mb: 2 }}>
+        Edit your account settings & change your password here.
+      </Typography>
+
+      <TextField
+        fullWidth
+        label="Email"
+        name="email"
+        size="small"
+        value={profile.email}
+        onChange={handleInputChange}
+        sx={{ mb: 2 }}
+        InputProps={{
+          endAdornment: (
+            <InputAdornment position="end">
+              <EditIcon />
+            </InputAdornment>
+          ),
+        }}
+      />
+
+      <TextField
+        fullWidth
+        label="Enter current password"
+        name="password"
+        type="password"
+        size="small"
+        value={profile.password}
+        onChange={handleInputChange}
+        sx={{ mb: 2 }}
+      />
+
+      <TextField
+        fullWidth
+        label="Enter new password"
+        name="newpassword"
+        type="password"
+        size="small"
+        value={profile.newpassword}
+        onChange={handleInputChange}
+        sx={{ mb: 2 }}
+      />
+
+      <Button
+        variant="contained"
+        onClick={handleSaveChanges}
+        sx={{ backgroundColor: "#6d28d2" }}
+      >
+        Change Password
+      </Button>
+
+      <Snackbar
+        open={showSuccess}
+        autoHideDuration={4000}
+        onClose={() => setShowSuccess(false)}
+      >
+        <Alert onClose={() => setShowSuccess(false)} severity="success">
+          Password changed successfully!
+        </Alert>
+      </Snackbar>
+
+      <Snackbar
+        open={showError}
+        autoHideDuration={4000}
+        onClose={() => setShowError(false)}
+      >
+        <Alert onClose={() => setShowError(false)} severity="error">
+          {errorMessage}
+        </Alert>
+      </Snackbar>
+    </Box>
+  );
+}
+
+export default Account;
