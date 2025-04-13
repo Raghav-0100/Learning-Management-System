@@ -11,15 +11,20 @@ import passport from 'passport';
 import './passport.js';
 import jwt from 'jsonwebtoken';
 import courseRoute from './routes/courseRoute.js';
-import categoryRoute from './routes/categoryRoute.js';
+import category from './routes/courseCategoryRoute.js'
 
 
 const app = express();
 
+
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL,
+  origin: process.env.FRONTEND_URL, 
   credentials: true,
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
 }));
+
 
 console.log("Allowed origin:", process.env.FRONTEND_URL);
 
@@ -88,7 +93,7 @@ app.get('/user', (req, res) => {
 app.use("/user", userRoute);
 app.use("/profile",ProfileRoute);
 app.use('/courses', courseRoute);
-app.use('/categories', categoryRoute);
+app.use('/category',category)
 
 
 try {

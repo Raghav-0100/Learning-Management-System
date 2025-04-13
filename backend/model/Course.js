@@ -1,5 +1,18 @@
 import mongoose from 'mongoose';
 
+const predefinedCategories = [
+  'Development',
+  'Design',
+  'Writing',
+  'Marketing',
+  'Video & Animation',
+  'Music & Audio',
+  'Business',
+  'AI Services',
+  'Lifestyle',
+  'Tech Support'
+];
+
 const courseSchema = new mongoose.Schema(
   {
     title: {
@@ -26,12 +39,12 @@ const courseSchema = new mongoose.Schema(
       default: "https://www.pngmart.com/files/23/Profile-PNG-Photo.png",
     },
     category: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Category',
+      type: String,
       required: true,
+      trim: true,
+      enum: predefinedCategories,
     },
   },
-
 );
 
 const Course = mongoose.model('Course', courseSchema);

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useCart } from './CartContext';
 import {
   Card,
   CardContent,
@@ -10,112 +9,58 @@ import {
   Chip,
   Button,
   CardActionArea,
+  CardActions
 } from '@mui/material';
 import { Link } from 'react-router-dom';
 
-const CourseCard = ({ course, onClick }) => {
+const CourseCard = ({ course, isAdmin = false, onDelete }) => {
   const [addedToCart, setAddedToCart] = useState(false);
-  const { addToCart } = useCart();
 
   const handleAddToCart = (e) => {
     e.stopPropagation();
-    addToCart(course);
+    // your existing addToCart logic here if needed
     setAddedToCart(true);
   };
 
-
   return (
-    <Card
-      onClick={onClick}
-      sx={{
-        maxWidth: 280,
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        cursor: 'pointer',
-      }}
-    >
+    <Card sx={{ maxWidth: 280, height: '100%', display: 'flex', flexDirection: 'column' }}>
       <CardActionArea sx={{ flexGrow: 1 }}>
-        <CardMedia
-          component="img"
-          height="160"
-          image={course.image}
-          alt={course.title}
-        />
-        <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-          <Typography gutterBottom variant="h6" component="div" sx={{ fontWeight: 'bold', fontSize: '1rem', fontFamily: 'Inter, sans-serif' }}>
-            {course.title}
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ fontFamily: 'Inter, sans-serif' }}>
-            {course.instructor}
-          </Typography>
-          <Box sx={{ display: 'flex', alignItems: 'center', mt: 1, fontFamily: 'Inter, sans-serif' }}>
-            <Typography variant="body2" color="primary" sx={{ fontWeight: 'bold', mr: 1 }}>
-              {course.rating}
-            </Typography>
+        <CardMedia component="img" height="160" image={course.image} alt={course.title} />
+        <CardContent>
+          <Typography variant="h6" gutterBottom>{course.title}</Typography>
+          <Typography variant="body2">{course.instructor}</Typography>
+          <Box display="flex" alignItems="center" mt={1}>
+            <Typography variant="body2" fontWeight="bold" mr={1}>{course.rating}</Typography>
             <Rating value={course.rating} precision={0.5} readOnly size="small" />
           </Box>
           {course.bestseller && (
-            <Chip
-              label="Bestseller"
-              size="small"
-              sx={{
-                bgcolor: '#eceb98',
-                color: '#3d3c0a',
-                fontWeight: 'bold',
-                mt: 1,
-                width: 'fit-content',
-              }}
-            />
+            <Chip label="Bestseller" size="small" sx={{ mt: 1, bgcolor: '#eceb98', color: '#3d3c0a' }} />
           )}
-          <Box sx={{ mt: 'auto', pt: 2 }}>
-            <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
-              ${course.price.toFixed(2)}
-            </Typography>
-          </Box>
+          <Typography variant="h6" mt={2}>₹{course.price.toFixed(2)}</Typography>
         </CardContent>
       </CardActionArea>
 
-      
+      <CardActions>
+        {addedToCart ? (
+          <Link to="/Cart" style={{ width: '100%' }}>
+            <Button fullWidth variant="contained" color="primary">Go to Cart</Button>
+          </Link>
+        ) : (
+          <Button fullWidth variant="contained" onClick={handleAddToCart}>Add to Cart</Button>
+        )}
 
-      {addedToCart ? (
-        <Link to="/Cart" onClick={(e) => e.stopPropagation()} style={{ textDecoration: 'none' }}>
+        {isAdmin && (
           <Button
-            variant="contained"
             fullWidth
-            sx={{
-              color: 'white',
-              backgroundColor: '#6d28d2',
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 'bold',
-            }}
+            color="error"
+            onClick={() => onDelete(course._id)}
           >
-            Go to Cart
+            Delete
           </Button>
-        </Link>
-      ) : (
-        <Button
-          variant="contained"
-          fullWidth
-          onClick={handleAddToCart}
-          sx={{
-            color: 'white',
-            backgroundColor: '#6d28d2',
-            fontFamily: 'Inter, sans-serif',
-            fontWeight: 'bold',
-          }}
-        >
-          Add to Cart
-        </Button>
-      )}
+        )}
+      </CardActions>
     </Card>
   );
 };
 
 export default CourseCard;
-
-
-
-
-
- 

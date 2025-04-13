@@ -91,8 +91,8 @@ const pages = [
   { name: 'Explore', path: '/explore' },
   { name: 'Courses', path: '/courses' },
   { name: 'Plans & Pricing', path: '/plans-pricing' },
-  { name: 'TeachOnUdemy', path: '/teach-on-udemy' },
-  { name: 'UdemyBusiness', path: '/udemy-business' },
+  { name: 'Course Management', path: '/manage-courses' },
+  { name: 'Udemy Business', path: '/udemy-business' },
   { name: 'My learning', path: '/Mylearning' }
 ];
 
@@ -108,52 +108,52 @@ const servicesData = [
   {
     name: "Design",
     services: ["UI/UX", "Logo Design", "Banner Design", "Graphic Design"],
-    path: "/Design"
+    path: "/category/all/Design"
   },
   {
     name: "Development",
     services: ["Web Development", "App Development", "React.js", "Node.js"],
-    path: "/Development"
+    path: "/category/all/Development"
   },
   {
     name: "Marketing",
     services:  ["SEO", "Email Marketing", "Social Media", "Ads"],
-    path: "/Marketing"
+    path: "/category/all/Marketing"
   },
   {
     name: "Writing",
     services: ["Blog Writing", "Copywriting", "Technical Writing", "Proofreading"],
-    path: "/Writing"
+    path: "/category/all/Writing"
   },
   {
     name: "Video & Animation",
     services: ["Video Editing", "2D Animation", "3D Animation", "Explainers"],
-    path: "/VideoAnimation"
+    path: "/category/all/VideoAnimation"
   },
   {
     name: "Music & Audio",
     services: ["Voice Over", "Music Production", "Mixing & Mastering", "Podcast Editing"],
-    path: "/MusicAudio"
+    path: "/category/all/MusicAudio"
   },
   {
     name: "Business",
     services: ["Virtual Assistant", "Data Entry", "Market Research", "Business Plans"],
-    path: "/Business"
+    path: "/category/all/Business"
   },
   {
     name: "AI Services",
     services: ["Chatbot Dev", "Data Annotation", "AI Training", "Model Tuning"],
-    path: "/AIServices"
+    path: "/category/all/AIServices"
   },
   {
     name: "Lifestyle",
     services: ["Fitness Coaching", "Cooking Lessons", "Life Coaching", "Meditation"],
-    path: "/Lifestyle"
+    path: "/category/all/Lifestyle"
   },
   {
     name: "Tech Support",
     services: ["IT Support", "Troubleshooting", "Remote Help", "Cloud Setup"],
-    path: "/TechSupport"
+    path: "/category/all/TechSupport"
   },
 ];
 

@@ -41,18 +41,21 @@ function Login() {
     return errors;
   };
 
+  
   const handleLogin = async (e) => {
     e.preventDefault();
-
+  
     const formData = { identifier, password };
     const formErrors = validateForm(formData);
-
+  
     if (Object.keys(formErrors).length > 0) {
       setErrors(formErrors);
       return;
     }
-
+  
     try {
+      console.log("📤 Sending login request with:", formData);
+      
       const { data } = await axios.post(
         'http://localhost:5002/user/Login',
         {
@@ -66,18 +69,29 @@ function Login() {
           },
         }
       );
-
+  
+      console.log("✅ Login response data:", data);
+      console.log("✅ JWT Token received:", data?.data?.token);
+  
+      if (data?.data?.token) {
+        localStorage.setItem('jwt', data.data.token); // 🔁 Use 'token' for consistency
+        console.log("📦 Token stored in localStorage:", localStorage.getItem("token"));
+      } else {
+        console.warn("⚠️ Token was not received in response.");
+      }
+  
       toast.success(data.data.message || 'User logged in successfully');
-      localStorage.setItem('jwt', data.data.token);
       setShowSuccess(true);
       setIdentifier('');
       setPassword('');
       navigateTo('/');
     } catch (error) {
+      console.error("❌ Login failed:", error.response?.data || error.message);
       const errorMessage = error.response?.data?.errors || 'User login failed';
       toast.error(errorMessage);
     }
   };
+  
 
   const handleLogin1 = () => {
     window.open("http://localhost:5002/auth/google", "_self");

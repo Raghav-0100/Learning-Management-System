@@ -86,16 +86,16 @@ const banners = [
 
 const pages = [
   { name: 'Design', path: '/Design' },
-  { name: 'Web development', path: '/Development' },
-  { name: 'Web development', path: '/Development' },
-  { name: 'Sotware Testing', path: '/Development' },
-  { name: 'Game development', path: '/Development' },
-  { name: 'Business', path: '/Business' },
-  { name: 'Mobile development', path: '/Development' },
-  { name: 'Marketing', path: '/Marketing' },
-  { name: 'AI Services', path: '/AIServices' },
-  { name: 'AI Services', path: '/Lifestyle' },
-  { name: 'Tech Support', path: '/TechSupport' },
+  { name: 'Web development', path: '/category/all/Development' },
+  { name: 'Web development', path: '/category/all/Development' },
+  { name: 'Sotware Testing', path: '/category/all/Development' },
+  { name: 'Game development', path: '/category/all/Development' },
+  { name: 'Business', path: '/category/all/Business' },
+  { name: 'Mobile development', path: '/category/all/Development' },
+  { name: 'Marketing', path: '/category/all/Marketing' },
+  { name: 'AI Services', path: '/category/all/AIServices' },
+  { name: 'AI Services', path: '/category/all/Lifestyle' },
+  { name: 'Tech Support', path: '/category/all/TechSupport' },
 ];
 
 

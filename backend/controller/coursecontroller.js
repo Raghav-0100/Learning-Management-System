@@ -39,3 +39,15 @@ export const getCourses = async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch courses' });
   }
 };
+
+
+export const getCoursesByCategory = async (req, res) => {
+  try {
+    const categoryName = req.params.name;
+    const courses = await Course.find({ category: categoryName });
+    res.status(200).json(courses);
+  } catch (error) {
+    console.error("Error fetching category courses:", error);
+    res.status(500).json({ error: 'Failed to fetch category courses' });
+  }
+};

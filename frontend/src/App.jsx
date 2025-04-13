@@ -31,6 +31,11 @@ import TechSupport from './components/TechSupport.jsx';
 import { ThemeContext } from './main';
 import { Switch, Typography, Box } from '@mui/material';
 import Payment from './components/PaymentMethods.jsx';
+import CourseManager from './components/CourseManager.jsx';
+import axios from 'axios';
+import CategoryPage from './components/CategoryPage';
+
+axios.defaults.baseURL = 'http://localhost:5002'; 
 
 const App = () => {
   const { mode, toggleTheme } = useContext(ThemeContext);
@@ -67,17 +72,19 @@ const App = () => {
           <Route path="/gotocourse" element={<GotoCourse />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/auth-success" element={<AuthSuccess />} />
-          <Route path="/Design" element={<Design />} />
-          <Route path="/Development" element={<Development />} />
-          <Route path="/Marketing" element={<Marketing />} />
-          <Route path="/Writing" element={<Writing />} />
-          <Route path="/VideoAnimation" element={<VideoAnimation />} />
-          <Route path="/MusicAudio" element={<MusicAudio />} />
-          <Route path="/Business" element={<Business />} />
-          <Route path="/AIServices" element={<AIServices />} />
-          <Route path="/Lifestyle" element={<Lifestyle />} />
-          <Route path="/TechSupport" element={<TechSupport />} />
+          <Route path="/category/all/Design" element={<Design />} />
+          <Route path="/category/all/Development" element={<Development />} />
+          <Route path="/category/all/Marketing" element={<Marketing />} />
+          <Route path="/category/all/Writing" element={<Writing />} />
+          <Route path="/category/all/VideoAnimation" element={<VideoAnimation />} />
+          <Route path="/category/all/MusicAudio" element={<MusicAudio />} />
+          <Route path="/category/all/Business" element={<Business />} />
+          <Route path="/category/all/AIServices" element={<AIServices />} />
+          <Route path="/category/all/Lifestyle" element={<Lifestyle />} />
+          <Route path="/category/all/TechSupport" element={<TechSupport />} />
           <Route path="/Payment" element={<Payment />} />
+          <Route path="/manage-courses" element={<CourseManager />} />
+          <Route path="/courses/:category" element={<CategoryPage />} />
         </Routes>
       {/* </Box> */}
 
