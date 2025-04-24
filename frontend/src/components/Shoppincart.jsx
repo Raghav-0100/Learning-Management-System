@@ -24,6 +24,7 @@ function Shoppincart() {
 
   const total = cartItems.reduce((acc, item) => acc + item.price, 0);
 
+  
   return (
     <div>
       <Navbar />
@@ -55,7 +56,6 @@ function Shoppincart() {
              width="240"
              height="180"
              className="empty-shopping-list_empty-cart-img__8KeOv"
-             loading="lazy"
            />
          </div>
        
@@ -89,11 +89,11 @@ function Shoppincart() {
                 variant="outlined"
                 sx={{ display: 'flex', mb: 3 }}
               >
+           
                 <CardMedia
                   component="img"
                   sx={{ width: 160, height: 100 }}
-                  image={course.image}
-                  alt={course.title}
+                  image={`http://localhost:5002${course.image}`}
                 />
                 <CardContent sx={{ flex: 1 }}>
                   <Typography variant="subtitle1" fontWeight="bold">
@@ -107,14 +107,13 @@ function Shoppincart() {
                   </Typography>
                   <Stack direction="row" spacing={2} mt={1}>
                   <Button
-  size="small"
-  color="secondary"
-  startIcon={<DeleteIcon />}
-  onClick={() => removeFromCart(course.id)}
->
-  Remove
-</Button>
-
+                   size="small"
+                   color="secondary"
+                   startIcon={<DeleteIcon />}
+                   onClick={() => removeFromCart(course._id)} 
+                  >
+                 Remove
+                  </Button>
                     <Button size="small" startIcon={<FavoriteBorderIcon />}>
                       Save for Later
                     </Button>
@@ -139,17 +138,17 @@ function Shoppincart() {
             }}
           >
             <Typography variant="body1">Total</Typography>
-            <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
-              ₹ {total.toFixed(2)}
+            <Typography variant="h4" sx={{ fontWeight: 'bold',color:'black' }}>
+                $ {total.toFixed(2)}
             </Typography>
             <Typography
               variant="body1"
               sx={{ textDecoration: 'line-through', color: 'gray' }}
             >
-              ₹ {(total * 1.3).toFixed(2)} 
+              $ {(total * 1.3).toFixed(2)} 
             </Typography>
             <Typography variant="body1">30% off</Typography>
-<Link to='/Payment'>
+            <Link to='/Payment'>
             <Button
               variant="contained"
               fullWidth
@@ -163,7 +162,7 @@ function Shoppincart() {
             >
               Proceed to Checkout
             </Button>
-</Link>
+            </Link>
             <Typography
               variant="body2"
               sx={{ color: '#666', mb: 2, fontSize: '0.75rem', mt: 1 }}

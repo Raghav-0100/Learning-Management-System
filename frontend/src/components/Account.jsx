@@ -28,7 +28,7 @@ function Account() {
 
   const handleSaveChanges = async () => {
     try {
-      const token = localStorage.getItem("jwt");
+      const token = localStorage.getItem("token");
       const response = await axios.post(
         "http://localhost:5002/user/change-password",
         {
@@ -55,8 +55,23 @@ function Account() {
   };
 
   return (
-    <Box sx={{ flexGrow: 1, fontFamily: "Inter, sans-serif", p: 4 }}>
-      <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold", ml: 3 }}>
+    // <Box sx={{ flexGrow: 1, fontFamily: "Inter, sans-serif", p: 4 }}>
+      <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 3,
+              p: 3,
+              maxWidth: 600,
+              margin: '0 auto',
+              border: '1px solid #ddd',
+              borderRadius: '8px',
+              backgroundColor: '#f8f9fa',
+              fontFamily: 'Inter, sans-serif'
+            }}
+            >
+      <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold", ml: 2 }}>
         Account
       </Typography>
       <Typography variant="body1" sx={{ color: "#666", ml: 3, mb: 2 }}>

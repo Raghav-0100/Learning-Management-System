@@ -5,17 +5,22 @@ const predefinedCategories = [
   'Design',
   'Writing',
   'Marketing',
-  'Video & Animation',
-  'Music & Audio',
+  'VideoAnimation',
+  'MusicAudio',
   'Business',
-  'AI Services',
+  'AIServices',
   'Lifestyle',
-  'Tech Support'
+  'TechSupport'
 ];
 
 const courseSchema = new mongoose.Schema(
   {
     title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    subtitle: {
       type: String,
       required: true,
       trim: true,
@@ -30,6 +35,10 @@ const courseSchema = new mongoose.Schema(
       min: 0,
       max: 5,
     },
+    learners: {
+      type: Number,
+      default: 0,
+    },
     price: {
       type: Number, 
       required: true,
@@ -37,6 +46,14 @@ const courseSchema = new mongoose.Schema(
     image: {
       type: String,
       default: "https://www.pngmart.com/files/23/Profile-PNG-Photo.png",
+    },
+    whatYouWillLearn: {
+      type: [String],
+      default: [],
+    },
+    courseIncludes: {
+      type: [String],
+      default: [],
     },
     category: {
       type: String,

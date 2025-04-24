@@ -11,7 +11,8 @@ function Wishlist() {
                  backgroundColor: "#6d28d2",
                  marginLeft: '550px',
                  marginTop:'150px',
-                  fontWeight: "bold" 
+                  fontWeight: "bold", 
+                  textTransform:"none"
                }}>
                  Browse courses now
                </Button>

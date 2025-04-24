@@ -75,7 +75,7 @@ const Profile = () => {
 
   const fetchProfile = async () => {
     try {
-      const token = localStorage.getItem("jwt");
+      const token = localStorage.getItem("token");
       const response = await axios.get("http://localhost:5002/profile/me", {
         withCredentials: true,
         headers: {
@@ -125,7 +125,7 @@ const Profile = () => {
 
   const createProfile = async () => {
     try {
-      const token = localStorage.getItem("jwt");
+      const token = localStorage.getItem("token");
       const response = await axios.post(
         "http://localhost:5002/profile/create",
         {
@@ -177,7 +177,7 @@ const Profile = () => {
     };
   
     try {
-      const token = localStorage.getItem("jwt");
+      const token = localStorage.getItem("token");
       const response = await axios.put(
         `http://localhost:5002/profile/update/${profileId}`,
         updatedFields,
@@ -206,19 +206,26 @@ const Profile = () => {
     }
   };
   
+  // p: 3,
+  // display: "flex",
+  // justifyContent: "center",
+  // mt: 2,
+  // width: "100%",
 
   return (
     <div style={{ fontFamily: "Inter, sans-serif" }}>
       <Navbar />
       <Box
         sx={{
-          p: 6,
+          p: 3,
           display: "flex",
           justifyContent: "center",
           mt: 2,
           width: "100%",
+      mb:2
         }}
       >
+ 
         <Paper
           elevation={3}
           sx={{
@@ -233,7 +240,12 @@ const Profile = () => {
         >
     
 
-          <Box sx={{ width: 200, textAlign: "center" }}>
+          <Box sx={{ width: 200, textAlign: "center"  ,margin: '0 auto',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 3,
+                    p: 3,
+                   }}>
           <Avatar
   alt={profile.FullName || "User"}
   src={profile.image || "https://www.pngmart.com/files/23/Profile-PNG-Photo.png"}
@@ -261,7 +273,6 @@ const Profile = () => {
               <Tab label="Photo" {...a11yProps(1)} />
               <Tab label="Account Security" {...a11yProps(2)} />
               <Tab label="Subscriptions" {...a11yProps(3)} />
-              <Tab label="Payments" {...a11yProps(4)} />
             </Tabs>
           </Box>
 
@@ -376,9 +387,6 @@ const Profile = () => {
             </TabPanel>
             <TabPanel value={tabValue} index={3}>
               <Subscriptions />
-            </TabPanel>
-            <TabPanel value={tabValue} index={4}>
-              <PaymentMethods />
             </TabPanel>
           </Box>
         </Paper>

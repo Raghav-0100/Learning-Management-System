@@ -54,8 +54,8 @@ function Login() {
     }
   
     try {
-      console.log("📤 Sending login request with:", formData);
-      
+      console.log("Sending login request with:", formData);
+  
       const { data } = await axios.post(
         'http://localhost:5002/user/Login',
         {
@@ -70,27 +70,34 @@ function Login() {
         }
       );
   
-      console.log("✅ Login response data:", data);
-      console.log("✅ JWT Token received:", data?.data?.token);
+      console.log("Login response data:", data);
+      console.log("JWT Token received:", data.token);
   
-      if (data?.data?.token) {
-        localStorage.setItem('jwt', data.data.token); // 🔁 Use 'token' for consistency
-        console.log("📦 Token stored in localStorage:", localStorage.getItem("token"));
+      if (data.token) {
+        localStorage.setItem('token', data.token);
+        console.log("Token stored in localStorage:", localStorage.getItem("token"));
       } else {
-        console.warn("⚠️ Token was not received in response.");
+        console.warn("Token was not received in response.");
       }
   
-      toast.success(data.data.message || 'User logged in successfully');
+    
+      if (data.user) {
+        localStorage.setItem('user', JSON.stringify(data.user));
+        console.log("User stored in localStorage:", localStorage.getItem("user"));
+      }
+  
+      toast.success(data.message || 'User logged in successfully');
       setShowSuccess(true);
       setIdentifier('');
       setPassword('');
       navigateTo('/');
     } catch (error) {
-      console.error("❌ Login failed:", error.response?.data || error.message);
+      console.error("Login failed:", error.response?.data || error.message);
       const errorMessage = error.response?.data?.errors || 'User login failed';
       toast.error(errorMessage);
     }
   };
+  
   
 
   const handleLogin1 = () => {

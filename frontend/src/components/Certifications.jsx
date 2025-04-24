@@ -18,7 +18,8 @@ function Certifications() {
                       backgroundColor: "#6d28d2",
                       marginLeft: '1050px',
                       marginBottom:'50px',
-                       fontWeight: "bold" 
+                       fontWeight: "bold" ,
+                       textTransform:"none"
                     }}>
                       Import new Badge
                     </Button>

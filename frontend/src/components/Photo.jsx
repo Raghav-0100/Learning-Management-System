@@ -45,7 +45,7 @@ function Photo({ profileId ,onImageUpload}) {
     const formData = new FormData();
     formData.append("image", imageFile);
   
-    const token = localStorage.getItem("jwt");
+    const token = localStorage.getItem("token");
     if (!token) {
       console.error("JWT token not found.");
       return;
@@ -57,7 +57,7 @@ function Photo({ profileId ,onImageUpload}) {
     const userId = decodedPayload.userId;
   
     if (!userId) {
-      console.error("userId not found in JWT.");
+      console.error("userId not found in token.");
       return;
     }
   

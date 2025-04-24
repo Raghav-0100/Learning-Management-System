@@ -85,19 +85,18 @@ const banners = [
 
 
 const pages = [
-  { name: 'Design', path: '/Design' },
+  { name: 'Design', path: '/category/all/Design' },
   { name: 'Web development', path: '/category/all/Development' },
   { name: 'Web development', path: '/category/all/Development' },
-  { name: 'Sotware Testing', path: '/category/all/Development' },
+  { name: 'Software Testing', path: '/category/all/Development' },
   { name: 'Game development', path: '/category/all/Development' },
   { name: 'Business', path: '/category/all/Business' },
   { name: 'Mobile development', path: '/category/all/Development' },
   { name: 'Marketing', path: '/category/all/Marketing' },
   { name: 'AI Services', path: '/category/all/AIServices' },
-  { name: 'AI Services', path: '/category/all/Lifestyle' },
-  { name: 'Tech Support', path: '/category/all/TechSupport' },
+  { name: 'LifeStyle', path: '/category/all/Lifestyle' },
+ 
 ];
-
 
 function newNavbar() {
 
@@ -199,7 +198,7 @@ function newNavbar() {
     >
       <Button
         onClick={handleCloseNavMenu}
-        sx={{ my: 2, color: 'black', display: 'block', textTransform: 'none' }}
+        sx={{ml:1, my: 2, color: 'black', display: 'block', textTransform: 'none',p:1 }}
       >
         {page.name}
       </Button>

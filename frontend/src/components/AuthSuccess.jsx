@@ -1,4 +1,3 @@
-// src/pages/AuthSuccess.jsx
 import React, { useEffect } from 'react';
 
 export default function AuthSuccess() {
@@ -7,10 +6,10 @@ export default function AuthSuccess() {
     const token = urlParams.get('token');
 
     if (token) {
-      localStorage.setItem('jwt', token);
+      localStorage.setItem('token', token);
       window.location.href = '/'; 
     } else {
-      console.error("JWT token not found in URL");
+      console.error("token not found in URL");
     }
   }, []);
 

@@ -1,30 +1,38 @@
-import jwt from "jsonwebtoken"; 
-import User from "../model/UserModel.js"; 
-import { successResponse, errorResponse } from "../response.js"; 
+import jwt from 'jsonwebtoken';
+import User from '../model/UserModel.js';
 
 export const authenticate = async (req, res, next) => {
-  const authHeader = req.headers['authorization'] || req.headers['Authorization'];
-  console.log("Authorization header: ", authHeader);
-
-  const token = authHeader?.split(" ")[1]; // No need for .filter(Boolean)
-  console.log("Authorization header token: ", token); 
+  const token = req.headers.authorization?.split(" ")[1];
 
   if (!token) {
-    return errorResponse(res, 401, "Unauthorized: Token missing");
+    return res.status(401).json({ errors: "Token missing" });
   }
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
-    console.log("Decoded token: ", decoded); 
-    req.user = await User.findById(decoded.userId);
-    if (!req.user) {
-      return errorResponse(res, 401, "User not found");
+
+    const userId = decoded.userId || decoded._id;
+
+    if (!userId) {
+      return res.status(400).json({ errors: "Invalid token: no user ID found in token" });
     }
+
+    const user = await User.findById(userId);
+
+    // console.log("Decoded Token:", decoded);
+    // console.log("User:", user);
+
+    if (!user) {
+      return res.status(404).json({ errors: "User not found" });
+    }
+
+    req.user = user;
     next();
   } catch (error) {
-    return errorResponse(res, 401, "Invalid token: " + error.message);
+    return res.status(401).json({ errors: "Invalid token: " + error.message });
   }
 };
+
 
 export const isAdmin = (req, res, next) => {
   if (!req.user?.role) {

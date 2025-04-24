@@ -15,7 +15,7 @@ import AdbIcon from '@mui/icons-material/Adb';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import ShareIcon from '@mui/icons-material/Share';
 
-const pages = ['The Complete Full-Stack Web Development Bootcamp'];
+const pages = ['100 Days of Code: The Complete Python Pro Bootcamp'];
 
 
 function InnerNavbar() {
@@ -47,7 +47,7 @@ function InnerNavbar() {
   return (
     <div>
     <AppBar
-      position="Fixed"
+     
       sx={{
         backgroundColor: 'black',
         boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',

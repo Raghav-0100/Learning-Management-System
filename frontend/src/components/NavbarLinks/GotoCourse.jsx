@@ -48,6 +48,84 @@ const sectionsData = [
       { title: 'Number Manipulation and F Strings in Python', duration: '9min' },
     ],
   },
+  {
+    title: 'Section 3: Day 3 - Beginner - Understanding Data Types and How to Use Them',
+    duration: '58min',
+    lectures: [
+      { title: 'Day 2 Goals: what we will make by the end of the day', duration: '2min', resource: true },
+      { title: 'Python Primitive Data Types', duration: '8min' },
+      { title: 'Quiz 2: Data Types Quiz', duration: '—' },
+      { title: 'Type Error, Type Checking and Type Conversion', duration: '14min' },
+      { title: 'Mathematical Operations in Python', duration: '10min' },
+      { title: 'Coding Exercise 4: BMI Calculator', duration: '—' },
+      { title: 'Number Manipulation and F Strings in Python', duration: '9min' },
+    ],
+  },
+  {
+    title: 'Section 4: Day 4 - Beginner - Understanding Data Types and How to Use Them',
+    duration: '58min',
+    lectures: [
+      { title: 'Day 2 Goals: what we will make by the end of the day', duration: '2min', resource: true },
+      { title: 'Python Primitive Data Types', duration: '8min' },
+      { title: 'Quiz 2: Data Types Quiz', duration: '—' },
+      { title: 'Type Error, Type Checking and Type Conversion', duration: '14min' },
+      { title: 'Mathematical Operations in Python', duration: '10min' },
+      { title: 'Coding Exercise 4: BMI Calculator', duration: '—' },
+      { title: 'Number Manipulation and F Strings in Python', duration: '9min' },
+    ],
+  },
+  {
+    title: 'Section 5: Day 5 - Beginner - Understanding Data Types and How to Use Them',
+    duration: '58min',
+    lectures: [
+      { title: 'Day 2 Goals: what we will make by the end of the day', duration: '2min', resource: true },
+      { title: 'Python Primitive Data Types', duration: '8min' },
+      { title: 'Quiz 2: Data Types Quiz', duration: '—' },
+      { title: 'Type Error, Type Checking and Type Conversion', duration: '14min' },
+      { title: 'Mathematical Operations in Python', duration: '10min' },
+      { title: 'Coding Exercise 4: BMI Calculator', duration: '—' },
+      { title: 'Number Manipulation and F Strings in Python', duration: '9min' },
+    ],
+  },
+  {
+    title: 'Section 6: Day 6 - Beginner - Understanding Data Types and How to Use Them',
+    duration: '58min',
+    lectures: [
+      { title: 'Day 2 Goals: what we will make by the end of the day', duration: '2min', resource: true },
+      { title: 'Python Primitive Data Types', duration: '8min' },
+      { title: 'Quiz 2: Data Types Quiz', duration: '—' },
+      { title: 'Type Error, Type Checking and Type Conversion', duration: '14min' },
+      { title: 'Mathematical Operations in Python', duration: '10min' },
+      { title: 'Coding Exercise 4: BMI Calculator', duration: '—' },
+      { title: 'Number Manipulation and F Strings in Python', duration: '9min' },
+    ],
+  },
+  {
+    title: 'Section 7: Day 7 - Beginner - Understanding Data Types and How to Use Them',
+    duration: '58min',
+    lectures: [
+      { title: 'Day 2 Goals: what we will make by the end of the day', duration: '2min', resource: true },
+      { title: 'Python Primitive Data Types', duration: '8min' },
+      { title: 'Quiz 2: Data Types Quiz', duration: '—' },
+      { title: 'Type Error, Type Checking and Type Conversion', duration: '14min' },
+      { title: 'Mathematical Operations in Python', duration: '10min' },
+      { title: 'Coding Exercise 4: BMI Calculator', duration: '—' },
+      { title: 'Number Manipulation and F Strings in Python', duration: '9min' },
+    ],
+  },
+  {
+    title: 'Section 8: Day 8 - Beginner - Understanding Data Types and How to Use Them',
+    duration: '58min',
+    lectures: [
+      { title: 'Day 2 Goals: what we will make by the end of the day', duration: '2min', resource: true },
+      { title: 'Python Primitive Data Types', duration: '8min' },
+      { title: 'Quiz 2: Data Types Quiz', duration: '—' },
+      { title: 'Type Error, Type Checking and Type Conversion', duration: '14min' },
+      { title: 'Mathematical Operations in Python', duration: '10min' },
+      { title: 'Coding Exercise 4: BMI Calculator', duration: '—' },
+      { title: 'Number Manipulation and F Strings in Python', duration: '9min' },
+    ],
+  },
 ];
 
 const tabContent = {
@@ -77,9 +155,8 @@ const GotoCourse = () => {
 
   return (
     <div>
-      <InnerNavbar />
-
       <Box sx={{ display: 'flex', height: '100vh', bgcolor: '#0f172a', pt: '64px' }}>
+      <InnerNavbar  />
         <Box sx={{ flex: 1, p: 2, overflowY: 'auto' }}>
           <Box
             component="iframe"

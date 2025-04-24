@@ -239,9 +239,8 @@ function Signup() {
   </div>
             <Typography   variant="body2"
                       gutterBottom
-                      sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold',mt:2,mr:7,ml:8 }}>
-                    Already have an account?
-                    <Link to='/Login'>Log in</Link>
+                      sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold',mt:2,mr:7,ml:4 }}>
+                    Already have an account?<Link to='/Login'>Log in</Link>
                       </Typography>
                 
         </Paper>

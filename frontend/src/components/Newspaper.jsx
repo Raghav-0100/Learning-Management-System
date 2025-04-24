@@ -24,7 +24,8 @@ function Newspaper() {
             backgroundColor: '#6d28d2',
             paddingLeft: '20px',
             fontFamily:'Inter,san-serif',
-            fontWeight:"bold"
+            fontWeight:"bold",
+            textTransform:'none'
           }}
         >
           Get the report

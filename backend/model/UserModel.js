@@ -3,8 +3,7 @@ import mongoose from "mongoose";
 const userSchema = new mongoose.Schema({
   username: {
     type: String,
-    required: true,
-    unique: true,
+    required: false, 
   },
   email: {
     type: String,
@@ -13,17 +12,30 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: true,
-
+    required: false, 
   },
-  role:{
-    type: Boolean,  
+  googleId: {
+    type: String,
+    unique: true,
+    sparse: true, 
+  },
+  picture: {
+    type: String, 
+  },
+  role: {
+    type: Boolean,
     default: false,
   },
+  cart: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Course",
+    },
+  ],
   token: {
     type: String,
   },
-});
+}, { timestamps: true });
 
 const User = mongoose.model("User", userSchema);
 export default User;

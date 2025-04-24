@@ -1,13 +1,12 @@
-import React , {useState}from 'react'
-import Navbar from '../Navbar.jsx'
-import NewNavbar from './NewNavbar.jsx'
+import React, { useState, useEffect } from 'react';
+import Navbar from '../Navbar.jsx';
+import NewNavbar from './NewNavbar.jsx';
 import {
   Container,
   Typography,
   Tabs,
   Tab,
   Paper,
-  Button,
   Box,
   MobileStepper,
   IconButton,
@@ -19,118 +18,45 @@ import SwipeableViews from "react-swipeable-views";
 import CourseCard from "../CourseCard.jsx";
 import Instructors from "./Instructors.jsx";
 import Footer from '../Footer.jsx';
-
-
-
-const courseCategories = {
-  "Most popular": [
-    {
-      id: 1,
-      title: "100 Days of Code: Python",
-      instructor: "Dr. Angela Yu",
-      rating: 4.7,
-      price: 84.99,
-      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
-    },
-    {
-      id: 2,
-      title: "100 Days of Code: Python",
-      instructor: "Dr. Angela Yu",
-      rating: 4.7,
-      price: 84.99,
-      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
-    },
-    {
-      id: 3,
-      title: "100 Days of Code: Python",
-      instructor: "Dr. Angela Yu",
-      rating: 4.7,
-      price: 84.99,
-      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
-    },
-    {
-      id: 4,
-      title: "100 Days of Code: Python",
-      instructor: "Dr. Angela Yu",
-      rating: 4.7,
-      price: 84.99,
-      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
-    },
-    {
-      id: 5,
-      title: "100 Days of Code: Python",
-      instructor: "Dr. Angela Yu",
-      rating: 4.7,
-      price: 84.99,
-      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
-    },
-  ],
-  "New": [
-    {
-      id: 1,
-      title: "The Complete Excel Bootcamp",
-      instructor: "Dr. Angela Yu",
-      rating: 4.8,
-      price: 89.99,
-      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
-    },
-  ],
-  "Trending": [
-    {
-      id: 1,
-      title: "The Complete Web Dev Bootcamp",
-      instructor: "Dr. Angela Yu",
-      rating: 4.8,
-      price: 89.99,
-      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
-    },
-  ],
-};
-
-
-const instructors = [
-  {
-    name: "Jonas Schmedtmann",
-    subject: "JavaScript, React JS",
-    rating: 4.7,
-    students: "21,19,700",
-    courses: 7,
-    image: "https://img-c.udemycdn.com/user/200_H/7799204_2091_6.jpg"
-  },
-  {
-    name: "Maximilian Schwarzmüller",
-    subject: "Angular, Next.js",
-    rating: 4.6,
-    students: "32,81,264",
-    courses: 63,
-    image: "https://img-c.udemycdn.com/user/200_H/13952972_151f_14.jpg"
-  },
-  {
-    name: "Academind by Maximilian Schwarzmüller",
-    subject: "Docker, Django",
-    rating: 4.6,
-    students: "32,43,848",
-    courses: 48,
-    image: "https://img-c.udemycdn.com/user/200_H/13952972_151f_14.jpg"
-  },
-  {
-    name: "Stephen Grider",
-    subject: "React JS, Node.Js",
-    rating: 4.6,
-    students: "15,01,613",
-    courses: 37,
-    image: "https://img-c.udemycdn.com/user/200_H/5487312_d44d_13.jpg"
-  }
-];
-
-
+import axios from 'axios';
 
 function Courses() {
   const [category, setCategory] = useState("Most popular");
+  const [allCourses, setAllCourses] = useState({});
   const [activeStep, setActiveStep] = useState(0);
+    const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    fetchCourses();
+    checkAdminStatus();
+  }, []);
+
+  const fetchCourses = async () => {
+    try {
+      const res = await axios.get("http://localhost:5002/courses/all");
+      const courses = res.data;
+
+      const grouped = courses.reduce((acc, course) => {
+        const cat = course.category || "Uncategorized";
+        if (!acc[cat]) acc[cat] = [];
+        acc[cat].push(course);
+        return acc;
+      }, {});
+
+      setAllCourses(grouped);
+
+      const categories = Object.keys(grouped);
+      if (categories.length > 0) {
+        setCategory(categories[0]);
+      }
+
+    } catch (err) {
+      console.error("Error fetching courses:", err);
+    }
+  };
 
   const handleNext = () => {
-    if (activeStep < courseCategories[category].length - 1) {
+    if (activeStep < chunkCourses(allCourses[category] || [], 4).length - 1) {
       setActiveStep((prevStep) => prevStep + 1);
     }
   };
@@ -148,85 +74,114 @@ function Courses() {
     }
     return chunks;
   };
+
+
+  const checkAdminStatus = () => {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user && user.role === true) {
+      setIsAdmin(true);
+    }
+  };
   
-  const courseChunks = chunkCourses(courseCategories[category], 4);
-  
+
+  const handleDeleteCourse = async (id) => {
+    try {
+      const token = localStorage.getItem("token");
+      await axios.delete(`http://localhost:5002/courses/delete/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+      fetchCourses();
+    } catch (error) {
+      console.error("Error deleting course:", error);
+    }
+  };
+
+
+  const courseChunks = chunkCourses(allCourses[category] || [], 4);
 
   return (
     <div>
-<Navbar/>
-    <NewNavbar/>
-    <Container sx={{ mt: 8 }}>
-      <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
-      Courses
-      </Typography>
-      <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
-      Courses to get you started
-      </Typography>
-      <Typography variant="h6" gutterBottom >
-      Explore courses from experienced, real-world experts.
-      </Typography>
-
-      
-    
-      <Tabs
-        value={category}
-        onChange={(e, newValue) => {
-          setCategory(newValue);
-          setActiveStep(0); 
-        }}
-        sx={{ mb: 4 }}
-      >
-        {Object.keys(courseCategories).map((course, index) => (
-          <Tab key={index} label={course} value={course} />
-        ))}
-      </Tabs>
-
-      <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
-        <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
-          Explore {category} Courses
+      <Navbar />
+      <NewNavbar />
+      <Container sx={{ mt: 8 }}>
+        <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
+          Courses
+        </Typography>
+        <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
+          Courses to get you started
+        </Typography>
+        <Typography variant="h6" gutterBottom>
+          Explore courses from experienced, real-world experts.
         </Typography>
 
-        <Box sx={{ position: "relative", mt: 3,fontFamily:'inter san seriff' }}>
-          <SwipeableViews index={activeStep} onChangeIndex={setActiveStep} enableMouseEvents>
-          {courseChunks.map((chunk, index) => (
-  <Grid container spacing={2} key={index}>
-    {chunk.map((course) => (
-      <Grid item xs={12} sm={6} md={3} key={course.id}>
-        <CourseCard course={course} />
-      </Grid>
-    ))}
-  </Grid>
-))}
-          </SwipeableViews>
+        <Tabs
+          value={category}
+          onChange={(e, newValue) => {
+            setCategory(newValue);
+            setActiveStep(0);
+          }}
+          sx={{ mb: 4 ,textTransform:'none'}}
+        >
+          {Object.keys(allCourses).map((courseCat, index) => (
+            <Tab key={index} label={courseCat} value={courseCat}        sx={{ fontFamily: "Inter, sans-serif", textTransform: "none" }} />
+          ))}
+        </Tabs>
 
-          <MobileStepper
-            variant="dots"
-            steps={courseChunks.length}
-            position="static"
-            activeStep={activeStep}
-            sx={{ mt: 2, display: "flex", justifyContent: "center", alignItems: "center" }}
-            nextButton={
-              <IconButton onClick={handleNext} disabled={activeStep === courseCategories[category].length - 1}>
-                <KeyboardArrowRight />
-              </IconButton>
-            }
-            backButton={
-              <IconButton onClick={handleBack} disabled={activeStep === 0}>
-                <KeyboardArrowLeft />
-              </IconButton>
-            }
-          />
-        </Box>
-      </Paper>
-      <Instructors/>
+        <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
+          <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
+            Explore {category} Courses
+          </Typography>
+
+          <Box sx={{ position: "relative", mt: 3, fontFamily: 'Inter, sans-serif' }}>
+            <SwipeableViews index={activeStep} onChangeIndex={setActiveStep} enableMouseEvents>
+              {courseChunks.map((chunk, index) => (
+                <Grid container spacing={2} key={index}>
+                  {chunk.map((course) => (
+                    <Grid item xs={12} sm={6} md={3} key={course._id}>
+                      <CourseCard course={course} isAdmin={isAdmin} onDelete={handleDeleteCourse}  />
+                    </Grid>
+                  ))}
+                </Grid>
+              ))}
+            </SwipeableViews>
+
+            <MobileStepper
+              variant="dots"
+              steps={courseChunks.length}
+              position="static"
+              activeStep={activeStep}
+              sx={{
+                mt: 2,
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center"
+              }}
+              nextButton={
+                <IconButton
+                  onClick={handleNext}
+                  disabled={activeStep === courseChunks.length - 1}
+                >
+                  <KeyboardArrowRight />
+                </IconButton>
+              }
+              backButton={
+                <IconButton
+                  onClick={handleBack}
+                  disabled={activeStep === 0}
+                >
+                  <KeyboardArrowLeft />
+                </IconButton>
+              }
+            />
+          </Box>
+        </Paper>
+        <Instructors />
       </Container>
-      <Footer/>
-        </div>
-  )
+      <Footer />
+    </div>
+  );
 }
 
-export default Courses
-
-
-
+export default Courses;

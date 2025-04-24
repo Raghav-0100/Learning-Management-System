@@ -23,6 +23,7 @@ import { Popover } from '@mui/material';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import axios from 'axios';
 import { useCart } from './CartContext'; 
+import Account from './Account';
 
 
 const banners = [
@@ -72,9 +73,9 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     paddingLeft: `calc(1em + ${theme.spacing(4)})`,
     transition: theme.transitions.create('width'),
     [theme.breakpoints.up('sm')]: {
-      width: '12ch',
+      width: '20ch',
       '&:focus': {
-        width: '19ch',
+        width: '21ch',
       },
     },
   },
@@ -193,7 +194,7 @@ function Navbar() {
     link.rel = 'stylesheet';
     document.head.appendChild(link);
   
-    const token = localStorage.getItem("jwt"); 
+    const token = localStorage.getItem("token"); 
     if (token) {
       setIsAuthenticated(true);
     }
@@ -204,7 +205,8 @@ function Navbar() {
   
 
   const handleLogout = () => {
-    localStorage.removeItem("jwt");
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
 
     setTimeout(() => {
       window.location.href = "http://localhost:5002/logout";
@@ -214,7 +216,7 @@ function Navbar() {
 
 
   return (
-    <Box sx={{ fontFamily: 'Inter, sans-serif' }}>
+    <Box sx={{ fontFamily: 'Inter, sans-serif' ,color:'black'}}> 
     <AppBar
       position="sticky"
       sx={{
@@ -227,8 +229,8 @@ function Navbar() {
         fontFamily: 'Inter, sans-serif',
       }}
     >
-      <Toolbar disableGutters sx={{ px: 2 }}>
-        <AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+      <Toolbar disableGutters sx={{ px: 2 ,color:'black'}}>
+
   
         <Typography
           variant="h6"
@@ -246,11 +248,11 @@ function Navbar() {
           }}
         >
           <img
-            src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy-inverted.svg"
+          src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy.svg"
             alt="Udemy logo"
-            style={{ backgroundColor: 'black', padding: '4px', borderRadius: '4px' }}
+            style={{ height: '30px', backgroundColor: 'white', padding: '3px', borderRadius: '3px' }}
           />
-          LMS
+      
         </Typography>
   
 
@@ -297,7 +299,7 @@ function Navbar() {
             textDecoration: 'none',
           }}
         >
-          LMS
+          
         </Typography>
   
         <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, fontFamily: 'Inter, sans-serif' }}>
@@ -396,7 +398,7 @@ function Navbar() {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        '&:hover': { backgroundColor: '#6d28d2', color: 'white' },
+                        '&:hover': { backgroundColor: '#6d28d2', color: "#666" },
                       }}
                     >
                       {subItem}
@@ -425,7 +427,7 @@ function Navbar() {
         </Search>
 
        
-<IconButton component={Link} to="/Cart" sx={{ p: 1 }}>
+<IconButton component={Link} to="/Cart" sx={{ p: 2}}>
   <Badge badgeContent={cartItemCount} color="primary" overlap="circular">
     <ShoppingCartIcon fontSize="small" />
   </Badge>

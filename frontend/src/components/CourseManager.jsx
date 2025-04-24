@@ -1,152 +1,169 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Box, TextField, Button, Typography, MenuItem, Select, InputLabel, FormControl, Grid, Card, CardContent, CardActions, Snackbar, Alert
+  Container, Paper, Box, TextField, Button, Typography,
+  MenuItem, Select, InputLabel, FormControl, Snackbar, Alert
 } from '@mui/material';
 import axios from 'axios';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import { useNavigate } from 'react-router-dom';
+import ImageUploadField from './ImageUploadField';
 
 
 
 function CourseManager() {
-    
-const navigate = useNavigate();
+  const navigate = useNavigate();
   const [courses, setCourses] = useState([]);
   const [courseForm, setCourseForm] = useState({
     title: '',
+    subtitle: '',
     instructor: '',
     rating: '',
     price: '',
-    image: '',
-    category: ''
+    image: null,
+    category: '',
+    whatYouWillLearn: '',
+    courseIncludes: ''
   });
 
   const [alert, setAlert] = useState({ open: false, message: '', severity: 'success' });
 
-  const predefinedCategories = ['Development', 'Design', 'Writing', 'Marketing','Video & Animation','Music & Audio','Business','AI Services','Lifestyle','Tech Support'];
-
-  useEffect(() => {
-    // fetchCourses();
-  }, []);
+  const predefinedCategories = [
+    'Development', 'Design', 'Writing', 'Marketing',
+    'VideoAnimation', 'MusicAudio', 'Business', 'AIServices',
+    'Lifestyle', 'TechSupport'
+  ];
 
   const getAuthHeaders = () => {
     const token = localStorage.getItem("token");
-    console.log("🔐 Token used in header:", token);
-
-    if (!token) {
-      console.warn("⚠️ No token found in localStorage!");
-    }
-
     return {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
+      headers: { Authorization: `Bearer ${token}` }
     };
   };
 
   const handleAddCourse = async () => {
     try {
-      const preparedCourse = {
-        ...courseForm,
-        rating: Number(courseForm.rating),
-        price: Number(courseForm.price)
-      };
-      const response = await axios.post('http://localhost:5002/courses/add', preparedCourse, getAuthHeaders());
+      const formData = new FormData();
+      formData.append('title', courseForm.title);
+      formData.append('subtitle', courseForm.subtitle);
+      formData.append('instructor', courseForm.instructor);
+      formData.append('rating', Number(courseForm.rating));
+      formData.append('price', Number(courseForm.price));
+      formData.append('image', courseForm.image);
+      formData.append('category', courseForm.category);
+
+
+      const wylArray = courseForm.whatYouWillLearn.split(',').map(item => item.trim());
+      const ciArray = courseForm.courseIncludes.split(',').map(item => item.trim());
+
+      wylArray.forEach(item => formData.append('whatYouWillLearn', item));
+      ciArray.forEach(item => formData.append('courseIncludes', item));
+
+      const response = await axios.post(
+        'http://localhost:5002/courses/add',
+        formData,
+        {
+          ...getAuthHeaders(),
+          headers: {
+            ...getAuthHeaders().headers,
+            'Content-Type': 'multipart/form-data'
+          }
+        }
+      );
+
       console.log("Course added:", response.data);
-      setCourseForm({ title: '', instructor: '', rating: '', price: '', image: '', category: '' });
+
+
+      setCourseForm({
+        title: '',
+        subtitle: '',
+        instructor: '',
+        rating: '',
+        price: '',
+        image: null,
+        category: '',
+        whatYouWillLearn: '',
+        courseIncludes: ''
+      });
+
       setAlert({ open: true, message: 'Course added successfully!', severity: 'success' });
-  
-      navigate(`/category/all/${preparedCourse.category}`);
+      navigate(`/category/all/${courseForm.category}`);
     } catch (error) {
       console.error("Error adding course:", error.response?.data || error.message);
       const message = error.response?.data?.error || 'Error adding course';
       setAlert({ open: true, message, severity: 'error' });
     }
   };
-  
-  const handleDeleteCourse = async (id) => {
-    try {
-      const response = await axios.delete(`http://localhost:5002/courses/delete/${id}`, getAuthHeaders());
-      console.log("Course deleted:", response.data);
-      setAlert({ open: true, message: 'Course deleted!', severity: 'info' });
-    } catch (error) {
-      console.error("Error deleting course:", error.response?.data || error.message);
-      const message = error.response?.data?.error || 'Error deleting course';
-      setAlert({ open: true, message, severity: 'error' });
-    }
-  };
 
   return (
-    <>
-      <Navbar />    
-      <Box mb={4}>
-        <Typography variant="h4" ml={3} mb={3} mt={2}>Course Management</Typography>
-        <Typography variant="h6" ml={3}>Add Course</Typography>
-        <Grid container spacing={2} mt={1}>
-          {['title', 'instructor', 'rating', 'price', 'image'].map((field) => (
-            <Grid item xs={12} sm={6} md={4} key={field}>
+    <div style={{ fontFamily: "Inter, sans-serif" }}>
+      <Navbar />
+      <div style={{mb:2, display: "flex", flexDirection: "row", alignItems: "flex-start", margin: "3rem 2rem", gap: "3rem", flexWrap: "wrap" }}>
+        <img
+          alt="Update Illustration"
+          src="https://frontends.udemycdn.com/components/auth/desktop-illustration-x1.webp"
+          style={{ width: "400px", height: "auto", objectFit: "cover", marginRight: "15px" }}
+        />
+
+        <div style={{ flex: 1, minWidth: 300, maxHeight: 900 ,mb:5}}>
+          <Paper elevation={3} sx={{ p: 2, maxWidth: 500, ml: 10,mb:5 }}>
+            <Typography variant="h4" mb={2} sx={{ fontWeight: "bold", fontFamily: "Inter,sans-serif" }}>Course Management</Typography>
+            <Typography variant="h6" mb={2}>Add Course</Typography>
+
+            <Box display="flex" flexDirection="column" gap={2}>
+              <TextField label="Title" fullWidth size="small" value={courseForm.title} onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })} />
+              <TextField label="Subtitle" fullWidth size="small" value={courseForm.subtitle} onChange={(e) => setCourseForm({ ...courseForm, subtitle: e.target.value })} />
+              <TextField label="Instructor" fullWidth size="small" value={courseForm.instructor} onChange={(e) => setCourseForm({ ...courseForm, instructor: e.target.value })} />
+              <TextField label="Rating" type="number" fullWidth size="small" value={courseForm.rating} onChange={(e) => setCourseForm({ ...courseForm, rating: e.target.value })} />
+              <TextField label="Price" type="number" fullWidth size="small" value={courseForm.price} onChange={(e) => setCourseForm({ ...courseForm, price: e.target.value })} />
+
               <TextField
+                label="What You Will Learn (comma separated)"
                 fullWidth
-                type={(field === 'rating' || field === 'price') ? 'number' : 'text'}
-                label={field.charAt(0).toUpperCase() + field.slice(1)}
-                value={courseForm[field]}
-                onChange={(e) => setCourseForm({ ...courseForm, [field]: e.target.value })}
+                size="small"
+                value={courseForm.whatYouWillLearn}
+                onChange={(e) => setCourseForm({ ...courseForm, whatYouWillLearn: e.target.value })}
               />
-            </Grid>
-          ))}
-          <Grid item xs={12} sm={6} md={4}>
-            <FormControl fullWidth>
-              <InputLabel>Category</InputLabel>
-              <Select
-                value={courseForm.category}
-                label="Category"
-                onChange={(e) => setCourseForm({ ...courseForm, category: e.target.value })}
-              >
-                {predefinedCategories.map((cat) => (
-                  <MenuItem key={cat} value={cat}>{cat}</MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Grid>
-        </Grid>
-        <Box mt={2}>
-          <Button variant="contained" onClick={handleAddCourse}>Add Course</Button>
-        </Box>
-      </Box>
 
-      <Box>
-        <Grid container spacing={2} mt={1}>
-          {courses.map((course) => (
-            <Grid item xs={12} sm={6} md={4} key={course._id}>
-              <Card>
-                <CardContent>
-                  <Typography variant="h6">{course.title}</Typography>
-                  <Typography>Instructor: {course.instructor}</Typography>
-                  <Typography>Rating: {course.rating}</Typography>
-                  <Typography>Price: ₹{course.price}</Typography>
-                  <Typography>Category: {typeof course.category === 'string' ? course.category : course.category?.name || 'N/A'}</Typography>
-                </CardContent>
-                <CardActions>
-                  <Button color="error" onClick={() => handleDeleteCourse(course._id)}>Delete</Button>
-                </CardActions>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-      </Box>
+              <TextField
+                label="Course Includes (comma separated)"
+                fullWidth
+                size="small"
+                value={courseForm.courseIncludes}
+                onChange={(e) => setCourseForm({ ...courseForm, courseIncludes: e.target.value })}
+              />
 
-      <Snackbar
-        open={alert.open}
-        autoHideDuration={3000}
-        onClose={() => setAlert({ ...alert, open: false })}
-      >
+              <ImageUploadField courseForm={courseForm} setCourseForm={setCourseForm} />
+
+              <FormControl fullWidth size="small">
+                <InputLabel>Category</InputLabel>
+                <Select
+                  value={courseForm.category}
+                  label="Category"
+                  onChange={(e) => setCourseForm({ ...courseForm, category: e.target.value })}
+                >
+                  {predefinedCategories.map((cat) => (
+                    <MenuItem key={cat} value={cat}>{cat}</MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+
+              <Button variant="contained" onClick={handleAddCourse} sx={{ mt: 2, textTransform: 'none' }}>
+                Add Course
+              </Button>
+            </Box>
+          </Paper>
+        </div>
+      </div>
+
+      <Snackbar open={alert.open} autoHideDuration={3000} onClose={() => setAlert({ ...alert, open: false })}>
         <Alert severity={alert.severity} onClose={() => setAlert({ ...alert, open: false })}>
           {alert.message}
         </Alert>
       </Snackbar>
-      <Footer />
-    </>
+
+<Footer/>
+    </div>
   );
 }
 

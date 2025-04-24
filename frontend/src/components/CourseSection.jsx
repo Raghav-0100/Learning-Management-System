@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Container,
@@ -16,118 +16,44 @@ import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
 import SwipeableViews from "react-swipeable-views";
 import CourseCard from "./CourseCard.jsx";
-import Course from "./NavbarLinks/Course.jsx";
-import Footer from "./Footer.jsx";
-
-const courseCategories = {
-  "Python": [
-    {
-      id: 1,
-      title: "100 Days of Code: Python",
-      instructor: "Dr. Angela Yu",
-      rating: 4.7,
-      ratingCount: 241563,
-      price: 84.99,
-      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
-    },
-    {
-      id: 2,
-      title: "100 Days of Code: Python",
-      instructor: "Dr. Angela Yu",
-      rating: 4.7,
-      ratingCount: 241563,
-      price: 84.99,
-      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
-    },
-    {
-      id: 3,
-      title: "100 Days of Code: Python",
-      instructor: "Dr. Angela Yu",
-      rating: 4.7,
-      ratingCount: 241563,
-      price: 84.99,
-      image: "https://img-c.udemycdn.com/course/240x135/2776760_f176_10.jpg",
-    },
-  ],
-  "Excel": [
-    {
-      id: 4,
-      title: "The Complete Excel Bootcamp",
-      instructor: "Dr. Angela Yu",
-      rating: 4.8,
-      ratingCount: 185634,
-      price: 89.99,
-      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
-    },
-  ],
-  "Web Development": [
-    {
-      id: 5,
-      title: "The Complete Web Dev Bootcamp",
-      instructor: "Dr. Angela Yu",
-      rating: 4.8,
-      ratingCount: 185634,
-      price: 89.99,
-      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
-    },
-  ],
-  "JavaScript": [
-    {
-      id: 6,
-      title: "The Complete JavaScript Bootcamp",
-      instructor: "Dr. Angela Yu",
-      rating: 4.8,
-      ratingCount: 185634,
-      price: 89.99,
-      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
-    },
-  ],
-  "Data Science": [
-    {
-      id: 7,
-      title: "The Complete Data Science Bootcamp",
-      instructor: "Dr. Angela Yu",
-      rating: 4.8,
-      ratingCount: 185634,
-      price: 89.99,
-      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
-    },
-  ],
-  "AWS Certification": [
-    {
-      id: 8,
-      title: "The Complete AWS Bootcamp",
-      instructor: "Dr. Angela Yu",
-      rating: 4.8,
-      ratingCount: 185634,
-      price: 89.99,
-      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
-    },
-  ],
-  "Drawing": [
-    {
-      id: 9,
-      title: "The Complete Drawing Bootcamp",
-      instructor: "Dr. Angela Yu",
-      rating: 4.8,
-      ratingCount: 185634,
-      price: 89.99,
-      image: "https://img-c.udemycdn.com/course/240x135/1565838_e54e_16.jpg",
-    },
-  ],
-};
+import axios from "axios";
 
 const CourseSection = () => {
   const navigate = useNavigate();
-  const [category, setCategory] = useState("Python");
+  const [category, setCategory] = useState("Marketing");
+  const [allCourses, setAllCourses] = useState({});
   const [activeStep, setActiveStep] = useState(0);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    fetchCourses();
+    checkAdminStatus();
+  }, []);
+
+  const fetchCourses = async () => {
+    try {
+      const res = await axios.get("http://localhost:5002/courses/all");
+      const courses = res.data;
+
+      const grouped = courses.reduce((acc, course) => {
+        const cat = course.category || "Uncategorized";
+        if (!acc[cat]) acc[cat] = [];
+        acc[cat].push(course);
+        return acc;
+      }, {});
+      
+      setAllCourses(grouped);
+    } catch (err) {
+      console.error("Error fetching courses:", err);
+    }
+  };
 
   const handleCourseClick = (courseId) => {
     navigate(`/course/${courseId}`);
   };
 
   const handleNext = () => {
-    if (activeStep < courseCategories[category].length - 1) {
+    if (activeStep < (allCourses[category]?.length || 0) / 4 - 1) {
       setActiveStep((prevStep) => prevStep + 1);
     }
   };
@@ -146,7 +72,30 @@ const CourseSection = () => {
     return chunks;
   };
 
-  const courseChunks = chunkCourses(courseCategories[category], 4);
+  const checkAdminStatus = () => {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user && user.role === true) {
+      setIsAdmin(true);
+    }
+  };
+  
+
+  const handleDeleteCourse = async (id) => {
+    try {
+      const token = localStorage.getItem("token");
+      await axios.delete(`http://localhost:5002/courses/delete/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+      fetchCourses();
+    } catch (error) {
+      console.error("Error deleting course:", error);
+    }
+  };
+
+
+  const courseChunks = chunkCourses(allCourses[category] || [], 4);
 
   return (
     <Container sx={{ mt: 8, fontFamily: "Inter, sans-serif" }}>
@@ -166,12 +115,12 @@ const CourseSection = () => {
         }}
         sx={{ mb: 4, fontFamily: "Inter, sans-serif" }}
       >
-        {Object.keys(courseCategories).map((course, index) => (
+        {Object.keys(allCourses).map((courseCat, index) => (
           <Tab
             key={index}
-            label={course}
-            value={course}
-            sx={{ fontFamily: "Inter, sans-serif" }}
+            label={courseCat}
+            value={courseCat}
+            sx={{ fontFamily: "Inter, sans-serif", textTransform: "none" }}
           />
         ))}
       </Tabs>
@@ -201,10 +150,11 @@ const CourseSection = () => {
             {courseChunks.map((chunk, index) => (
               <Grid container spacing={2} key={index}>
                 {chunk.map((course) => (
-                  <Grid item xs={12} sm={6} md={3} key={course.id}>
+                  <Grid item xs={12} sm={6} md={3} key={course._id}>
                     <CourseCard
                       course={course}
-                      onClick={() => handleCourseClick(course.id)}
+                      isAdmin={isAdmin} onDelete={handleDeleteCourse} 
+                      onClick={() => handleCourseClick(course._id)}
                     />
                   </Grid>
                 ))}
@@ -227,7 +177,7 @@ const CourseSection = () => {
             nextButton={
               <IconButton
                 onClick={handleNext}
-                disabled={activeStep === courseCategories[category].length - 1}
+                disabled={activeStep >= courseChunks.length - 1}
               >
                 <KeyboardArrowRight />
               </IconButton>
@@ -248,3 +198,4 @@ const CourseSection = () => {
 };
 
 export default CourseSection;
+

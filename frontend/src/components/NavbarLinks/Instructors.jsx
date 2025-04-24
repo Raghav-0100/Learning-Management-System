@@ -21,7 +21,7 @@ const instructors = [
       rating: 4.7,
       students: "21,19,700",
       courses: 7,
-      image: "https://img-c.udemycdn.com/user/200_H/7799204_2091_6.jpg"
+      image: "https://s.udemycdn.com/teaching/billboard-desktop-v4.jpg"
     },
     {
       name: "Maximilian Schwarzmüller",
@@ -29,7 +29,7 @@ const instructors = [
       rating: 4.6,
       students: "32,81,264",
       courses: 63,
-      image: "https://img-c.udemycdn.com/user/200_H/13952972_151f_14.jpg"
+      image: "https://s.udemycdn.com/browse_components/billboard/fallback_banner_image_udlite.jpg"
     },
     {
       name: "Academind by Maximilian Schwarzmüller",
@@ -37,7 +37,7 @@ const instructors = [
       rating: 4.6,
       students: "32,43,848",
       courses: 48,
-      image: "https://img-c.udemycdn.com/user/200_H/13952972_151f_14.jpg"
+      image: "https://s.udemycdn.com/teaching/billboard-desktop-v4.jpg"
     },
     {
       name: "Stephen Grider",
@@ -45,7 +45,7 @@ const instructors = [
       rating: 4.6,
       students: "15,01,613",
       courses: 37,
-      image: "https://img-c.udemycdn.com/user/200_H/5487312_d44d_13.jpg"
+      image: "https://s.udemycdn.com/teaching/billboard-desktop-v4.jpg"
     }
   ];
   

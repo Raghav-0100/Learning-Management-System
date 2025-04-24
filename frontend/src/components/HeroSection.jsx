@@ -74,19 +74,3 @@ const HeroSection = () => {
 
 export default HeroSection;
 
-
-
- 
-//   return user ? (
-//     <div>
-//       <h2>Welcome, {user.username}</h2>
-//       <h4>Email: {user.email}</h4>
-//       <button onClick={handleLogout}>Logout</button>
-//     </div>
-//   ) : (
-//     <h2>Loading...</h2>
-//   );
-// };
-
-
-

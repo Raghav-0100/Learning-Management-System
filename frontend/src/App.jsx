@@ -34,6 +34,7 @@ import Payment from './components/PaymentMethods.jsx';
 import CourseManager from './components/CourseManager.jsx';
 import axios from 'axios';
 import CategoryPage from './components/CategoryPage';
+import UpdateCourse from './components/UpdateCourse.jsx';
 
 axios.defaults.baseURL = 'http://localhost:5002'; 
 
@@ -85,6 +86,7 @@ const App = () => {
           <Route path="/Payment" element={<Payment />} />
           <Route path="/manage-courses" element={<CourseManager />} />
           <Route path="/courses/:category" element={<CategoryPage />} />
+          <Route path="/update-course/:id" element={<UpdateCourse />} />
         </Routes>
       {/* </Box> */}
 

@@ -17,7 +17,7 @@ export default function Home() {
     const urlParams = new URLSearchParams(window.location.search);
     const token = urlParams.get('token');
     if (token) {
-      localStorage.setItem("jwt", token);
+      localStorage.setItem("token", token);
       window.location.href = "/";
     }
   }, []);

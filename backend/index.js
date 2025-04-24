@@ -2,73 +2,79 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 dotenv.config();
+
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import userRoute from "./routes/UserRoute.js";
-import ProfileRoute from "./routes/ProfileRoute.js"; 
 import session from "express-session";
-import passport from 'passport'; 
-import './passport.js';
-import jwt from 'jsonwebtoken';
-import courseRoute from './routes/courseRoute.js';
-import category from './routes/courseCategoryRoute.js'
+import passport from "passport";
+import jwt from "jsonwebtoken";
+import path from "path";
+import { fileURLToPath } from "url";
+import userRoute from "./routes/UserRoute.js";
+import ProfileRoute from "./routes/ProfileRoute.js";
+import courseRoute from "./routes/courseRoute.js";
+import categoryRoute from "./routes/courseCategoryRoute.js";
+import "./passport.js";
 
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 
 
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use(cors({
-  origin: process.env.FRONTEND_URL, 
+  origin: process.env.FRONTEND_URL,
   credentials: true,
-  allowedHeaders: ['Content-Type', 'Authorization'],
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+  allowedHeaders: ["Content-Type", "Authorization"],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
 }));
 
-
-console.log("Allowed origin:", process.env.FRONTEND_URL);
 
 app.use(express.json());
 app.use(cookieParser());
 
 
 app.use(session({
-    secret: 'your-secret-key',
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      secure: false, 
-      httpOnly: true
-    }
-  }));
-  
+  secret: process.env.SESSION_SECRET || process.env.JWT_SECRET_KEY,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: false,
+    httpOnly: true
+  }
+}));
+
+
 app.use(passport.initialize());
 app.use(passport.session());
 
 
 app.get('/auth/google',
-  passport.authenticate('google', { scope: ['profile', 'email'] }));
+  passport.authenticate('google', { scope: ['profile', 'email'] })
+);
 
-  app.get('/auth/google/callback',
-    passport.authenticate('google', { failureRedirect: `${process.env.FRONTEND_URL}/Login` }),
-    (req, res) => {
-      const user = req.user;
-  
-      const token = jwt.sign(
-        {
-          username: user.username,
-          email: user.email,
-          photo: user.photo
-        },
-        'your-secret-key', 
-        { expiresIn: '1h' }
-      );
-  
-      res.redirect(`${process.env.FRONTEND_URL}/auth-success?token=${token}`);
+app.get('/auth/google/callback',
+  passport.authenticate('google', { failureRedirect: `${process.env.FRONTEND_URL}/login` }),
+  (req, res) => {
+    const user = req.user;
 
-    }
-  );
-  
+    const token = jwt.sign(
+      {
+        userId: user._id, 
+        username: user.username,
+        email: user.email,
+        photo: user.picture,
+      },
+      process.env.JWT_SECRET_KEY || "your-secret-key",
+      { expiresIn: "1h" }
+    );
+
+    res.redirect(`${process.env.FRONTEND_URL}/auth-success?token=${token}`);
+  }
+);
 
 app.get('/logout', (req, res) => {
   req.logout(() => {
@@ -78,22 +84,22 @@ app.get('/logout', (req, res) => {
 
 
 app.get('/user', (req, res) => {
+  console.log(req.user)
   if (req.user) {
     return res.json({
-      username: req.user.username || req.user.displayName || '',
-      email: req.user.email || req.user.emails?.[0]?.value || '',
-      photo: req.user.photo || req.user.photos?.[0]?.value || ''
+      username: req.user.username || "",
+      email: req.user.email || "",
+      photo: req.user.picture || ""
     });
   } else {
     res.json(null);
   }
 });
 
-
 app.use("/user", userRoute);
-app.use("/profile",ProfileRoute);
-app.use('/courses', courseRoute);
-app.use('/category',category)
+app.use("/profile", ProfileRoute);
+app.use("/courses", courseRoute);
+app.use("/category", categoryRoute);
 
 
 try {

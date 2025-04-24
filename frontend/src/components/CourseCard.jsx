@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Card,
   CardContent,
@@ -11,21 +11,49 @@ import {
   CardActionArea,
   CardActions
 } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useCart } from './CartContext.jsx';
 
-const CourseCard = ({ course, isAdmin = false, onDelete }) => {
-  const [addedToCart, setAddedToCart] = useState(false);
+const CourseCard = ({ course, isAdmin, onDelete }) => {
+  const navigate = useNavigate();
+  const { addToCart, removeFromCart, cartItems } = useCart();
 
-  const handleAddToCart = (e) => {
+  const isAlreadyInCart = cartItems.some(item => item._id === course._id);
+
+  const handleAddToCart = async (e) => {
+    e.preventDefault();
     e.stopPropagation();
-    // your existing addToCart logic here if needed
-    setAddedToCart(true);
+    console.log("Add to Cart Clicked", course._id); 
+  
+    try {
+      await addToCart(course);
+    } catch (err) {
+      console.error("Cart Error:", err);
+    }
+  };
+  
+
+  const handleCart = (e) => {
+    navigate(`/cart`);
+  };
+
+  const handleUpdateCourse = () => {
+    navigate(`/update-course/${course._id}`);
+  };
+
+  const handleCourse = () => {
+    navigate(`/course/${course._id}`);
   };
 
   return (
     <Card sx={{ maxWidth: 280, height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <CardActionArea sx={{ flexGrow: 1 }}>
-        <CardMedia component="img" height="160" image={course.image} alt={course.title} />
+      <CardActionArea sx={{ flexGrow: 1 }} onClick={handleCourse}>
+        <CardMedia
+          component="img"
+          height="160"
+          image={`http://localhost:5002${course.image}`}
+          alt={course.title}
+        />
         <CardContent>
           <Typography variant="h6" gutterBottom>{course.title}</Typography>
           <Typography variant="body2">{course.instructor}</Typography>
@@ -36,26 +64,37 @@ const CourseCard = ({ course, isAdmin = false, onDelete }) => {
           {course.bestseller && (
             <Chip label="Bestseller" size="small" sx={{ mt: 1, bgcolor: '#eceb98', color: '#3d3c0a' }} />
           )}
-          <Typography variant="h6" mt={2}>₹{course.price.toFixed(2)}</Typography>
+          <Typography variant="h6" mt={2}>$ {course.price.toFixed(2)}</Typography>
         </CardContent>
       </CardActionArea>
 
       <CardActions>
-        {addedToCart ? (
-          <Link to="/Cart" style={{ width: '100%' }}>
-            <Button fullWidth variant="contained" color="primary">Go to Cart</Button>
-          </Link>
-        ) : (
-          <Button fullWidth variant="contained" onClick={handleAddToCart}>Add to Cart</Button>
-        )}
-
-        {isAdmin && (
+        {isAdmin ? (
+          <>
+            <Button fullWidth variant="outlined" color="primary" onClick={handleUpdateCourse} sx={{ textTransform: 'none' }}>
+              Update
+            </Button>
+            <Button fullWidth variant="outlined" color="error" onClick={() => onDelete(course._id)} sx={{ textTransform: 'none' }}>
+              Delete
+            </Button>
+          </>
+        ) : isAlreadyInCart ? (
           <Button
             fullWidth
-            color="error"
-            onClick={() => onDelete(course._id)}
+            variant="contained"
+            onClick={handleCart}
+            sx={{ textTransform: 'none' }}
           >
-            Delete
+            Go to cart
+          </Button>
+        ) : (
+          <Button
+            fullWidth
+            variant="contained"
+            onClick={handleAddToCart}
+            sx={{ textTransform: 'none' }}
+          >
+            Add to Cart
           </Button>
         )}
       </CardActions>

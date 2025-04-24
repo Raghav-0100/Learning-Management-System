@@ -1,7 +1,7 @@
 import express from "express";
 import { createProfile, updateProfile, getProfile, uploadImageProfile} from "../controller/Profilecontroller.js";
 import { authenticate } from "../middleware/authenticate.js";
-import upload from '../middleware/upload.js';
+import upload1 from '../middleware/upload1.js';
 import Profile from '../model/ProfileModel.js';
 
 
@@ -28,7 +28,7 @@ router.get('/user/:userId', async (req, res) => {
 router.post("/create", authenticate, createProfile);
 router.put("/update/:id", authenticate, updateProfile);
 router.get("/me", authenticate, getProfile);
-router.post('/upload/:id', upload.single('image'), uploadImageProfile);
+router.post('/upload/:id', upload1.single('image'), uploadImageProfile);
 
 
 export default router;

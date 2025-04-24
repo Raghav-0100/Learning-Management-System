@@ -1,8 +1,8 @@
 import User from "../model/UserModel.js";
 import bcrypt from "bcryptjs";
 import { generateTokenAndSaveInCookies } from "../jwt/token.js";
-import { userSchema ,userloginSchema} from "../model/ValidateSchema.js";
-import { successResponse, errorResponse } from ".././response.js";
+import { userSchema, userloginSchema } from "../model/ValidateSchema.js";
+import { successResponse, errorResponse } from "../response.js";
 
 export const register = async (req, res) => {
   try {
@@ -15,22 +15,32 @@ export const register = async (req, res) => {
     }
 
     const user = await User.aggregate([
-      {'$match':{
-          '$or': [{ email: email }, { username: username }]
-    }}
-  ]);
+      {
+        $match: {
+          $or: [{ email: email }, { username: username }]
+        }
+      }
+    ]);
 
-    if (user.length>0) {
+    if (user.length > 0) {
       return errorResponse(res, 400, "User already registered");
     }
 
-    const hashPassword = await bcrypt.hash(password,10);
+    const hashPassword = await bcrypt.hash(password, 10);
     const newUser = new User({ email, username, password: hashPassword });
     await newUser.save();
 
     if (newUser) {
       const token = await generateTokenAndSaveInCookies(newUser._id, res);
-      return successResponse(res, 201, "User registered successfully");
+
+      return res.status(201).json({
+        message: "User registered successfully",
+        token,
+        user: {
+          email: newUser.email,
+          username: newUser.username
+        }
+      });
     }
   } catch (error) {
     console.log(error);
@@ -38,75 +48,76 @@ export const register = async (req, res) => {
   }
 };
 
-  export const login = async (req, res) => {
+export const login = async (req, res) => {
   try {
     const { identifier, password } = req.body;
-   
-    const validation = userloginSchema.safeParse({ identifier,password });
+
+    const validation = userloginSchema.safeParse({ identifier, password });
     if (!validation.success) {
       const errorMessage = validation.error.errors.map((err) => err.message);
       return errorResponse(res, 400, errorMessage);
     }
 
-// console.log(password)
-// console.log(identifier)
-const user = await User.aggregate([
-  {
-    '$match': {
-      '$or': [
-        { 'email': identifier },
-        { 'username': identifier }
-      ]
-    }
-  },
-  {
-    '$project': {
-      'email': 1,
-      'username': 1,
-      'password': 1
-    }
-  }
-]);
-console.log(password)
-console.log(identifier)
+    const user = await User.aggregate([
+      {
+        $match: {
+          $or: [{ email: identifier }, { username: identifier }]
+        }
+      },
+      {
+        $project: {
+          email: 1,
+          username: 1,
+          password: 1,
+          role: 1, 
+        }
+      }
+    ]);
 
-if (user.length === 0) {
-  return errorResponse(res, 400, "Invalid username/email or password");
-}
-
-console.log("user",await user,bcrypt.compare(password, user[0].password))
-
-    if (!user || !user[0] ||  
-      !(await bcrypt.compare(password, user[0].password))) {
-
+    if (user.length === 0) {
       return errorResponse(res, 400, "Invalid username/email or password");
     }
 
-const token = await generateTokenAndSaveInCookies(user[0]._id, res);
-  return successResponse(res, 200, "User logged in successfully", { identifier, token });
- } catch (error) {
-  console.log(error);
-  return errorResponse(res, 500, `Internal server error: ${error.message}`);
-   }
- };
-
- 
- export const logout = (req, res, next) => {
-    try {
-      req.logout(function (err) {
-        if (err) return next(err);
-  
-        req.session.destroy(() => {
-          res.clearCookie("connect.sid");
-          res.clearCookie("jwt", { path: "/" });
-          return res.redirect("/"); 
-        });
-      });
-    } catch (error) {
-      console.log(error);
-      return errorResponse(res, 500, "Error logging out user");
+    const isMatch = await bcrypt.compare(password, user[0].password);
+    if (!isMatch) {
+      return errorResponse(res, 400, "Invalid username/email or password");
     }
-  };
+
+    const token = await generateTokenAndSaveInCookies(user[0]._id, res);
+
+    return res.status(200).json({
+      message: "User logged in successfully",
+      token,
+      user: {
+        email: user[0].email,
+        username: user[0].username,
+        role: user[0].role,
+        cart:user[0].cart 
+      }
+    });
+  } catch (error) {
+    console.log(error);
+    return errorResponse(res, 500, `Internal server error: ${error.message}`);
+  }
+};
+
+
+export const logout = (req, res, next) => {
+  try {
+    req.logout(function (err) {
+      if (err) return next(err);
+
+      req.session.destroy(() => {
+        res.clearCookie("connect.sid");
+        res.clearCookie("token", { path: "/" });
+        return res.redirect("/");
+      });
+    });
+  } catch (error) {
+    console.log(error);
+    return errorResponse(res, 500, "Error logging out user");
+  }
+};
 
 
 export const changePassword = async (req, res) => {
@@ -130,5 +141,7 @@ export const changePassword = async (req, res) => {
     errorResponse(res, 500, "Error changing password");
   }
 };
+
+
 
   
