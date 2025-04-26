@@ -6,12 +6,13 @@ import {
 import axios from 'axios';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import { useNavigate } from 'react-router-dom';
+import { useParams,useNavigate } from 'react-router-dom';
 import ImageUploadField from './ImageUploadField';
 
 
 
 function CourseManager() {
+const { courseId } = useParams();
   const navigate = useNavigate();
   const [courses, setCourses] = useState([]);
   const [courseForm, setCourseForm] = useState({
@@ -51,13 +52,15 @@ function CourseManager() {
       formData.append('price', Number(courseForm.price));
       formData.append('image', courseForm.image);
       formData.append('category', courseForm.category);
-
-
+  
       const wylArray = courseForm.whatYouWillLearn.split(',').map(item => item.trim());
       const ciArray = courseForm.courseIncludes.split(',').map(item => item.trim());
-
+  
       wylArray.forEach(item => formData.append('whatYouWillLearn', item));
       ciArray.forEach(item => formData.append('courseIncludes', item));
+
+
+
 
       const response = await axios.post(
         'http://localhost:5002/courses/add',
@@ -70,10 +73,12 @@ function CourseManager() {
           }
         }
       );
-
+  
       console.log("Course added:", response.data);
-
-
+  
+      const createdCourseId = response.data._id;  // ✅ Pick the new course's id
+      console.log("newId",createdCourseId);
+  
       setCourseForm({
         title: '',
         subtitle: '',
@@ -85,15 +90,17 @@ function CourseManager() {
         whatYouWillLearn: '',
         courseIncludes: ''
       });
-
+  
       setAlert({ open: true, message: 'Course added successfully!', severity: 'success' });
-      navigate(`/category/all/${courseForm.category}`);
+      navigate(`/addcoursecontent/${createdCourseId}`);
+  
     } catch (error) {
       console.error("Error adding course:", error.response?.data || error.message);
       const message = error.response?.data?.error || 'Error adding course';
       setAlert({ open: true, message, severity: 'error' });
     }
   };
+  
 
   return (
     <div style={{ fontFamily: "Inter, sans-serif" }}>

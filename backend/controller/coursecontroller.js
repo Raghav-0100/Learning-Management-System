@@ -2,45 +2,26 @@ import Course from '../model/Course.js';
 import { errorResponse } from '../response.js';
 import User from '../model/UserModel.js';
 
-
 export const addCourse = async (req, res) => {
   try {
-    const {
-      title,
-      subtitle,
-      instructor,
-      rating,
-      price,
-      category,
-      whatYouWillLearn,
-      courseIncludes
-    } = req.body;
-
-    const image = req.file
-      ? `/uploads/${req.file.filename}`
-      : "https://www.pngmart.com/files/23/Profile-PNG-Photo.png";
-
-    const course = new Course({
-      title,
-      subtitle,
-      instructor,
-      rating,
-      price,
-      image,
-      category,
-      whatYouWillLearn: Array.isArray(whatYouWillLearn)
-        ? whatYouWillLearn
-        : [whatYouWillLearn],
-      courseIncludes: Array.isArray(courseIncludes)
-        ? courseIncludes
-        : [courseIncludes]
+    const newCourse = new Course({
+      title: req.body.title,
+      subtitle: req.body.subtitle,
+      instructor: req.body.instructor,
+      rating: req.body.rating,
+      price: req.body.price,
+      category: req.body.category,
+      whatYouWillLearn: req.body.whatYouWillLearn,
+      courseIncludes: req.body.courseIncludes,
+      image: req.file ? `/uploads/${req.file.filename}` : undefined
     });
 
-    await course.save();
-    res.status(201).json({ message: 'Course added', course });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: 'Failed to add course' });
+    const savedCourse = await newCourse.save();  
+
+    res.status(201).json(savedCourse);  
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to create course' });
   }
 };
 
@@ -63,12 +44,24 @@ export const getCourses = async (req, res) => {
   }
 };
 
-export const getCourse= async(req,res) =>{
+// export const getCourses = async (req, res) => {
+//   try {
+//     const courses = await Course.find(); // no populate
+//     res.status(200).json(courses);
+//   } catch (error) {
+//     res.status(500).json({ error: 'Failed to fetch courses' });
+//   }
+// };
+
+export const getCourse = async (req, res) => {
   try {
     const course = await Course.findById(req.params.courseId);
+    if (!course) {
+      return res.status(404).json({ error: 'Course not found' });
+    }
     res.status(200).json(course);
   } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch courses' });
+    res.status(500).json({ error: 'Failed to fetch course' });
   }
 };
 

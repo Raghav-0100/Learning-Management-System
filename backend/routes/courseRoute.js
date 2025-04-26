@@ -9,7 +9,7 @@ router.post('/add', upload.single('image'), authenticate,isAdmin,addCourse);
 router.delete('/delete/:id', authenticate, isAdmin, deleteCourse);
 router.get('/all', getCourses);
 router.put('/update/:id',authenticate,isAdmin,upload.single('image'),updateCourse)
-router.get('/all1/:courseId',authenticate,isAdmin,getCourse)
+router.get('/all1/:courseId',getCourse)
 
 router.post('/cart/add/:courseId', authenticate, addToCart);
 router.delete('/cart/remove/:courseId', authenticate, removeFromCart);

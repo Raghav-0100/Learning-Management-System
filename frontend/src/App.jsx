@@ -35,6 +35,8 @@ import CourseManager from './components/CourseManager.jsx';
 import axios from 'axios';
 import CategoryPage from './components/CategoryPage';
 import UpdateCourse from './components/UpdateCourse.jsx';
+import AddCourseContent from './components/AddCourseContent.jsx'; 
+
 
 axios.defaults.baseURL = 'http://localhost:5002'; 
 
@@ -58,6 +60,8 @@ const App = () => {
         </Box> */}
 
         <Routes>
+          <Route path="/gotocourse/:courseId" element={<GotoCourse />} />
+          <Route path="/addcoursecontent/:courseId" element={<AddCourseContent />} />
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/courses" element={<Courses />} />
@@ -69,8 +73,7 @@ const App = () => {
           <Route path="/signup" element={<Signup />} />
           <Route path="/cart" element={<Shoppincart />} />
           <Route path="/mylearning" element={<MyLearning />} />
-          <Route path="/course/:id" element={<Course />} />
-          <Route path="/gotocourse" element={<GotoCourse />} />
+          <Route path="/course/:courseId" element={<Course />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/auth-success" element={<AuthSuccess />} />
           <Route path="/category/all/Design" element={<Design />} />

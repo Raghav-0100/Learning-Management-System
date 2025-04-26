@@ -11,7 +11,7 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 import axios from 'axios';
 
-const Course = () => {
+const CoursePage = () => {
   const { courseId } = useParams(); 
   const navigate = useNavigate();
   const [course, setCourse] = useState(null);
@@ -25,7 +25,7 @@ const Course = () => {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         });
-        console.log("response",response.data);
+        console.log("Fetched course data:", response.data);
         setCourse(response.data);
       } catch (error) {
         console.error("Error fetching course:", error);
@@ -38,23 +38,47 @@ const Course = () => {
   }, [courseId]);
 
   const handleGoToCourse = () => {
-    navigate('/gotocourse');
+    navigate(`/gotocourse/${courseId}`);
   };
+
+  if (loading) {
+    return (
+      <div>
+        <Navbar />
+        <Box sx={{ p: 4, textAlign: 'center' }}>
+          <Typography variant="h6">Loading course...</Typography>
+        </Box>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!course) {
+    return (
+      <div>
+        <Navbar />
+        <Box sx={{ p: 4, textAlign: 'center' }}>
+          <Typography variant="h6">Course not found</Typography>
+        </Box>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div>
       <Navbar />
       <Box sx={{ p: { xs: 2, md: 6 }, bgcolor: '#fff', fontFamily: 'Inter, sans-serif' }}>
         <Typography variant="h5" sx={{ fontWeight: 'bold', mt: 1 }}>
-          {Course.title}
+          {course.title}
         </Typography>
 
         <Typography variant="subtitle1" sx={{ mt: 1, color: '#334155' }}>
-          {Course.subtitle}
+          {course.subtitle}
         </Typography>
 
         <Typography variant="body2" sx={{ mt: 1 }}>
-          Created by {Course.instructor}
+          Created by {course.instructor}
         </Typography>
 
         <Grid container spacing={4} alignItems="flex-start" sx={{ mt: 4 }}>
@@ -62,9 +86,9 @@ const Course = () => {
           <Grid item xs={12} md={8}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
               <StarIcon sx={{ color: '#facc15' }} />
-              <Typography variant="h6">{Course.rating || 0}</Typography>
+              <Typography variant="h6">{course.rating || 0}</Typography>
               <PeopleAltIcon />
-              <Typography variant="body2" color="#64748b">{Course.learners || 0} learners</Typography>
+              <Typography variant="body2" color="#64748b">{course.learners || 0} learners</Typography>
             </Box>
 
             <Paper variant="outlined" sx={{ mt: 4, p: 3 }}>
@@ -72,7 +96,7 @@ const Course = () => {
                 What you'll learn
               </Typography>
               <Grid container spacing={1}>
-                {Course.whatYouWillLearn?.map((item, i) => (
+                {course.whatYouWillLearn.map((item, i) => (
                   <Grid item xs={12} sm={6} key={i}>
                     <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
                       <CheckCircleIcon sx={{ color: '#22c55e', mt: 0.5 }} fontSize="small" />
@@ -91,8 +115,8 @@ const Course = () => {
                 <CardMedia
                   component="img"
                   height="250"
-                  image={Course.image}
-                  alt={Course.title}
+                  image={`http://localhost:5002${course.image}`}
+                  alt={course.title}
                 />
                 <CardContent>
                   <Button
@@ -109,7 +133,7 @@ const Course = () => {
 
                   <Typography variant="subtitle2" sx={{ mb: 1 }}>This course includes:</Typography>
                   <List dense>
-                    {Course.courseIncludes?.map((item, idx) => (
+                    {course.courseIncludes.map((item, idx) => (
                       <ListItem key={idx} sx={{ py: 0 }}>
                         <ListItemIcon>
                           <CheckCircleIcon fontSize="small" color="success" />
@@ -155,4 +179,4 @@ const Course = () => {
   );
 };
 
-export default Course;
+export default CoursePage;

@@ -14,6 +14,7 @@ import userRoute from "./routes/UserRoute.js";
 import ProfileRoute from "./routes/ProfileRoute.js";
 import courseRoute from "./routes/courseRoute.js";
 import categoryRoute from "./routes/courseCategoryRoute.js";
+import courseContentRoute from './routes/courseContent.js';
 import "./passport.js";
 
 
@@ -100,6 +101,8 @@ app.use("/user", userRoute);
 app.use("/profile", ProfileRoute);
 app.use("/courses", courseRoute);
 app.use("/category", categoryRoute);
+app.use('/coursecontent', courseContentRoute);
+
 
 
 try {
