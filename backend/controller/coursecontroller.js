@@ -69,7 +69,7 @@ export const getCourse = async (req, res) => {
 
 export const updateCourse = async (req, res) => {
   try {
-    const courseId = req.params.id;
+    const courseId = req.params.courseId;
 
     const {
       title,
@@ -147,7 +147,7 @@ export const getCoursesByCategory = async (req, res) => {
 export const addToCart = async (req, res) => {
   try {
     const courseId = req.params.courseId;
-    console.log("User before saving cart:", req.user);
+   // console.log("User before saving cart:", req.user);
 
 
     if (!req.user) {
@@ -192,4 +192,29 @@ export const getCartCourses = async (req, res) => {
   const user = await User.findById(req.user._id).populate('cart');
   res.json(user.cart);
 };
+
+
+export const searchCourses = async (req, res) => {
+  try {
+    const { query } = req.query;
+
+    if (!query) {
+      return res.status(400).json({ error: "Search query is missing" });
+    }
+
+    const results = await Course.find({
+      $or: [
+        { title: { $regex: query, $options: 'i' } },    
+        { instructor: { $regex: query, $options: 'i' } }  
+      ]
+    });
+
+    res.status(200).json(results);
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to search courses" });
+  }
+};
+
 

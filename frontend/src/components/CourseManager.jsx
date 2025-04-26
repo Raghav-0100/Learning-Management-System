@@ -76,7 +76,7 @@ const { courseId } = useParams();
   
       console.log("Course added:", response.data);
   
-      const createdCourseId = response.data._id;  // ✅ Pick the new course's id
+      const createdCourseId = response.data._id; 
       console.log("newId",createdCourseId);
   
       setCourseForm({

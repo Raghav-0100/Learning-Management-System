@@ -1,5 +1,5 @@
 import React,{ useState,useContext } from 'react'
-import { Link } from 'react-router-dom';
+import { Link,useNavigate} from 'react-router-dom';
 import { styled, alpha } from '@mui/material/styles';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
@@ -160,6 +160,8 @@ const servicesData = [
 
 
 function Navbar() {
+  const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState('');
   const [anchorExplore, setAnchorExplore] = React.useState(null);
   const [hoveredCategory, setHoveredCategory] = React.useState(null);
   const [anchorElNav, setAnchorElNav] = React.useState(null);
@@ -168,6 +170,8 @@ function Navbar() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
   const { cartItemCount } = useCart();
+  const [searchResults, setSearchResults] = useState([]);
+
 
 
   
@@ -188,6 +192,7 @@ function Navbar() {
     setAnchorElUser(null);
   };
 
+  
   React.useEffect(() => {
     const link = document.createElement('link');
     link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap';
@@ -212,9 +217,27 @@ function Navbar() {
       window.location.href = "http://localhost:5002/logout";
     }, 1000);
   };
+
+  // const handleSearch = async () => {
+  //   if (!searchTerm.trim()) return;
   
+  //   try {
+  //     const response = await axios.get(`http://localhost:5002/courses/search?query=${encodeURIComponent(searchTerm)}`);
+  //     console.log("Search Results:", response.data);
+  //     setSearchResults(response.data);
 
+  //   } catch (error) {
+  //     console.error("Search failed:", error);
+  //   }
+  // };
 
+  const handleSearch = () => {
+    if (searchTerm.trim()) {
+      navigate(`/search/${encodeURIComponent(searchTerm)}`);
+    }
+  };
+  
+  
   return (
     <Box sx={{ fontFamily: 'Inter, sans-serif' ,color:'black'}}> 
     <AppBar
@@ -418,12 +441,31 @@ function Navbar() {
           <SearchIconWrapper>
             <SearchIcon />
           </SearchIconWrapper>
-          <StyledInputBase
-            placeholder="Search for anything…"
-            inputProps={{ 'aria-label': 'search' }}
-            color='black'
-          />
-        
+          {/* <StyledInputBase
+           placeholder="Search for anything…"
+           inputProps={{ 'aria-label': 'search' }}
+           value={searchTerm}
+           onChange={(e) => setSearchTerm(e.target.value)}
+           onKeyPress={(e) => {
+           if (e.key === 'Enter') {
+           handleSearch();
+           }
+           }}
+         color="black"
+         />   */}
+
+<StyledInputBase
+  placeholder="Search for anything…"
+  inputProps={{ 'aria-label': 'search' }}
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+  onKeyPress={(e) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  }}
+/>
+
         </Search>
 
        

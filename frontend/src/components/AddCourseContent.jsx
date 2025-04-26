@@ -58,17 +58,17 @@ const AddCourseContent = () => {
   const handleSubmit = async () => {
     try {
       await axios.post(`http://localhost:5002/coursecontent/add/${courseId}`, {
-        sections,  // Only send sections (NOT courseId)
+        sections,  
       }, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`, // Add token if route protected
+          Authorization: `Bearer ${localStorage.getItem("token")}`, 
         }
       });
-      alert('✅ Course content added successfully!');
-      navigate(`/gotocourse/${courseId}`); // Redirect to GotoCourse page after success
+      alert('Course content added successfully!');
+      navigate(`/gotocourse/${courseId}`); 
     } catch (err) {
       console.error('Failed to add course content:', err);
-      alert('❌ Failed to add content');
+      alert('Failed to add content');
     }
   };
 
@@ -132,7 +132,7 @@ const AddCourseContent = () => {
           onClick={addSection}
           startIcon={<AddIcon />}
           variant="outlined"
-          sx={{ mb: 2 }}
+          sx={{ mb:8 }}
         >
           Add Section
         </Button>
@@ -140,6 +140,7 @@ const AddCourseContent = () => {
         <Button
           variant="contained"
           onClick={handleSubmit}
+          sx={{mb:8,ml:5}}
         >
           Save Content
         </Button>

@@ -36,9 +36,11 @@ import axios from 'axios';
 import CategoryPage from './components/CategoryPage';
 import UpdateCourse from './components/UpdateCourse.jsx';
 import AddCourseContent from './components/AddCourseContent.jsx'; 
-
+import SearchResults from './components/SearchResults';  
+import UpdateCourseContent from './components/UpdateCourseContent';
 
 axios.defaults.baseURL = 'http://localhost:5002'; 
+
 
 const App = () => {
   const { mode, toggleTheme } = useContext(ThemeContext);
@@ -89,7 +91,9 @@ const App = () => {
           <Route path="/Payment" element={<Payment />} />
           <Route path="/manage-courses" element={<CourseManager />} />
           <Route path="/courses/:category" element={<CategoryPage />} />
-          <Route path="/update-course/:id" element={<UpdateCourse />} />
+          <Route path="/update-course/:courseId" element={<UpdateCourse />} />
+          <Route path="/updatecoursecontent/:courseId" element={<UpdateCourseContent />} />
+          <Route path="/search/:query" element={<SearchResults />} />
         </Routes>
       {/* </Box> */}
 
