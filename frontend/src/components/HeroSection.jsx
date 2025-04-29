@@ -50,7 +50,7 @@ const HeroSection = () => {
               fontFamily: "Inter, sans-serif"
             }}
           >
-            <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold', fontSize: '1.5rem' ,fontFamily: "Inter, sans-serif",mb:2}}>
+            <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold', fontSize: '2rem' ,fontFamily: 'Georgia, Times New Roman, Times, serif',mb:1}}>
               Learning that gets you
             </Typography>
             <Typography variant="h6" sx={{ color: '#1c1d1f', fontWeight: 'normal',fontFamily: "Inter, sans-serif" }}>
@@ -60,11 +60,12 @@ const HeroSection = () => {
         </Container>
       </HeroWrapper>
       
-      <Box sx={{ textAlign: "center", mt: 4, mb: 4 ,fontFamily: "Inter, sans-serif"}}>
-        <Typography variant="h4" sx={{ fontWeight: "bold", color: "#1c1d1f" }}>
+      <Box sx={{ textAlign: "center", mt: 4, mb: 4 }}>
+        <Typography variant="h3" sx={{ fontWeight: "bold", color: "#1c1d1f" ,fontFamily: 'Georgia, Times New Roman, Times, serif'}}>
           All the skills you need in one place
         </Typography>
-        <Typography variant="h6" sx={{ color: "#4a4a4a", mt: 1 }}>
+ 
+        <Typography variant="h6" sx={{ color: "#4a4a4a", mt: 1 ,fontFamily:"Inter,sans-serif"}}>
           From critical skills to technical topics, LMS supports your professional development.
         </Typography>
       </Box>

@@ -120,7 +120,8 @@ if (onImageUpload) {
         fontFamily: 'Inter, sans-serif'
       }}
     >
-      <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#333' }}>
+      <Typography variant="h5" sx={{ fontWeight: 'bold', fontFamily: 'Georgia, Times New Roman, Times, serif',
+          color:'#202040' }}>
         Photo
       </Typography>
       <Typography variant="body1" sx={{ color: '#666' }}>

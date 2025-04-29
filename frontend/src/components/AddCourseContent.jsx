@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { Box, Button, TextField, Typography, IconButton, Stack } from '@mui/material';
+import { Box, Button, TextField, Typography, IconButton, Stack ,Alert,Snackbar} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -8,8 +8,9 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 
 const AddCourseContent = () => {
-  const { courseId } = useParams();  // Get courseId from URL
-  const navigate = useNavigate();    // For redirect after submit
+  const { courseId } = useParams();  
+  const navigate = useNavigate();    
+  const [alert, setAlert] = useState({ open: false, message: '', severity: 'success' });
 
   const [sections, setSections] = useState([
     {
@@ -64,11 +65,13 @@ const AddCourseContent = () => {
           Authorization: `Bearer ${localStorage.getItem("token")}`, 
         }
       });
-      alert('Course content added successfully!');
+   
+      setAlert({ open: true, message: 'Course content added successfully!', severity: 'success' });
       navigate(`/gotocourse/${courseId}`); 
     } catch (err) {
       console.error('Failed to add course content:', err);
-      alert('Failed to add content');
+      setAlert({ open: false, message: 'Course content not added successfully!', severity: 'Failed' });
+
     }
   };
 
@@ -86,12 +89,15 @@ const AddCourseContent = () => {
                 value={section.title}
                 onChange={(e) => handleSectionChange(sectionIndex, 'title', e.target.value)}
                 fullWidth
+                size="small"
+
               />
               <TextField
                 label="Section Duration"
                 value={section.duration}
                 onChange={(e) => handleSectionChange(sectionIndex, 'duration', e.target.value)}
                 fullWidth
+                size="small"
               />
               <IconButton onClick={() => removeSection(sectionIndex)}>
                 <DeleteIcon />
@@ -106,12 +112,16 @@ const AddCourseContent = () => {
                   value={lecture.title}
                   onChange={(e) => handleLectureChange(sectionIndex, lectureIndex, 'title', e.target.value)}
                   fullWidth
+                  size="small"
+
                 />
                 <TextField
                   label="Lecture Duration"
                   value={lecture.duration}
                   onChange={(e) => handleLectureChange(sectionIndex, lectureIndex, 'duration', e.target.value)}
                   fullWidth
+                  size="small"
+
                 />
                 <IconButton onClick={() => removeLecture(sectionIndex, lectureIndex)}>
                   <DeleteIcon />
@@ -145,6 +155,16 @@ const AddCourseContent = () => {
           Save Content
         </Button>
       </Box>
+
+     <Snackbar
+   open={alert.open}
+   autoHideDuration={3000}
+   onClose={() => setAlert({ ...alert, open: false })}
+ >
+   <Alert severity={alert.severity} onClose={() => setAlert({ ...alert, open: false })}>
+   {alert.message}
+ </Alert>
+ </Snackbar> 
       <Footer />
     </>
   );

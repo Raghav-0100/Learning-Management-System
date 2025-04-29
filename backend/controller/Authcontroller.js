@@ -142,6 +142,27 @@ export const changePassword = async (req, res) => {
   }
 };
 
+export const getCourseProgress = async (req, res) => {
+  const user = await User.findById(req.user._id);
+  const progress = user.courseProgress.find(p => p.courseId.toString() === req.params.courseId);
+  res.json(progress ? progress.checkedLectures : {});
+};
+
+export const updateCourseProgress = async (req, res) => {
+  const user = await User.findById(req.user._id);
+  const { courseId } = req.params;
+  const { checkedLectures } = req.body;
+
+  let progress = user.courseProgress.find(p => p.courseId.toString() === courseId);
+  if (progress) {
+    progress.checkedLectures = checkedLectures;
+  } else {
+    user.courseProgress.push({ courseId, checkedLectures });
+  }
+
+  await user.save();
+  res.json({ message: 'Progress saved' });
+};
 
 
   

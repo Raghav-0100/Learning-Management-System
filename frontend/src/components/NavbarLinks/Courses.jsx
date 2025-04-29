@@ -106,13 +106,13 @@ function Courses() {
       <Navbar />
       <NewNavbar />
       <Container sx={{ mt: 8 }}>
-        <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
-          Courses
-        </Typography>
-        <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
+            <Typography variant="h3" sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif',mb:4,color:'#202040'}}>
+            Courses
+            </Typography>
+        <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
           Courses to get you started
         </Typography>
-        <Typography variant="h6" gutterBottom>
+        <Typography variant="h6" gutterBottom sx={{color:'#666'}}>
           Explore courses from experienced, real-world experts.
         </Typography>
 

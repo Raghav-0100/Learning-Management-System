@@ -21,11 +21,11 @@ export default function Footer() {
                     <Link className='Links' to="/">Investors</Link>
                 </div>
                 <div className='_links'>
-                    <Link className='Links' to="#">Terms</Link>
-                    <Link className='Links' to="#">Privacy policy</Link>
-                    <Link className='Links' to="#">Cookie settings</Link>
-                    <Link className='Links' to="#">Site map</Link>
-                    <Link className='Links' to="#">Accessibility statement</Link>
+                    <Link className='Links' to="/">Terms</Link>
+                    <Link className='Links' to="/">Privacy policy</Link>
+                    <Link className='Links' to="/">Cookie settings</Link>
+                    <Link className='Links' to="/">Site map</Link>
+                    <Link className='Links' to="/">Accessibility statement</Link>
                 </div>
                 <div className='button'>
                     <button className='Globe_Button'>

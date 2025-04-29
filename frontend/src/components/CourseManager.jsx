@@ -125,7 +125,7 @@ const { courseId } = useParams();
               <TextField label="Price" type="number" fullWidth size="small" value={courseForm.price} onChange={(e) => setCourseForm({ ...courseForm, price: e.target.value })} />
 
               <TextField
-                label="What You Will Learn (comma separated)"
+                label="Content in box(comma separated)"
                 fullWidth
                 size="small"
                 value={courseForm.whatYouWillLearn}
@@ -133,7 +133,7 @@ const { courseId } = useParams();
               />
 
               <TextField
-                label="Course Includes (comma separated)"
+                label="Content inside card component(comma separated)"
                 fullWidth
                 size="small"
                 value={courseForm.courseIncludes}

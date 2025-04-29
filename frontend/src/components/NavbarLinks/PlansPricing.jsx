@@ -16,14 +16,15 @@ function PlansPricing() {
         gutterBottom
         sx={{
           fontWeight: 'bold',
-          fontFamily: "Inter, sans-serif",
           mb: 2,
           mt: 2,
-          textAlign: 'center'
+          textAlign: 'center',
+          fontFamily: 'Georgia, Times New Roman, Times, serif',
+          color:'#202040'
         }}
       >
         Choose a plan for success
-      </Typography>
+      </Typography>               
 
       <Typography
         variant="body1"
@@ -40,14 +41,14 @@ function PlansPricing() {
         Don't want to buy courses one by one? Pick a plan to help you, your team, or your organization achieve outcomes faster.
       </Typography>
 
-      {/* Three Cards in a Row - Separate Components */}
       <Box sx={{ flexGrow: 1, px: 5 }}>
         <Grid container spacing={4} justifyContent="center">
           {/* Card 1 */}
           <Grid item xs={12} sm={6} md={4}>
             <Card sx={{ p: 2, borderRadius: 3, boxShadow: 3 ,minHeight:630}}>
               <CardContent>
-                <Typography variant="h5" fontWeight="bold">Personal Plan</Typography>
+                <Typography variant="h5" fontWeight="bold" sx={{fontFamily: 'Georgia, Times New Roman, Times, serif',
+}}>Personal Plan</Typography>
                 <Typography sx={{ fontSize: '0.7rem'}} color="text.secondary">For you</Typography>
                 <Box sx={{mt:2, display: 'flex', alignItems: 'center', fontSize: '0.7rem', color: 'text.secondary' }}>
   <PersonSharpIcon />
@@ -84,7 +85,9 @@ function PlansPricing() {
           <Grid item xs={12} sm={6} md={4}>
             <Card sx={{ p: 2, borderRadius: 3, boxShadow: 3 ,minHeight:630}}>
               <CardContent>
-                <Typography variant="h5" fontWeight="bold">Team Plan</Typography>
+              <Typography variant="h5" fontWeight="bold" sx={{          fontFamily: 'Georgia, Times New Roman, Times, serif',
+}}>Team Plan</Typography>
+    
                 <Typography sx={{ fontSize: '0.7rem'}} color="text.secondary">For your team</Typography>
                 <Box sx={{mt:2, display: 'flex', alignItems: 'center', fontSize: '0.7rem', color: 'text.secondary' }}>
   <PersonSharpIcon />
@@ -126,7 +129,8 @@ function PlansPricing() {
           <Grid item xs={12} sm={6} md={4}>
             <Card sx={{ p: 2, borderRadius: 3, boxShadow: 3, minHeight:630 }}>
               <CardContent>
-                <Typography variant="h5" fontWeight="bold">Enterprise Plan</Typography>
+                <Typography variant="h5" fontWeight="bold" sx={{fontFamily: 'Georgia, Times New Roman, Times, serif',
+}}>Enterprise Plan</Typography>
                 <Typography sx={{ fontSize: '0.7rem'}} color="text.secondary">For your whole organization</Typography>
                 <Box sx={{mt:2, display: 'flex', alignItems: 'center', fontSize: '0.7rem', color: 'text.secondary' }}>
   <PersonSharpIcon />

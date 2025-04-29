@@ -71,7 +71,8 @@ function Account() {
               fontFamily: 'Inter, sans-serif'
             }}
             >
-      <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold", ml: 2 }}>
+      <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold", ml: 2 ,fontFamily: 'Georgia, Times New Roman, Times, serif',
+          color:'#202040'}}>
         Account
       </Typography>
       <Typography variant="body1" sx={{ color: "#666", ml: 3, mb: 2 }}>

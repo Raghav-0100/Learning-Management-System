@@ -14,7 +14,8 @@ import {
 function Subscriptions() {
   return (
     <div>
-        <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
+        <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold",fontFamily: 'Georgia, Times New Roman, Times, serif',
+          color:'#202040' }}>
             Subsriptions
         </Typography>
         <Typography variant="body1" gutterBottom >

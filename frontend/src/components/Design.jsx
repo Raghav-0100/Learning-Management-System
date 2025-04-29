@@ -98,13 +98,13 @@ function Design() {
     <div>
       <Navbar />
       <Container sx={{ mt: 8 }}>
-        <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
+        <Typography variant="h3"sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif',mb:4,color:'#202040'}}>
           Design Courses
         </Typography>
-        <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
+        <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
           Courses to get you started
         </Typography>
-        <Typography variant="h6" gutterBottom>
+        <Typography variant="body1" gutterBottom sx={{color:"#666",mb:2}}>
           Explore courses from experienced, real-world experts.
         </Typography>
 

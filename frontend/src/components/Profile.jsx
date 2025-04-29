@@ -278,7 +278,8 @@ const Profile = () => {
 
           <Box sx={{ flexGrow: 1 }}>
             <TabPanel value={tabValue} index={0}>
-              <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold", ml: 40 }}>
+              <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold", ml: 40,fontFamily: 'Georgia, Times New Roman, Times, serif',
+          color:'#202040' }}>
                 Public profile
               </Typography>
               <Typography variant="body1" sx={{ color: "#666", mt: 1, ml: 34 }}>
@@ -291,7 +292,7 @@ const Profile = () => {
                 noValidate
                 autoComplete="off"
               >
-                <Typography variant="body1" gutterBottom sx={{ fontWeight: "bold" }}>
+                <Typography variant="body1" gutterBottom sx={{ fontWeight: "bold",mb:1 }}>
                   Basics:
                 </Typography>
 

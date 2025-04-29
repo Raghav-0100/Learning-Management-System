@@ -16,6 +16,7 @@ import courseRoute from "./routes/courseRoute.js";
 import categoryRoute from "./routes/courseCategoryRoute.js";
 import courseContentRoute from './routes/courseContent.js';
 import "./passport.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -102,6 +103,7 @@ app.use("/profile", ProfileRoute);
 app.use("/courses", courseRoute);
 app.use("/category", categoryRoute);
 app.use('/coursecontent', courseContentRoute);
+app.use("/api", paymentRoutes);
 
 
 

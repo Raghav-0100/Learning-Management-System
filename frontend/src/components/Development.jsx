@@ -98,9 +98,9 @@ function Development() {
     <div>
       <Navbar />
       <Container sx={{ mt: 8 }}>
-        <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
-          Development Courses
-        </Typography>
+                <Typography variant="h3"sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif',mb:4,color:'#202040'}}>
+                Development Courses
+                </Typography>
         <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
           Courses to get you started
         </Typography>

@@ -102,7 +102,7 @@ const CourseSection = () => {
       <Typography
         variant="h4"
         gutterBottom
-        sx={{ fontWeight: "bold", fontFamily: "Inter, sans-serif" }}
+        sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif'}}
       >
         A broad selection of courses
       </Typography>
@@ -134,9 +134,9 @@ const CourseSection = () => {
         }}
       >
         <Typography
-          variant="h5"
+          variant="h4"
           gutterBottom
-          sx={{ fontWeight: "bold", fontFamily: "Inter, sans-serif" }}
+          sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif' }}
         >
           Explore {category} Courses
         </Typography>

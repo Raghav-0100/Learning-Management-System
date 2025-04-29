@@ -6,21 +6,14 @@ import {
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 import Footer from '../Footer';
-import Navbar from '../Navbar';
 import InnerNavbar from './InnerNavbar';
 import QandA from './QandA';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 
 const tabContent = {
-  0: (
-    <Typography variant="body2" mt={2}>
-      Welcome to the course overview!
-    </Typography>
-  ),
+  0: <Typography variant="body2" mt={2}>Welcome to the course overview!</Typography>,
   1: <QandA />,
   2: <Typography mt={2}>Your saved notes will appear here.</Typography>,
   3: <Typography mt={2}>Stay tuned for announcements from the instructor.</Typography>,
@@ -34,28 +27,54 @@ const GotoCourse = () => {
   const [checkedLectures, setCheckedLectures] = useState({});
   const [selectedTab, setSelectedTab] = useState(0);
 
+  const token = localStorage.getItem('token'); 
+
   useEffect(() => {
     const fetchContent = async () => {
       try {
         const res = await axios.get(`http://localhost:5002/coursecontent/${courseId}`);
-        console.log("Fetched sections:", res.data.sections);
         setSections(res.data.sections || []);
+        console.log("content",res);
       } catch (err) {
         console.error('Failed to fetch course content:', err);
       }
     };
+
+    const fetchProgress = async () => {
+      try {
+        const res = await axios.get(`http://localhost:5002/user/progress/${courseId}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        console.log("progess",res);
+        setCheckedLectures(res.data || {}); 
+      } catch (err) {
+        console.error('Failed to fetch course progress:', err);
+      }
+    };
+
     if (courseId) {
       fetchContent();
+      fetchProgress();
     }
-  }, [courseId]);
-  
+  }, [courseId, token]);
 
-  const handleToggle = (sectionIndex, lectureIndex) => {
+  const handleToggle = async (sectionIndex, lectureIndex) => {
     const key = `${sectionIndex}-${lectureIndex}`;
-    setCheckedLectures((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+    const updatedCheckedLectures = {
+      ...checkedLectures,
+      [key]: !checkedLectures[key],
+    };
+    setCheckedLectures(updatedCheckedLectures);
+
+    try {
+      await axios.post(`http://localhost:5002/user/progress/${courseId}`, {
+        checkedLectures: updatedCheckedLectures,
+      }, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch (err) {
+      console.error('Failed to save course progress:', err);
+    }
   };
 
   return (
@@ -83,13 +102,14 @@ const GotoCourse = () => {
               indicatorColor="primary"
               variant="scrollable"
               scrollButtons="auto"
+           sx={{textTransform:"none"}}
             >
-              <Tab label="Overview" />
-              <Tab label="Q&A" />
-              <Tab label="Notes" />
-              <Tab label="Announcements" />
-              <Tab label="Reviews" />
-              <Tab label="Learning tools" />
+              <Tab  sx={{textTransform:"none"}} label="Overview" />
+              <Tab  sx={{textTransform:"none"}} label="Q&A" />
+              <Tab  sx={{textTransform:"none"}} label="Notes" />
+              <Tab  sx={{textTransform:"none"}} label="Announcements" />
+              <Tab  sx={{textTransform:"none"}} label="Reviews" />
+              <Tab  sx={{textTransform:"none"}} label="Learning tools" />
             </Tabs>
 
             <Divider sx={{ my: 2 }} />
@@ -97,7 +117,7 @@ const GotoCourse = () => {
             {tabContent[selectedTab]}
           </Box>
         </Box>
-
+ 
         <Drawer
           variant="permanent"
           anchor="right"
@@ -188,31 +208,3 @@ const GotoCourse = () => {
 };
 
 export default GotoCourse;
-
-
-
-
-
-
-// {
-//   title: 'Section 1: Day 1 - Beginner - Working with Variables in Python to Manage Data',
-//   duration: '1hr 12min',
-//   lectures: [
-//     { title: 'Intro to Python Variables', duration: '5min' },
-//     { title: 'Install Python & IDE Setup', duration: '8min' },
-//     { title: 'Code Example: Variables Practice', duration: '10min' },
-//   ],
-// },
-// {
-//   title: 'Section 2: Day 2 - Beginner - Understanding Data Types and How to Use Them',
-//   duration: '58min',
-//   lectures: [
-//     { title: 'Day 2 Goals: what we will make by the end of the day', duration: '2min', resource: true },
-//     { title: 'Python Primitive Data Types', duration: '8min' },
-//     { title: 'Quiz 2: Data Types Quiz', duration: '—' },
-//     { title: 'Type Error, Type Checking and Type Conversion', duration: '14min' },
-//     { title: 'Mathematical Operations in Python', duration: '10min' },
-//     { title: 'Coding Exercise 4: BMI Calculator', duration: '—' },
-//     { title: 'Number Manipulation and F Strings in Python', duration: '9min' },
-//   ],
-// },

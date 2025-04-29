@@ -1,4 +1,4 @@
-import React,{ useState,useContext } from 'react'
+import React,{ useState,useContext,useEffect } from 'react'
 import { Link,useNavigate} from 'react-router-dom';
 import { styled, alpha } from '@mui/material/styles';
 import AppBar from '@mui/material/AppBar';
@@ -92,10 +92,11 @@ const pages = [
   { name: 'Explore', path: '/explore' },
   { name: 'Courses', path: '/courses' },
   { name: 'Plans & Pricing', path: '/plans-pricing' },
-  { name: 'Course Management', path: '/manage-courses' },
+  { name: 'Teach on Udemy', path: '/teach-on-udemy' },
   { name: 'Udemy Business', path: '/udemy-business' },
   { name: 'My learning', path: '/Mylearning' }
 ];
+//  { name: 'Course Management', path: '/manage-courses' },
 
 const settings = [
   { name: 'Profile', path: '/Profile' },
@@ -236,6 +237,47 @@ function Navbar() {
       navigate(`/search/${encodeURIComponent(searchTerm)}`);
     }
   };
+
+  const [profile, setProfile] = useState({
+    FullName: "",
+    Email: "",
+    Headline: "",
+    Bio: "",
+    Language: "English",
+    image:""
+  });
+
+  const fetchProfile = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const response = await axios.get("http://localhost:5002/profile/me", {
+        withCredentials: true,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+  
+      const userProfile = response.data.profile;
+  
+      if (userProfile) {
+        setProfile({
+          FullName: userProfile.FullName,
+          Email: userProfile.Email,
+          Headline: userProfile.Headline,
+          Bio: userProfile.Bio,
+          Language: userProfile.language,
+          image: userProfile.image, 
+        });
+      }
+    } catch (error) {
+      console.log("No profile found or failed to fetch:", error);
+    }
+  };
+  
+  useEffect(() => {
+    fetchProfile();
+  }, []);
+  
   
   
   return (
@@ -521,7 +563,7 @@ function Navbar() {
           <Box sx={{ flexGrow: 0 ,p:1}}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="User" src="/static/images/avatar/2.jpg" />
+                <Avatar alt="User" src={profile.image} />
               </IconButton>
             </Tooltip>
             <Menu

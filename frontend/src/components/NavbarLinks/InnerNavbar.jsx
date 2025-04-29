@@ -24,7 +24,7 @@ function InnerNavbar() {
             Authorization: `Bearer ${localStorage.getItem("token")}`
           }
         });
-        console.log("Fetched course for navbar:", res.data);
+  //      console.log("Fetched course for navbar:", res.data);
         setCourse(res.data);
       } catch (err) {
         console.error("Failed to fetch course:", err);
@@ -81,9 +81,10 @@ function InnerNavbar() {
               <img
                 src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy-inverted.svg"
                 alt="Udemy logo"
-                style={{ backgroundColor: 'black', padding: '4px', borderRadius: '4px' }}
+                // style={{ backgroundColor: 'black', padding: '4px', borderRadius: '4px' }}
+                style={{ height: '30px', backgroundColor: 'black', padding: '3px', borderRadius: '3px' }}
               />
-              LMS
+            
             </Typography>
 
             <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
@@ -109,13 +110,12 @@ function InnerNavbar() {
               >
                 {course && (
                   <MenuItem onClick={handleCloseNavMenu}>
-                    <Typography textAlign="center">{course.title}</Typography>
+                    <Typography textAlign="center" sx={{textTransform:'none'}}>{course.title}</Typography>
                   </MenuItem>
                 )}
               </Menu>
             </Box>
 
-            <AdbIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
             <Typography
               variant="h5"
               noWrap
@@ -132,14 +132,20 @@ function InnerNavbar() {
                 textDecoration: 'none',
               }}
             >
-              LMS
+                <img
+                src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy-inverted.svg"
+                alt="Udemy logo"
+                // style={{ backgroundColor: 'black', padding: '4px', borderRadius: '4px' }}
+                style={{ height: '30px', backgroundColor: 'black', padding: '3px', borderRadius: '3px' }}
+              />
+            
             </Typography>
 
             <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
               {course && (
                 <Button
                   onClick={handleCloseNavMenu}
-                  sx={{ my: 2, color: 'white', display: 'block' }}
+                  sx={{ fontWeight:'bold',my: 2, color: 'white', display: 'block' ,textTransform:'none'}}
                 >
                   {course.title}
                 </Button>

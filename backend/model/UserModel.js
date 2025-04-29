@@ -26,6 +26,12 @@ const userSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  courseProgress: [
+    {
+      courseId: { type: mongoose.Schema.Types.ObjectId, ref: 'Course' },
+      checkedLectures: { type: Map, of: Boolean }
+    }
+  ],  
   cart: [
     {
       type: mongoose.Schema.Types.ObjectId,

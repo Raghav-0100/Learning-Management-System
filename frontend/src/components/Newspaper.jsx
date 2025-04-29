@@ -8,7 +8,7 @@ function Newspaper() {
     <div className="headline-container">
 
       <div className="headline">
-         <Typography variant='h4' gutterBottom sx={{fontWeight:"bold",fontFamily:'Inter,san-serif'}}>
+         <Typography variant='h4' gutterBottom sx={{fontWeight:"bold",fontFamily: 'Georgia, Times New Roman, Times, serif'}}>
          Top trends for the future of work
          </Typography>
          <Typography variant='body1' paragraph sx={{fontsize:'1.1rem', maxWidth:500,fontFamily:'Inter,san-serif'}}>
@@ -20,8 +20,8 @@ function Newspaper() {
           variant="outlined"
           href="#outlined-buttons"
           sx={{
-            color: 'white',
-            backgroundColor: '#6d28d2',
+            color: '#6d28d2',
+            backgroundColor: 'white',
             paddingLeft: '20px',
             fontFamily:'Inter,san-serif',
             fontWeight:"bold",
