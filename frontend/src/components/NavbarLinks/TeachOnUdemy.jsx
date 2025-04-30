@@ -119,6 +119,11 @@ function TeachOnUdemy() {
       <Typography sx={{fontFamily:'Inter,sans-serif',textAlign:'center',mb:6}}>
       instructors in our online community.
       </Typography>
+
+      <Typography variant='h2' sx={{mt:20,fontWeight:'bold',textAlign:'center',fontFamily: 'Georgia, Times New Roman, Times, serif',color:'#202040'}}>Become an instructor today</Typography>
+      <Typography variant='h5' sx={{mt:2,textAlign:'center',fontFamily: 'Inter,sans-serif',color:'#202040'}}>Join one of the world’s largest online learning</Typography>
+      <Typography variant='h5' sx={{mt:2,textAlign:'center',fontFamily: 'Inter,sans-serif',color:'#202040'}}>marketplaces.</Typography>
+              <Button variant="contained" sx={{textTransform:'none',textAlign:'center',mt:4,ml:74,mb:10}} >Get Started</Button>
    <Footer/>
         </div>
   )

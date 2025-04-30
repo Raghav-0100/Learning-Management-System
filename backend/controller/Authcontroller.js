@@ -164,5 +164,19 @@ export const updateCourseProgress = async (req, res) => {
   res.json({ message: 'Progress saved' });
 };
 
+export const getUsers = async (req, res) => {
+  try {
+    const userId = req.user._id;
 
-  
+    const profile = await User.findById(userId).populate("cart"); 
+
+    if (!profile) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    res.json({ user: profile });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error fetching profile" });
+  }
+};

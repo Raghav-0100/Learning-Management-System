@@ -1,5 +1,5 @@
 import express from 'express';
-import { addCourse, deleteCourse,updateCourse,getCourses , addToCart, removeFromCart, getCartCourses,getCourse,searchCourses} from '../controller/coursecontroller.js';
+import { addCourse, deleteCourse,updateCourse,getCourses , addToCart, removeFromCart, getCartCourses,getCourse,searchCourses,getmultiple} from '../controller/coursecontroller.js';
 import { authenticate, isAdmin } from '../middleware/authenticate.js';
 import upload from '../middleware/upload.js';
 
@@ -17,7 +17,7 @@ router.get('/cart', authenticate, getCartCourses);
 
 
 router.get('/search', searchCourses);  
-
+router.post('/getmultiple',getmultiple);
 
 
 export default router;

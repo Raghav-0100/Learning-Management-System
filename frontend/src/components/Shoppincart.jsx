@@ -111,13 +111,14 @@ function Shoppincart() {
                    color="secondary"
                    startIcon={<DeleteIcon />}
                    onClick={() => removeFromCart(course._id)} 
+                   sx={{textTransform:'none'}}
                   >
                  Remove
                   </Button>
-                    <Button size="small" startIcon={<FavoriteBorderIcon />}>
+                    <Button size="small"     sx={{textTransform:'none'}} startIcon={<FavoriteBorderIcon />}>
                       Save for Later
                     </Button>
-                    <Button size="small" startIcon={<BookmarkBorderIcon />}>
+                    <Button size="small"     sx={{textTransform:'none'}} startIcon={<BookmarkBorderIcon />}>
                       Move to Wishlist
                     </Button>
                   </Stack>
@@ -158,6 +159,7 @@ function Shoppincart() {
                 color: 'white',
                 fontWeight: 'bold',
                 '&:hover': { backgroundColor: '#5a21b6' },
+                textTransform:'none'
               }}
             >
               Proceed to Checkout
@@ -190,6 +192,7 @@ function Shoppincart() {
                   color: 'white',
                   fontWeight: 'bold',
                   whiteSpace: 'nowrap',
+                  textTransform:'none'
                 }}
               >
                 Apply

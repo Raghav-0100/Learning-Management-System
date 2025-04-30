@@ -93,10 +93,10 @@ const pages = [
   { name: 'Courses', path: '/courses' },
   { name: 'Plans & Pricing', path: '/plans-pricing' },
   { name: 'Teach on Udemy', path: '/teach-on-udemy' },
-  { name: 'Udemy Business', path: '/udemy-business' },
-  { name: 'My learning', path: '/Mylearning' }
-];
-//  { name: 'Course Management', path: '/manage-courses' },
+  { name: 'Course Management', path: '/manage-courses' },
+  // { name: 'Udemy Business', path: '/udemy-business' },
+  { name: 'My learning', path: '/Mylearning' },];
+
 
 const settings = [
   { name: 'Profile', path: '/Profile' },

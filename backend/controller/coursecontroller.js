@@ -218,3 +218,13 @@ export const searchCourses = async (req, res) => {
 };
 
 
+export const getmultiple= async (req, res) => {
+  const { courseIds } = req.body;
+  try {
+    const courses = await Course.find({ _id: { $in: courseIds } });
+    res.json({ courses });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed to fetch course details" });
+  }
+};
