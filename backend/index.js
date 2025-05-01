@@ -1,8 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-dotenv.config();
-
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import session from "express-session";
@@ -35,7 +33,8 @@ app.use(cors({
 }));
 
 
-app.use(express.json());
+//app.use(express.json());
+app.use(express.json({ extended: false }));
 app.use(cookieParser());
 
 
