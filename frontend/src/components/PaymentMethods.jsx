@@ -1,13 +1,10 @@
-
-
-
 import React, { useState, useEffect } from "react";
 import { Box, TextField, Button, Typography, Stack,Paper } from "@mui/material";
 import axios from "axios";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
-const loadScript = (src) =>
+  const loadScript = (src) =>
   new Promise((resolve) => {
     const script = document.createElement("script");
     script.src = src;
@@ -16,7 +13,7 @@ const loadScript = (src) =>
     document.body.appendChild(script);
   });
 
-const PaymentPage = () => {
+  const PaymentPage = () => {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
   const [userId, setUserId] = useState(null);
   const [cartCourses, setCartCourses] = useState([]); 
@@ -55,23 +52,29 @@ const PaymentPage = () => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+
   const handlePayment = async () => {
-    if (!(await loadScript("https://checkout.razorpay.com/v1/checkout.js"))) {
+    const sdkLoaded = await loadScript("https://checkout.razorpay.com/v1/checkout.js");
+    if (!sdkLoaded) {
       alert("Razorpay SDK failed to load. Are you online?");
       return;
     }
-
+  
     try {
-      const { data: { order } } = await axios.post(
-        "http://localhost:5002/api/checkout",
-        { amount: totalAmount }
-      );
-
-      if (!order) throw new Error("Order not received from backend");
-
+      console.log("Calling /api/checkout with amount:", totalAmount);
+ 
+      const { data } = await axios.post("http://localhost:5002/api/checkout", {
+        amount: totalAmount,
+      });
+  
+      console.log("/api/checkout response:", data);
+  
+      const order = data.order;
+      if (!order) throw new Error("No order returned");
+  
       const options = {
-        key: "rzp_test_uyLggcbt8y3G6D",       
-        amount: order.amount,               
+        key: "rzp_test_uyLggcbt8y3G6D",
+        amount: order.amount,
         currency: "INR",
         name: "LMS",
         description: "Course Purchase",
@@ -81,30 +84,21 @@ const PaymentPage = () => {
           email: formData.email,
           contact: formData.phone,
         },
-        handler: async (response) => {
-          const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = response;
-          await axios.post(
-            "http://localhost:5002/api/paymentverification",
-            {
-              razorpay_order_id,
-              razorpay_payment_id,
-              razorpay_signature,
-              userId,
-              courseIds: cartCourses.map(c => c._id),
-              amount: totalAmount,
-            }
-          );
-          alert("Payment Successful!");
+        handler: async (res) => {
+          console.log("Razorpay handler response:", res);
         },
         theme: { color: "#0f172a" },
       };
+  
 
       new window.Razorpay(options).open();
+  
     } catch (err) {
-      console.error("Payment error:", err);
-      alert(err?.response?.data?.error || "Checkout failed. Please try again.");
+      console.error("Payment error (frontend):", err.response?.data || err.message || err);
+      alert(err.response?.data?.error || err.message || "Checkout failed. Please try again.");
     }
   };
+  
 
   return (
     <>

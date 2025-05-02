@@ -11,13 +11,13 @@ export const checkout = async (req, res) => {
     }
 
     const options = {
-      amount: amount * 100,  
+      amount: amount*100,  
       currency: "INR",
       receipt: `receipt_order_${Date.now()}`,
     };
 
     console.log("Creating Razorpay order:", options);
-    const order = await instance.orders.create(options);
+    const order =await  instance.orders.create(options);
     console.log("Razorpay order response:", order);
 
     return res.status(200).json({ success: true, order });

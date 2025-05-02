@@ -10,6 +10,7 @@
     "nanoid": "^3.3.11",
     "picocolors": "^1.1.1",
     "postcss": "^8.5.3",
+    "razorpay": "^2.9.6",
     "rollup": "^4.40.0",
     "source-map-js": "^1.2.1"
   },
