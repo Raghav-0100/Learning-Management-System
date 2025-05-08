@@ -115,7 +115,7 @@ function Shoppincart() {
                   >
                  Remove
                   </Button>
-                    <Button size="small"     sx={{textTransform:'none'}} startIcon={<FavoriteBorderIcon />}>
+                    <Button size="small"  sx={{textTransform:'none'}} startIcon={<FavoriteBorderIcon />}>
                       Save for Later
                     </Button>
                     <Button size="small"     sx={{textTransform:'none'}} startIcon={<BookmarkBorderIcon />}>

@@ -180,3 +180,45 @@ export const getUsers = async (req, res) => {
     res.status(500).json({ error: "Error fetching profile" });
   }
 };
+
+export const clearCart = async (req, res) => {
+  try {
+    if (!req.user || !req.user._id) {
+      return res.status(401).json({ error: "Unauthorized – user not found" });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { $set: { cart: [] } },
+      { new: true }
+    );
+
+    if (!user) {
+      return res.status(404).json({ error: "User not found" });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Cart cleared",
+      cart: user.cart,
+    });
+  } catch (error) {
+    console.error("Error Clearing Cart:", error);
+    return res.status(500).json({ error: "Error clearing cart" });
+  }
+};
+
+
+export const getOwnedCourses = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id)
+      .populate("ownedCourses");
+    if (!user) {
+      return res.status(404).json({ error: "User not found" });
+    }
+    res.json({ ownedCourses: user.ownedCourses });
+  } catch (err) {
+    console.error("Error fetching owned courses:", err);
+    res.status(500).json({ error: "Failed to fetch owned courses" });
+  }
+};

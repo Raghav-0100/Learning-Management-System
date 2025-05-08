@@ -131,7 +131,7 @@ function newNavbar() {
    <div> 
         <div>
        <AppBar position="static" sx={{ backgroundColor: 'white'}}>
-  <Container maxWidth="xl">
+  <Container maxWidth="l">
     <Toolbar disableGutters>
       <AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
     

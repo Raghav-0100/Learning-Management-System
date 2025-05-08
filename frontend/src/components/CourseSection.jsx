@@ -6,11 +6,11 @@ import {
   Tabs,
   Tab,
   Paper,
-  Button,
   Box,
   MobileStepper,
   IconButton,
   Grid,
+  CircularProgress,
 } from "@mui/material";
 import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
@@ -20,47 +20,77 @@ import axios from "axios";
 
 const CourseSection = () => {
   const navigate = useNavigate();
-  const [category, setCategory] = useState("Marketing");
+  const [category, setCategory] = useState("");
   const [allCourses, setAllCourses] = useState({});
   const [activeStep, setActiveStep] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [ownedCourseIds, setOwnedCourseIds] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
-    fetchCourses();
-    checkAdminStatus();
-  }, []);
+    const setup = async () => {
+      try {
+  
+        const res = await axios.get("http://localhost:5002/courses/all");
+        const grouped = res.data.reduce((acc, course) => {
+          const cat = course.category || "Uncategorized";
+          acc[cat] = acc[cat] || [];
+          acc[cat].push(course);
+          return acc;
+        }, {});
+        setAllCourses(grouped);
+        const firstCat = Object.keys(grouped)[0] || "";
+        setCategory(firstCat);
 
-  const fetchCourses = async () => {
+        const user = JSON.parse(localStorage.getItem("user")) || {};
+        setIsAdmin(user.role === true);
+
+        const ownedRes = await axios.get(
+          "http://localhost:5002/user/owned-courses",
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        const ownedIds = ownedRes.data.ownedCourses.map(c => c._id);
+        setOwnedCourseIds(ownedIds);
+      } catch (err) {
+        console.error("Error setting up CourseSection:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    setup();
+  }, [token]);
+
+  const handleTabChange = (e, newValue) => {
+    setCategory(newValue);
+    setActiveStep(0);
+  };
+
+  const handleNext = () => setActiveStep(prev => prev + 1);
+  const handleBack = () => setActiveStep(prev => prev - 1);
+
+  const handleDeleteCourse = async (courseId) => {
     try {
+      await axios.delete(
+        `http://localhost:5002/courses/delete/${courseId}`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      // refetch courses after deletion
       const res = await axios.get("http://localhost:5002/courses/all");
-      const courses = res.data;
-
-      const grouped = courses.reduce((acc, course) => {
+      const grouped = res.data.reduce((acc, course) => {
         const cat = course.category || "Uncategorized";
-        if (!acc[cat]) acc[cat] = [];
+        acc[cat] = acc[cat] || [];
         acc[cat].push(course);
         return acc;
       }, {});
-      
       setAllCourses(grouped);
-    } catch (err) {
-      console.error("Error fetching courses:", err);
-    }
-  };
-
-  const handleCourseClick = (courseId) => {
-    navigate(`/course/${courseId}`);
-  };
-
-  const handleNext = () => {
-    if (activeStep < (allCourses[category]?.length || 0) / 4 - 1) {
-      setActiveStep((prevStep) => prevStep + 1);
-    }
-  };
-
-  const handleBack = () => {
-    if (activeStep > 0) {
-      setActiveStep((prevStep) => prevStep - 1);
+      // reset category if needed
+      if (!grouped[category]?.length) {
+        setCategory(Object.keys(grouped)[0] || "");
+      }
+    } catch (error) {
+      console.error("Error deleting course:", error);
     }
   };
 
@@ -72,130 +102,81 @@ const CourseSection = () => {
     return chunks;
   };
 
-  const checkAdminStatus = () => {
-    const user = JSON.parse(localStorage.getItem("user"));
-    if (user && user.role === true) {
-      setIsAdmin(true);
-    }
-  };
-  
+  if (loading) {
+    return (
+      <Box textAlign="center" mt={8}>
+        <CircularProgress />
+      </Box>
+    );
+  }
 
-  const handleDeleteCourse = async (id) => {
-    try {
-      const token = localStorage.getItem("token");
-      await axios.delete(`http://localhost:5002/courses/delete/${id}`, {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      });
-      fetchCourses();
-    } catch (error) {
-      console.error("Error deleting course:", error);
-    }
-  };
-
-
+  const categories = Object.keys(allCourses);
   const courseChunks = chunkCourses(allCourses[category] || [], 4);
 
   return (
     <Container sx={{ mt: 8, fontFamily: "Inter, sans-serif" }}>
-      <Typography
-        variant="h4"
-        gutterBottom
-        sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif'}}
-      >
+      <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
         A broad selection of courses
       </Typography>
 
       <Tabs
         value={category}
-        onChange={(e, newValue) => {
-          setCategory(newValue);
-          setActiveStep(0);
-        }}
-        sx={{ mb: 4, fontFamily: "Inter, sans-serif" }}
+        onChange={handleTabChange}
+        sx={{ mb: 4, textTransform: "none" }}
       >
-        {Object.keys(allCourses).map((courseCat, index) => (
-          <Tab
-            key={index}
-            label={courseCat}
-            value={courseCat}
-            sx={{ fontFamily: "Inter, sans-serif", textTransform: "none" }}
-          />
+        {categories.map(cat => (
+          <Tab key={cat} label={cat} value={cat} sx={{ textTransform: "none" }} />
         ))}
       </Tabs>
 
-      <Paper
-        sx={{
-          p: 4,
-          mb: 4,
-          border: "1px solid #d1d7dc",
-          fontFamily: "Inter, sans-serif",
-        }}
-      >
-        <Typography
-          variant="h4"
-          gutterBottom
-          sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif' }}
-        >
+      <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
+        <Typography variant="h5" gutterBottom>
           Explore {category} Courses
         </Typography>
 
-        <Box sx={{ position: "relative", mt: 3 }}>
-          <SwipeableViews
-            index={activeStep}
-            onChangeIndex={setActiveStep}
-            enableMouseEvents
-          >
-            {courseChunks.map((chunk, index) => (
-              <Grid container spacing={2} key={index}>
-                {chunk.map((course) => (
-                  <Grid item xs={12} sm={6} md={3} key={course._id}>
-                    <CourseCard
-                      course={course}
-                      isAdmin={isAdmin} onDelete={handleDeleteCourse} 
-                      onClick={() => handleCourseClick(course._id)}
-                    />
-                  </Grid>
-                ))}
-              </Grid>
-            ))}
-          </SwipeableViews>
+        <SwipeableViews
+          index={activeStep}
+          onChangeIndex={setActiveStep}
+          enableMouseEvents
+        >
+          {courseChunks.map((chunk, idx) => (
+            <Grid container spacing={2} key={idx}>
+              {chunk.map(course => (
+                <Grid item xs={12} sm={6} md={3} key={course._id}>
+                  <CourseCard
+                    course={course}
+                    isAdmin={isAdmin}
+                    isOwned={ownedCourseIds.includes(course._id)}
+                    onDelete={handleDeleteCourse}
+                  />
+                </Grid>
+              ))}
+            </Grid>
+          ))}
+        </SwipeableViews>
 
-          <MobileStepper
-            variant="dots"
-            steps={courseChunks.length}
-            position="static"
-            activeStep={activeStep}
-            sx={{
-              mt: 2,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              fontFamily: "Inter, sans-serif",
-            }}
-            nextButton={
-              <IconButton
-                onClick={handleNext}
-                disabled={activeStep >= courseChunks.length - 1}
-              >
-                <KeyboardArrowRight />
-              </IconButton>
-            }
-            backButton={
-              <IconButton
-                onClick={handleBack}
-                disabled={activeStep === 0}
-              >
-                <KeyboardArrowLeft />
-              </IconButton>
-            }
-          />
-        </Box>
+        <MobileStepper
+          variant="dots"
+          steps={courseChunks.length}
+          position="static"
+          activeStep={activeStep}
+          nextButton={
+            <IconButton
+              onClick={handleNext}
+              disabled={activeStep >= courseChunks.length - 1}
+            >
+              <KeyboardArrowRight />
+            </IconButton>
+          }
+          backButton={
+            <IconButton onClick={handleBack} disabled={activeStep === 0}>
+              <KeyboardArrowLeft />
+            </IconButton>
+          }
+        />
       </Paper>
     </Container>
   );
 };
 
 export default CourseSection;
-

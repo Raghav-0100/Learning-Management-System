@@ -11,30 +11,28 @@ import {
   CardActionArea,
   CardActions
 } from '@mui/material';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useCart } from './CartContext.jsx';
 
-const CourseCard = ({ course, isAdmin, onDelete }) => {
+
+const CourseCard = ({ course, isAdmin, isOwned, onDelete }) => {
   const navigate = useNavigate();
-  const { addToCart, removeFromCart, cartItems } = useCart();
+  const { addToCart, cartItems } = useCart();
 
   const isAlreadyInCart = cartItems.some(item => item._id === course._id);
 
   const handleAddToCart = async (e) => {
     e.preventDefault();
     e.stopPropagation();
-    console.log("Add to Cart Clicked", course._id); 
-  
     try {
       await addToCart(course);
     } catch (err) {
       console.error("Cart Error:", err);
     }
   };
-  
 
-  const handleCart = (e) => {
-    navigate(`/cart`);
+  const handleGoToCart = () => {
+    navigate('/cart');
   };
 
   const handleUpdateCourse = () => {
@@ -42,6 +40,10 @@ const CourseCard = ({ course, isAdmin, onDelete }) => {
   };
 
   const handleCourse = () => {
+    navigate(`/course/${course._id}`);
+  };
+
+  const handleViewCourse = () => {
     navigate(`/course/${course._id}`);
   };
 
@@ -64,36 +66,34 @@ const CourseCard = ({ course, isAdmin, onDelete }) => {
           {course.bestseller && (
             <Chip label="Bestseller" size="small" sx={{ mt: 1, bgcolor: '#eceb98', color: '#3d3c0a' }} />
           )}
-          <Typography variant="h6" mt={2}>$ {course.price.toFixed(2)}</Typography>
+          <Typography variant="h6" mt={2}>₹ {course.price.toFixed(2)}</Typography>
         </CardContent>
       </CardActionArea>
 
       <CardActions>
         {isAdmin ? (
+          // Admin actions
           <>
-            <Button fullWidth variant="outlined" color="primary" onClick={handleUpdateCourse} sx={{ textTransform: 'none' }}>
+            <Button fullWidth variant="outlined" onClick={handleUpdateCourse} sx={{ textTransform: 'none' }}>
               Update
             </Button>
             <Button fullWidth variant="outlined" color="error" onClick={() => onDelete(course._id)} sx={{ textTransform: 'none' }}>
               Delete
             </Button>
           </>
+        ) : isOwned ? (
+          // If user owns the course, show View button
+          <Button fullWidth variant="contained" onClick={handleViewCourse} sx={{ textTransform: 'none' }}>
+            View Course
+          </Button>
         ) : isAlreadyInCart ? (
-          <Button
-            fullWidth
-            variant="contained"
-            onClick={handleCart}
-            sx={{ textTransform: 'none' }}
-          >
-            Go to cart
+          // Already in cart
+          <Button fullWidth variant="contained" onClick={handleGoToCart} sx={{ textTransform: 'none' }}>
+            Go to Cart
           </Button>
         ) : (
-          <Button
-            fullWidth
-            variant="contained"
-            onClick={handleAddToCart}
-            sx={{ textTransform: 'none' }}
-          >
+          // Default add to cart
+          <Button fullWidth variant="contained" onClick={handleAddToCart} sx={{ textTransform: 'none' }}>
             Add to Cart
           </Button>
         )}

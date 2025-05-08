@@ -149,7 +149,6 @@ export const addToCart = async (req, res) => {
     const courseId = req.params.courseId;
    // console.log("User before saving cart:", req.user);
 
-
     if (!req.user) {
       return res.status(404).json({ errors: "User not found" });
     }
@@ -218,7 +217,7 @@ export const searchCourses = async (req, res) => {
 };
 
 
-export const getmultiple= async (req, res) => {
+export const getmultiple= async (req, res) =>{
   const { courseIds } = req.body;
   try {
     const courses = await Course.find({ _id: { $in: courseIds } });

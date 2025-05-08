@@ -32,6 +32,9 @@ const userSchema = new mongoose.Schema({
       checkedLectures: { type: Map, of: Boolean }
     }
   ],  
+  ownedCourses: [
+    { type: mongoose.Schema.Types.ObjectId, ref: "Course" }
+  ],
   cart: [
     {
       type: mongoose.Schema.Types.ObjectId,

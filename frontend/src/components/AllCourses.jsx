@@ -1,45 +1,53 @@
-import React from "react";
-import { Typography, Box, Grid, Card, CardMedia, Button, TextField } from "@mui/material";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { Box, Typography, Paper, CircularProgress } from "@mui/material";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
+import CourseCard from "./CourseCard.jsx";
 
-function AllCourses() {
+const AllCourses = () => {
+  const [courses, setCourses] = useState(null);
+  const token = localStorage.getItem("token");
+
+  useEffect(() => {
+    const fetchOwned = async () => {
+      const { data } = await axios.get(
+        "http://localhost:5002/user/owned-courses",
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      setCourses(data.ownedCourses);
+    };
+    fetchOwned();
+  }, [token]);
+
+  if (courses === null) {
     return (
-        <Box sx={{ background: "#FFFFFF", color: "black", p: 4 ,fontFamily:"Inter,san-serif"}}> 
-
-            <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
-                <Button variant="outlined" sx={{ color: "#6d28d2", borderColor: "#6d28d2", mr: 2 ,fontFamily:"Inter,san-serif"}}>
-                    Recently Accessed
-                </Button>
-                <Button variant="outlined" sx={{ color: "#6d28d2", borderColor: "#6d28d2", mr: 2,fontFamily:"Inter,san-serif"}}>
-                    Categories
-                </Button>
-                <Button variant="outlined" sx={{ color: "#6d28d2", borderColor: "#6d28d2", mr: 2,fontFamily:"Inter,san-serif" }}>
-                    Progress
-                </Button>
-                <TextField
-                    placeholder="Search my courses"
-                    variant="outlined"
-                    size="small"
-                    sx={{ background: "#F0F0F0", borderRadius: 1, ml: "auto" }}
-                />
-            </Box>
-
-     
-            <Grid container spacing={3}>
-                {[1, 2, 3, 4].map((course, index) => (
-                    <Grid item xs={12} sm={6} md={3} key={index}>
-                        <Card sx={{ background: "#F9F9F9" }}> 
-                            <CardMedia
-                                component="img"
-                                height="150"
-                                image={`https://via.placeholder.com/300x150?text=Course+${index + 1}`}
-                                alt="Course Thumbnail"
-                            />
-                        </Card>
-                    </Grid>
-                ))}
-            </Grid>
+      <>
+        <Navbar />
+        <Box textAlign="center" mt={8}>
+          <CircularProgress />
         </Box>
+      </>
     );
-}
+  }
+
+  return (
+        <Box display="flex" flexWrap="wrap" gap={5} sx={{mt:8,mb:10,ml:5}}>
+          {courses.length === 0
+            ? <Typography>No courses purchased yet.</Typography>
+            : courses.map(course => (
+                <CourseCard
+                  key={course._id}
+                  course={course}
+                  isOwned={true}           
+                  isAdmin={false}
+                  onDelete={null}
+                />
+              ))
+          }
+        </Box>
+     
+  );
+};
 
 export default AllCourses;

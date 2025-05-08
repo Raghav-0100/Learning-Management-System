@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from './Navbar.jsx';
+import NewNavbar from './NavbarLinks/NewNavbar.jsx';
 import {
   Container,
   Typography,
@@ -96,6 +97,7 @@ function Writing() {
   return (
     <div>
       <Navbar />
+      <NewNavbar/>
       <Container sx={{ mt: 8 }}>
         <Typography variant="h3"sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif',mb:4,color:'#202040'}}>
           Writing Courses

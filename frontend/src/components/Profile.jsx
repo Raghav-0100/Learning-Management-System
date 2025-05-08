@@ -143,7 +143,7 @@ const Profile = () => {
         }
       );
   
-      console.log("Profile created:", response.data);
+   //   console.log("Profile created:", response.data);
       setShowSuccess(true);
       
  
@@ -189,7 +189,7 @@ const Profile = () => {
         }
       );
   
-      console.log("Profile updated:", response.data);
+ //     console.log("Profile updated:", response.data);
       setShowSuccess(true);
   
       const updated = response.data.profile;
@@ -257,23 +257,47 @@ const Profile = () => {
             </Typography>
 
             <Tabs
-              orientation="vertical"
-              variant="scrollable"
-              value={tabValue}
-              onChange={handleTabChange}
-              aria-label="Profile Tabs"
-              sx={{
-                borderRight: 1,
-                borderColor: "divider",
-                width: "100%",
-                textTransform:"none"
-              }}
-            >
-              <Tab label="Profile" {...a11yProps(0)} />
-              <Tab label="Photo" {...a11yProps(1)} />
-              <Tab label="Account Security" {...a11yProps(2)} />
-              <Tab label="Subscriptions" {...a11yProps(3)} />
-            </Tabs>
+  orientation="vertical"
+  variant="scrollable"
+  value={tabValue}
+  onChange={handleTabChange}
+  aria-label="Profile Tabs"
+  sx={{
+    borderRight: 1,
+    borderColor: "divider",
+    width: "100%",
+  }}
+>
+  <Tab
+    label="Profile"
+    {...a11yProps(0)}
+    sx={{ textTransform: "none",
+      fontSize: "0.9rem",      
+     }}
+  />
+  <Tab
+    label="Photo"
+    {...a11yProps(1)}
+    sx={{ textTransform: "none",
+      fontSize: "0.9rem",    
+     }}
+  />
+  <Tab
+    label="Account Security"
+    {...a11yProps(2)}
+    sx={{ textTransform: "none",
+      fontSize: "0.9rem",    
+     }}
+  />
+  <Tab
+    label="Subscriptions"
+    {...a11yProps(3)}
+    sx={{ textTransform: "none" ,
+      fontSize: "0.9rem",    
+    }}
+  />
+</Tabs>
+
           </Box>
 
           <Box sx={{ flexGrow: 1 }}>

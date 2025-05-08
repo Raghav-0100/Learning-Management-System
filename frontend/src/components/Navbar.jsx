@@ -23,7 +23,6 @@ import { Popover } from '@mui/material';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import axios from 'axios';
 import { useCart } from './CartContext'; 
-import Account from './Account';
 
 
 const banners = [
@@ -100,7 +99,6 @@ const pages = [
 
 const settings = [
   { name: 'Profile', path: '/Profile' },
-  { name: 'Account', path: '/Account' },
   {name:'Logout',path:'/'}
 ];
 
@@ -315,7 +313,7 @@ function Navbar() {
           <img
           src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy.svg"
             alt="Udemy logo"
-            style={{ height: '30px', backgroundColor: 'white', padding: '3px', borderRadius: '3px' }}
+            style={{ height: '35px', backgroundColor: 'white', padding: '3px', borderRadius: '3px' }}
           />
       
         </Typography>

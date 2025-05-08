@@ -1,6 +1,9 @@
 import express from "express";
 import mongoose from "mongoose";
+
 import dotenv from "dotenv";
+dotenv.config(); 
+
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import session from "express-session";
@@ -14,7 +17,10 @@ import courseRoute from "./routes/courseRoute.js";
 import categoryRoute from "./routes/courseCategoryRoute.js";
 import courseContentRoute from './routes/courseContent.js';
 import "./passport.js";
-import paymentRoutes from "./routes/paymentRoutes.js";
+import braintreeRoutes from "./routes/braintreeRoutes.js";
+
+
+
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,8 +39,7 @@ app.use(cors({
 }));
 
 
-//app.use(express.json());
-app.use(express.json({ extended: false }));
+app.use(express.json());
 app.use(cookieParser());
 
 
@@ -83,7 +88,6 @@ app.get('/logout', (req, res) => {
   });
 });
 
-
 app.get('/user', (req, res) => {
   console.log(req.user)
   if (req.user) {
@@ -102,8 +106,7 @@ app.use("/profile", ProfileRoute);
 app.use("/courses", courseRoute);
 app.use("/category", categoryRoute);
 app.use('/coursecontent', courseContentRoute);
-app.use("/api", paymentRoutes);
-
+app.use("/api/braintree", braintreeRoutes);
 
 
 try {

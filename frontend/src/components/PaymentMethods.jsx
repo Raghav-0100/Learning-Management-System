@@ -1,30 +1,42 @@
-import React, { useState, useEffect } from "react";
-import { Box, TextField, Button, Typography, Stack,Paper } from "@mui/material";
+// src/Components/PaymentPage.jsx
+import React, { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import dropin from "braintree-web-drop-in";
 import axios from "axios";
+import {
+  Box,
+  Button,
+  Typography,
+  Stack,
+  Paper,
+  TextField,
+  List,
+  ListItem,
+  Divider,
+} from "@mui/material";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
-  const loadScript = (src) =>
-  new Promise((resolve) => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
+const PaymentPage = () => {
+  const navigate = useNavigate();
+  const [clientToken, setClientToken] = useState(null);
+  const [bInstance, setBInstance] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const PaymentPage = () => {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
   const [userId, setUserId] = useState(null);
-  const [cartCourses, setCartCourses] = useState([]); 
-  const [totalAmount, setTotalAmount] = useState(0);  
+  const [cartCourses, setCartCourses] = useState([]);
+  const [totalAmount, setTotalAmount] = useState(0);
   const token = localStorage.getItem("token");
+  const dropinContainer = useRef(null);
 
   useEffect(() => {
-    const fetchUserAndCartCourses = async () => {
+    const setup = async () => {
       try {
-        const { data: { user } } = await axios.get("http://localhost:5002/user/getuser", {
-          headers: { Authorization: `Bearer ${token}` }
+        const {
+          data: { user },
+        } = await axios.get("http://localhost:5002/user/getuser", {
+          headers: { Authorization: `Bearer ${token}` },
         });
         setUserId(user._id);
 
@@ -33,69 +45,102 @@ import Footer from "./Footer";
           return;
         }
 
-        const { data: { courses } } = await axios.post(
-          "http://localhost:5002/courses/getmultiple",
-          { courseIds: user.cart }
-        );
-
+        const {
+          data: { courses },
+        } = await axios.post("http://localhost:5002/courses/getmultiple", {
+          courseIds: user.cart,
+        });
         setCartCourses(courses);
-        setTotalAmount(courses.reduce((sum, c) => sum + (c.price || 0), 0));
-      } catch (error) {
-        console.error("Error loading user/cart data:", error);
-        alert("Failed to load user/cart information.");
+
+        const sum = courses.reduce((acc, c) => acc + (c.price || 0), 0);
+        setTotalAmount(sum);
+
+        const {
+          data: { clientToken },
+        } = await axios.get("http://localhost:5002/api/braintree/token");
+        setClientToken(clientToken);
+      } catch (err) {
+        console.error("Setup error:", err);
+        alert("Failed to initialize payment. Please try again.");
       }
     };
-    fetchUserAndCartCourses();
+
+    setup();
   }, [token]);
 
+
+  useEffect(() => {
+    if (!clientToken || !dropinContainer.current) return;
+
+    dropin
+      .create({
+        authorization: clientToken,
+        container: dropinContainer.current,
+        paypal: {
+          flow: "checkout",
+          amount: totalAmount.toFixed(2),
+          currency: "INR",
+        },
+      })
+      .then((instance) => {
+        setBInstance(instance);
+      })
+      .catch((err) => {
+        console.error("Drop-in init error:", err);
+        alert("Payment UI failed to load. Please refresh.");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+
+    return () => {
+      if (bInstance) bInstance.teardown();
+    };
+  }, [clientToken, totalAmount]);
+
   const handleChange = (e) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-
   const handlePayment = async () => {
-    const sdkLoaded = await loadScript("https://checkout.razorpay.com/v1/checkout.js");
-    if (!sdkLoaded) {
-      alert("Razorpay SDK failed to load. Are you online?");
-      return;
-    }
-  
+    if (!bInstance) return alert("Payment UI not ready");
     try {
-      console.log("Calling /api/checkout with amount:", totalAmount);
- 
-      const { data } = await axios.post("http://localhost:5002/api/checkout", {
-        amount: totalAmount,
-      });
+      // 1. Get the payment nonce
+      const { nonce } = await bInstance.requestPaymentMethod();
   
-      console.log("/api/checkout response:", data);
-  
-      const order = data.order;
-      if (!order) throw new Error("No order returned");
-  
-      const options = {
-        key: "rzp_test_uyLggcbt8y3G6D",
-        amount: order.amount,
-        currency: "INR",
-        name: "LMS",
-        description: "Course Purchase",
-        order_id: order.id,
-        prefill: {
-          name: formData.name,
-          email: formData.email,
-          contact: formData.phone,
+      // 2. Send to your backend for transaction
+      const { data } = await axios.post(
+        "http://localhost:5002/api/braintree/checkout",
+        {
+          paymentMethodNonce: nonce,
+          amount: totalAmount,
+          userId,
+          courseIds: cartCourses.map((c) => c._id),
         },
-        handler: async (res) => {
-          console.log("Razorpay handler response:", res);
-        },
-        theme: { color: "#0f172a" },
-      };
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
   
-
-      new window.Razorpay(options).open();
+      if (data.success) {
+        alert("Payment successful! Transaction ID: " + data.transaction.id);
   
+   
+        await axios.delete(
+          "http://localhost:5002/user/clear-cart",
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+  
+        // 4. Reset frontend cart state
+        setCartCourses([]);
+        setTotalAmount(0);
+  
+        // 5. Redirect home
+        navigate("/");
+      } else {
+        alert("Payment failed: " + data.error);
+      }
     } catch (err) {
-      console.error("Payment error (frontend):", err.response?.data || err.message || err);
-      alert(err.response?.data?.error || err.message || "Checkout failed. Please try again.");
+      console.error("Payment error:", err);
+      alert(err.response?.data?.error || err.message);
     }
   };
   
@@ -103,54 +148,77 @@ import Footer from "./Footer";
   return (
     <>
       <Navbar />
-      <Paper
-          elevation={3}
-          sx={{ padding: '2rem', width: '400px', textAlign: 'center',ml:55,mb:7,mt:7}}
-          
-        >
-      <Box sx={{
-        // minHeight: "100vh", bgcolor: "#f5f5f5",
-        // display: "flex", alignItems: "center", justifyContent: "center",
-        // flexDirection: "column", p: 2
-      }}>
-
-        <Typography variant="h4" sx={{ mb: 2, fontWeight: "bold" }}>
-          Razorpay Payment
+      <Paper sx={{ p: 4, maxWidth: 600, mx: "auto", mt: 8, mb: 5 }}>
+        <Typography variant="h4" mb={2}>
+          Checkout
         </Typography>
 
-        <Typography variant="h6" sx={{ mb: 2 }}>
-          Total Amount: ₹  {totalAmount}
-        </Typography>
+        <Box mb={3}>
+          <Typography variant="subtitle1">
+            <strong>Total Amount:</strong> ₹{totalAmount}
+          </Typography>
+    
+        </Box>
 
-        <Stack spacing={2} sx={{ width: "100%", maxWidth: 400 }}>
+        <Stack spacing={2} mb={3}>
           <TextField
-            label="Name" variant="outlined" name="name"
-            value={formData.name} onChange={handleChange} required
+            label="Name"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            required
             size="small"
           />
           <TextField
-            label="Email" variant="outlined" name="email"
-            value={formData.email} onChange={handleChange} required
-              size="small"
+            label="Email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            size="small"
           />
           <TextField
-            label="Phone" variant="outlined" name="phone"
-            value={formData.phone} onChange={handleChange} required
-              size="small"
+            label="Phone"
+            name="phone"
+            value={formData.phone}
+            onChange={handleChange}
+            required
+            size="small"
           />
-          <Button
-            variant="contained"
-            sx={{ bgcolor: "#0f172a", color: "white" }}
-            onClick={handlePayment}
-            disabled={
-              !formData.name || !formData.email || !formData.phone ||
-              !totalAmount || !userId
-            }
-          >
-            Pay&nbsp;₹ {totalAmount}
-          </Button>
         </Stack>
-      </Box>
+
+        <Box mb={3} sx={{ minHeight: 200, position: "relative" }}>
+          {loading && (
+            <Typography
+              sx={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+              }}
+            >
+              Loading payment options…
+            </Typography>
+          )}
+          <div ref={dropinContainer} />
+        </Box>
+
+        <Button
+          variant="contained"
+          sx={{ bgcolor: "#0f172a", color: "white" }}
+          onClick={handlePayment}
+          disabled={
+            loading ||
+            !bInstance ||
+            !formData.name ||
+            !formData.email ||
+            !formData.phone ||
+            !totalAmount ||
+            !userId
+          }
+        >
+          Pay ₹{totalAmount}
+        </Button>
       </Paper>
       <Footer />
     </>
