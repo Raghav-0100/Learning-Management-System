@@ -76,7 +76,7 @@ const CourseSection = () => {
         `http://localhost:5002/courses/delete/${courseId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      // refetch courses after deletion
+  
       const res = await axios.get("http://localhost:5002/courses/all");
       const grouped = res.data.reduce((acc, course) => {
         const cat = course.category || "Uncategorized";
@@ -85,7 +85,7 @@ const CourseSection = () => {
         return acc;
       }, {});
       setAllCourses(grouped);
-      // reset category if needed
+
       if (!grouped[category]?.length) {
         setCategory(Object.keys(grouped)[0] || "");
       }
@@ -130,7 +130,7 @@ const CourseSection = () => {
       </Tabs>
 
       <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
-        <Typography variant="h5" gutterBottom>
+        <Typography variant="h5" gutterBottom sx={{mb:2}}>
           Explore {category} Courses
         </Typography>
 

@@ -1,6 +1,5 @@
-import React from 'react';
-import Navbar from "./Navbar";
-import Footer from './Footer';
+import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Typography,
   Box,
@@ -13,21 +12,37 @@ import {
   Stack,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import {Link} from 'react-router-dom'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
+import Navbar from "./Navbar";
+import Footer from './Footer';
 import { useCart } from './CartContext';
 
-
 function Shoppincart() {
-  const { cartItems, removeFromCart } = useCart(); 
+  const { cartItems, loaded, removeFromCart, fetchCart } = useCart();
+
+  // always refresh when this page mounts
+  useEffect(() => {
+    fetchCart();
+  }, []);
+
+  if (!loaded) {
+    return (
+      <Typography
+        variant="h6"
+        sx={{ mt: 5, ml: 7, fontFamily: 'Inter, sans-serif' }}
+      >
+        Loading your cart…
+      </Typography>
+    );
+  }
 
   const total = cartItems.reduce((acc, item) => acc + item.price, 0);
 
-  
   return (
     <div>
       <Navbar />
+
       <Typography
         variant="h4"
         sx={{
@@ -47,52 +62,47 @@ function Shoppincart() {
       <Divider sx={{ width: "90%", ml: 7, mt: 1, mb: 3 }} />
 
       {cartItems.length === 0 ? (
-       <Box sx={{ ml: 7, mt: 2, mb: 10, textAlign: 'center' }}>
-         <div style={{ marginLeft: '10px' }}>
-           <img
-             src="https://s.udemycdn.com/browse_components/flyout/empty-shopping-cart-v2.jpg"
-             srcSet="https://s.udemycdn.com/browse_components/flyout/empty-shopping-cart-v2.jpg 1x, https://s.udemycdn.com/browse_components/flyout/empty-shopping-cart-v2-2x.jpg 2x"
-             alt="Empty cart"
-             width="240"
-             height="180"
-             className="empty-shopping-list_empty-cart-img__8KeOv"
-           />
-         </div>
-       
-         <Typography sx={{ mt: 2, fontSize: '1.1rem', fontWeight: 'bold' }}>
-           Your cart is empty. Keep shopping to find a course!
-         </Typography>
-       
-         <Link to="/" style={{ textDecoration: 'none' }}>
-           <Button
-             variant="contained"
-             sx={{
-               mt: 3,
-               backgroundColor: '#6d28d2',
-               color: 'white',
-               fontWeight: 'bold',
-               textTransform: 'none',
-               '&:hover': { backgroundColor: '#5a21b6' },
-             }}
-           >
-             Keep Shopping
-           </Button>
-         </Link>
-       </Box>
-       
+        <Box sx={{ ml: 7, mt: 2, mb: 10, textAlign: 'center' }}>
+          <div style={{ marginLeft: '10px' }}>
+            <img
+              src="https://s.udemycdn.com/browse_components/flyout/empty-shopping-cart-v2.jpg"
+              srcSet="https://s.udemycdn.com/browse_components/flyout/empty-shopping-cart-v2.jpg 1x, https://s.udemycdn.com/browse_components/flyout/empty-shopping-cart-v2-2x.jpg 2x"
+              alt="Empty cart"
+              width="240"
+              height="180"
+            />
+          </div>
+
+          <Typography sx={{ mt: 2, fontSize: '1.1rem', fontWeight: 'bold' }}>
+            Your cart is empty. Keep shopping to find a course!
+          </Typography>
+
+          <Link to="/" style={{ textDecoration: 'none' }}>
+            <Button
+              variant="contained"
+              sx={{
+                mt: 3,
+                backgroundColor: '#6d28d2',
+                color: 'white',
+                fontWeight: 'bold',
+                textTransform: 'none',
+                '&:hover': { backgroundColor: '#5a21b6' },
+              }}
+            >
+              Keep Shopping
+            </Button>
+          </Link>
+        </Box>
       ) : (
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', ml: 7, mr: 7 }}>
-          <Box sx={{ flex: 1, mr: 4 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', ml: 7, mr: 7 ,outline:'none',border:'none'}}>
+          <Box sx={{ flex: 1, mr: 4, outline:'none',border:'none',mb:5}}>
             {cartItems.map((course) => (
-              <Card
-                key={course.id}
-                variant="outlined"
-                sx={{ display: 'flex', mb: 3 }}
-              >
-           
+                    <React.Fragment key={course._id}>
+              <Card key={course._id} variant="outlined" sx={{ display: 'flex', mb: 3 ,outline:'none',
+                border:'none' }}>
                 <CardMedia
                   component="img"
-                  sx={{ width: 160, height: 100 }}
+                  sx={{ width: 250, height: 160 }}
                   image={`http://localhost:5002${course.image}`}
                 />
                 <CardContent sx={{ flex: 1 }}>
@@ -100,30 +110,32 @@ function Shoppincart() {
                     {course.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-                    Instructor: {course.instructor}
+                    By: {course.instructor}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 0.7 }}>
                     ${course.price}
                   </Typography>
                   <Stack direction="row" spacing={2} mt={1}>
-                  <Button
-                   size="small"
-                   color="secondary"
-                   startIcon={<DeleteIcon />}
-                   onClick={() => removeFromCart(course._id)} 
-                   sx={{textTransform:'none'}}
-                  >
-                 Remove
-                  </Button>
-                    <Button size="small"  sx={{textTransform:'none'}} startIcon={<FavoriteBorderIcon />}>
+                    <Button
+                      size="small"
+                      color="secondary"
+                      startIcon={<DeleteIcon />}
+                      onClick={() => removeFromCart(course._id)}
+                      sx={{ textTransform: 'none' }}
+                    >
+                      Remove
+                    </Button>
+                    <Button size="small" sx={{ textTransform: 'none' }} startIcon={<FavoriteBorderIcon />}>
                       Save for Later
                     </Button>
-                    <Button size="small"     sx={{textTransform:'none'}} startIcon={<BookmarkBorderIcon />}>
+                    <Button size="small" sx={{ textTransform: 'none' }} startIcon={<BookmarkBorderIcon />}>
                       Move to Wishlist
                     </Button>
                   </Stack>
                 </CardContent>
               </Card>
+                      <Divider sx={{ width: '100%', my: 2 }} />
+                      </React.Fragment>
             ))}
           </Box>
 
@@ -135,40 +147,36 @@ function Shoppincart() {
               borderRadius: 2,
               backgroundColor: '#f9f9f9',
               height: 'fit-content',
-              mb: 10
+              mb: 10,
+              outline:'none',
+              border:'none'
             }}
           >
             <Typography variant="body1">Total</Typography>
-            <Typography variant="h4" sx={{ fontWeight: 'bold',color:'black' }}>
-                $ {total.toFixed(2)}
+            <Typography variant="h4" sx={{ fontWeight: 'bold', color: 'black' }}>
+              $ {total.toFixed(2)}
             </Typography>
-            <Typography
-              variant="body1"
-              sx={{ textDecoration: 'line-through', color: 'gray' }}
-            >
-              $ {(total * 1.3).toFixed(2)} 
+            <Typography variant="body1" sx={{ textDecoration: 'line-through', color: 'gray' }}>
+              $ {(total * 1.3).toFixed(2)}
             </Typography>
             <Typography variant="body1">30% off</Typography>
             <Link to='/Payment'>
-            <Button
-              variant="contained"
-              fullWidth
-              sx={{
-                mt: 1,
-                backgroundColor: '#6d28d2',
-                color: 'white',
-                fontWeight: 'bold',
-                '&:hover': { backgroundColor: '#5a21b6' },
-                textTransform:'none'
-              }}
-            >
-              Proceed to Checkout
-            </Button>
+              <Button
+                variant="contained"
+                fullWidth
+                sx={{
+                  mt: 1,
+                  backgroundColor: '#6d28d2',
+                  color: 'white',
+                  fontWeight: 'bold',
+                  '&:hover': { backgroundColor: '#5a21b6' },
+                  textTransform: 'none'
+                }}
+              >
+                Proceed to Checkout
+              </Button>
             </Link>
-            <Typography
-              variant="body2"
-              sx={{ color: '#666', mb: 2, fontSize: '0.75rem', mt: 1 }}
-            >
+            <Typography variant="body2" sx={{ color: '#666', mb: 2, fontSize: '0.75rem', mt: 1 }}>
               You won't be charged yet
             </Typography>
 
@@ -192,7 +200,7 @@ function Shoppincart() {
                   color: 'white',
                   fontWeight: 'bold',
                   whiteSpace: 'nowrap',
-                  textTransform:'none'
+                  textTransform: 'none'
                 }}
               >
                 Apply

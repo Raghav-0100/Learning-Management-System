@@ -66,13 +66,12 @@ const CourseCard = ({ course, isAdmin, isOwned, onDelete }) => {
           {course.bestseller && (
             <Chip label="Bestseller" size="small" sx={{ mt: 1, bgcolor: '#eceb98', color: '#3d3c0a' }} />
           )}
-          <Typography variant="h6" mt={2}>₹ {course.price.toFixed(2)}</Typography>
+          <Typography variant="h6" mt={2}>$ {course.price.toFixed(2)}</Typography>
         </CardContent>
       </CardActionArea>
 
       <CardActions>
         {isAdmin ? (
-          // Admin actions
           <>
             <Button fullWidth variant="outlined" onClick={handleUpdateCourse} sx={{ textTransform: 'none' }}>
               Update
@@ -82,17 +81,14 @@ const CourseCard = ({ course, isAdmin, isOwned, onDelete }) => {
             </Button>
           </>
         ) : isOwned ? (
-          // If user owns the course, show View button
           <Button fullWidth variant="contained" onClick={handleViewCourse} sx={{ textTransform: 'none' }}>
             View Course
           </Button>
         ) : isAlreadyInCart ? (
-          // Already in cart
           <Button fullWidth variant="contained" onClick={handleGoToCart} sx={{ textTransform: 'none' }}>
             Go to Cart
           </Button>
         ) : (
-          // Default add to cart
           <Button fullWidth variant="contained" onClick={handleAddToCart} sx={{ textTransform: 'none' }}>
             Add to Cart
           </Button>

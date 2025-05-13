@@ -24,11 +24,14 @@ function Development() {
   const [courses, setCourses] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [ownedCourseIds, setOwnedCourseIds] = useState([]);
+  
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
     fetchDevelopmentCourses();
-    checkAdminStatus();
   }, []);
+
 
   const fetchDevelopmentCourses = async () => {
     try {
@@ -42,6 +45,17 @@ function Development() {
           bestseller: course.bestseller || false
         }));
         setCourses(formatted);
+
+        const user = JSON.parse(localStorage.getItem("user")) || {};
+        setIsAdmin(user.role === true);
+
+        const ownedRes = await axios.get(
+          "http://localhost:5002/user/owned-courses",
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        const ownedIds = ownedRes.data.ownedCourses.map(c => c._id);
+        setOwnedCourseIds(ownedIds);
+
       } else {
         setCourses([]);
       }
@@ -51,13 +65,6 @@ function Development() {
     }
   };
 
-  const checkAdminStatus = () => {
-    const user = JSON.parse(localStorage.getItem("user"));
-    if (user && user.role === true) {
-      setIsAdmin(true);
-    }
-  };
-  
 
   const handleDeleteCourse = async (id) => {
     try {
@@ -121,7 +128,10 @@ function Development() {
                 <Grid container spacing={2} key={idx}>
                   {chunk.map((course) => (
                     <Grid item xs={12} sm={6} md={3} key={course._id}>
-                      <CourseCard course={course} isAdmin={isAdmin} onDelete={handleDeleteCourse} />
+                      <CourseCard course={course} 
+                      isAdmin={isAdmin} 
+                      isOwned={ownedCourseIds.includes(course._id)}
+                      onDelete={handleDeleteCourse} />
                     </Grid>
                   ))}
                 </Grid>

@@ -334,11 +334,11 @@ function Navbar() {
             onClose={handleCloseNavMenu}
             anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
             transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-            sx={{ display: { xs: 'block', md: 'none' } }}
+            sx={{ display: { xs: 'block', md: 'none'} }}
           >
             {pages.map((page) => (
               <MenuItem key={page.name} onClick={handleCloseNavMenu}>
-                <Typography sx={{ textAlign: 'center', fontFamily: 'Inter, sans-serif' }}>
+                <Typography sx={{ textAlign: 'center'}}>
                   {page.name}
                 </Typography>
               </MenuItem>
@@ -365,11 +365,11 @@ function Navbar() {
           
         </Typography>
   
-        <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, fontFamily: 'Inter, sans-serif' }}>
+        <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }}}>
   {pages.map((page) => {
     if (page.name !== 'Explore') {
       return (
-        <Link key={page.name} to={page.path} style={{ textDecoration: 'none' }}>
+        <Link key={page.name} to={page.path} style={{ textDecoration: 'none' ,fontSize:'0.8rem',}}>
           <Button
             onClick={handleCloseNavMenu}
             sx={{
@@ -377,7 +377,6 @@ function Navbar() {
               color: 'black',
               display: 'block',
               textTransform: 'none',
-              fontFamily: 'Inter, sans-serif',
             }}
           >
             {page.name}

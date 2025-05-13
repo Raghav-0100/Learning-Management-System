@@ -1,4 +1,3 @@
-// src/Components/PaymentPage.jsx
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import dropin from "braintree-web-drop-in";
@@ -105,10 +104,8 @@ const PaymentPage = () => {
   const handlePayment = async () => {
     if (!bInstance) return alert("Payment UI not ready");
     try {
-      // 1. Get the payment nonce
       const { nonce } = await bInstance.requestPaymentMethod();
   
-      // 2. Send to your backend for transaction
       const { data } = await axios.post(
         "http://localhost:5002/api/braintree/checkout",
         {
@@ -129,11 +126,10 @@ const PaymentPage = () => {
           { headers: { Authorization: `Bearer ${token}` } }
         );
   
-        // 4. Reset frontend cart state
         setCartCourses([]);
         setTotalAmount(0);
   
-        // 5. Redirect home
+    
         navigate("/");
       } else {
         alert("Payment failed: " + data.error);
@@ -155,7 +151,7 @@ const PaymentPage = () => {
 
         <Box mb={3}>
           <Typography variant="subtitle1">
-            <strong>Total Amount:</strong> ₹{totalAmount}
+            <strong>Total Amount:</strong> $ {totalAmount}
           </Typography>
     
         </Box>
@@ -217,7 +213,7 @@ const PaymentPage = () => {
             !userId
           }
         >
-          Pay ₹{totalAmount}
+          Pay $ {totalAmount}
         </Button>
       </Paper>
       <Footer />

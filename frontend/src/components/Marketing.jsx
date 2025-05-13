@@ -22,13 +22,16 @@ function Marketing() {
   const [courses, setCourses] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [ownedCourseIds, setOwnedCourseIds] = useState([]);
+    
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
     fetchMarketingCourses();
-    checkAdminStatus();
   }, []);
 
-  const fetchMarketingCourses = async () => {
+
+  const  fetchMarketingCourses = async () => {
     try {
       const res = await axios.get("http://localhost:5002/category/all/Marketing");
       const data = res.data;
@@ -40,22 +43,25 @@ function Marketing() {
           bestseller: course.bestseller || false
         }));
         setCourses(formatted);
+
+        const user = JSON.parse(localStorage.getItem("user")) || {};
+        setIsAdmin(user.role === true);
+
+        const ownedRes = await axios.get(
+          "http://localhost:5002/user/owned-courses",
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        const ownedIds = ownedRes.data.ownedCourses.map(c => c._id);
+        setOwnedCourseIds(ownedIds);
+
       } else {
         setCourses([]);
       }
     } catch (error) {
-      console.error("Error fetching Marketing courses:", error);
+      console.error("Error fetching Development courses:", error);
       setCourses([]);
     }
   };
-
-  const checkAdminStatus = () => {
-    const user = JSON.parse(localStorage.getItem("user"));
-    if (user && user.role === true) {
-      setIsAdmin(true);
-    }
-  };
-  
 
   const handleDeleteCourse = async (id) => {
     try {

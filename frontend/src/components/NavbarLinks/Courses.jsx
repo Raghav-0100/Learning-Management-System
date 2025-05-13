@@ -25,35 +25,71 @@ function Courses() {
   const [allCourses, setAllCourses] = useState({});
   const [activeStep, setActiveStep] = useState(0);
     const [isAdmin, setIsAdmin] = useState(false);
+      const [ownedCourseIds, setOwnedCourseIds] = useState([]);
+
+      const token = localStorage.getItem("token");
 
   useEffect(() => {
-    fetchCourses();
-    checkAdminStatus();
-  }, []);
+    const setup = async () => {
+      try {
+  
+        const res = await axios.get("http://localhost:5002/courses/all");
+        const grouped = res.data.reduce((acc, course) => {
+          const cat = course.category || "Uncategorized";
+          acc[cat] = acc[cat] || [];
+          acc[cat].push(course);
+          return acc;
+        }, {});
+        setAllCourses(grouped);
+        const firstCat = Object.keys(grouped)[0] || "";
+        setCategory(firstCat);
 
-  const fetchCourses = async () => {
-    try {
-      const res = await axios.get("http://localhost:5002/courses/all");
-      const courses = res.data;
+        const user = JSON.parse(localStorage.getItem("user")) || {};
+        setIsAdmin(user.role === true);
 
-      const grouped = courses.reduce((acc, course) => {
-        const cat = course.category || "Uncategorized";
-        if (!acc[cat]) acc[cat] = [];
-        acc[cat].push(course);
-        return acc;
-      }, {});
-
-      setAllCourses(grouped);
-
-      const categories = Object.keys(grouped);
-      if (categories.length > 0) {
-        setCategory(categories[0]);
+        const ownedRes = await axios.get(
+          "http://localhost:5002/user/owned-courses",
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        const ownedIds = ownedRes.data.ownedCourses.map(c => c._id);
+        setOwnedCourseIds(ownedIds);
+      } catch (err) {
+        console.error("Error setting up CourseSection:", err);
+      } finally {
+        setLoading(false);
       }
+    };
+    setup();
+  }, [token]);
 
-    } catch (err) {
-      console.error("Error fetching courses:", err);
-    }
-  };
+
+  // useEffect(() => {
+  //   fetchCourses();
+  // }, []);
+
+  // const fetchCourses = async () => {
+  //   try {
+  //     const res = await axios.get("http://localhost:5002/courses/all");
+  //     const courses = res.data;
+
+  //     const grouped = courses.reduce((acc, course) => {
+  //       const cat = course.category || "Uncategorized";
+  //       if (!acc[cat]) acc[cat] = [];
+  //       acc[cat].push(course);
+  //       return acc;
+  //     }, {});
+
+  //     setAllCourses(grouped);
+
+  //     const categories = Object.keys(grouped);
+  //     if (categories.length > 0) {
+  //       setCategory(categories[0]);
+  //     }
+
+  //   } catch (err) {
+  //     console.error("Error fetching courses:", err);
+  //   }
+  // };
 
   const handleNext = () => {
     if (activeStep < chunkCourses(allCourses[category] || [], 4).length - 1) {
@@ -76,12 +112,12 @@ function Courses() {
   };
 
 
-  const checkAdminStatus = () => {
-    const user = JSON.parse(localStorage.getItem("user"));
-    if (user && user.role === true) {
-      setIsAdmin(true);
-    }
-  };
+  // const checkAdminStatus = () => {
+  //   const user = JSON.parse(localStorage.getItem("user"));
+  //   if (user && user.role === true) {
+  //     setIsAdmin(true);
+  //   }
+  // };
   
 
   const handleDeleteCourse = async (id) => {
@@ -140,7 +176,10 @@ function Courses() {
                 <Grid container spacing={2} key={index}>
                   {chunk.map((course) => (
                     <Grid item xs={12} sm={6} md={3} key={course._id}>
-                      <CourseCard course={course} isAdmin={isAdmin} onDelete={handleDeleteCourse}  />
+                      <CourseCard course={course} 
+                      isAdmin={isAdmin} 
+                      isOwned={ownedCourseIds.includes(course._id)}
+                      onDelete={handleDeleteCourse}  />
                     </Grid>
                   ))}
                 </Grid>

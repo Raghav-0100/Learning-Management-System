@@ -6,17 +6,22 @@ import {
 import { useNavigate, useParams } from 'react-router-dom';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import StarIcon from '@mui/icons-material/Star';
-import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import axios from 'axios';
+import { useCart } from '../CartContext.jsx';
 
 const CoursePage = () => {
   const { courseId } = useParams(); 
   const navigate = useNavigate();
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [ownedCourseIds, setOwnedCourseIds] = useState(false);
+    const { addToCart, cartItems } = useCart();
+  
 
+  const token = localStorage.getItem("token");
+   
   useEffect(() => {
     const fetchCourse = async () => {
       try {
@@ -27,6 +32,15 @@ const CoursePage = () => {
         });
         console.log("Fetched course data:", response.data);
         setCourse(response.data);
+
+        const ownedRes = await axios.get(
+          "http://localhost:5002/user/owned-courses",
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        const ownedIds = ownedRes.data.ownedCourses.map(c => c._id);
+        const isOwned = ownedIds.includes(courseId);
+        setOwnedCourseIds(isOwned);
+
       } catch (error) {
         console.error("Error fetching course:", error);
       } finally {
@@ -40,6 +54,17 @@ const CoursePage = () => {
   const handleGoToCourse = () => {
     navigate(`/gotocourse/${courseId}`);
   };
+
+  const handleAddToCart = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      await addToCart(course);
+    } catch (err) {
+      console.error("Cart Error:", err);
+    }
+  };
+
 
   if (loading) {
     return (
@@ -68,8 +93,12 @@ const CoursePage = () => {
   return (
     <div>
       <Navbar />
-      <Box sx={{ p: { xs: 2, md: 6 }, bgcolor: '#fff', fontFamily: 'Inter, sans-serif' }}>
-        <Typography variant="h5" sx={{ fontWeight: 'bold', mt: 1 }}>
+   
+        <Grid container spacing={4} alignItems="flex-start" >
+          {/* LEFT SIDE */}
+          <Grid item xs={12} md={8}>
+          <Box sx={{ p: { xs: 2, md: 6,top:0 },fontFamily: 'Inter, sans-serif' }}>
+        <Typography variant="h5" sx={{ fontWeight: 'bold'}}>
           {course.title}
         </Typography>
 
@@ -80,18 +109,13 @@ const CoursePage = () => {
         <Typography variant="body2" sx={{ mt: 1 }}>
           Created by {course.instructor}
         </Typography>
-
-        <Grid container spacing={4} alignItems="flex-start" sx={{ mt: 4 }}>
-          {/* LEFT SIDE */}
-          <Grid item xs={12} md={8}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-              <StarIcon sx={{ color: '#facc15' }} />
-              <Typography variant="h6">{course.rating || 0}</Typography>
-              <PeopleAltIcon />
-              <Typography variant="body2" color="#64748b">{course.learners || 0} learners</Typography>
+</Box>
+            <Box sx={{ display: 'flex', alignItems: 'center',mb:2 }}>
+              <StarIcon sx={{ color: '#facc15',ml:5 }} />
+              <Typography variant="h6" sx={{ml:1}}>{course.rating || 0}</Typography>
             </Box>
 
-            <Paper variant="outlined" sx={{ mt: 4, p: 3 }}>
+            <Paper variant="outlined" sx={{ mt: 4, p: 3 ,ml:5}}>
               <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>
                 What you'll learn
               </Typography>
@@ -109,8 +133,8 @@ const CoursePage = () => {
           </Grid>
 
           {/* RIGHT SIDE */}
-          <Grid item xs={12} md={4}>
-            <Box sx={{ position: 'sticky', top: 80 }}>
+          <Grid item xs={12} md={4}  sx={{mt:7}}>
+            <Box sx={{ position: 'sticky', top: 5,mr:5,mb:5 }}>
               <Card sx={{ borderRadius: 2, overflow: 'hidden', mt: 1 }}>
                 <CardMedia
                   component="img"
@@ -119,16 +143,27 @@ const CoursePage = () => {
                   alt={course.title}
                 />
                 <CardContent>
+              {ownedCourseIds?(
                   <Button
                     fullWidth
                     variant="contained"
                     color="secondary"
-                    sx={{ backgroundColor: '#9333ea', textTransform: 'none' }}
+                    sx={{ backgroundColor: '#6d28d2', textTransform: 'none',fontWeight:'bold'}}
                     onClick={handleGoToCourse}
                   >
                     Go to course
-                  </Button>
-
+                  </Button>):(
+                      <Button
+                      fullWidth
+                      variant="outlined"
+                      sx={{backgroundColor: '#6d28d2', color:'white',textTransform: 'none',fontWeight:'bold' }}
+                      onClick={handleAddToCart}
+                    >
+                       Buy Now
+                      </Button>
+                  )
+                  }
+       <Typography textAlign={'center'} sx={{ fontSize: '0.7rem',mt:1}} color="text.secondary">30-Day Money-Back Guarantee </Typography>
                   <Divider sx={{ my: 2 }} />
 
                   <Typography variant="subtitle2" sx={{ mb: 1 }}>This course includes:</Typography>
@@ -173,7 +208,6 @@ const CoursePage = () => {
             </Box>
           </Grid>
         </Grid>
-      </Box>
       <Footer />
     </div>
   );

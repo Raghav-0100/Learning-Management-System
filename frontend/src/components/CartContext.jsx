@@ -7,11 +7,11 @@ export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     fetchCart();
   }, []);
-
 
   const getAuthHeader = () => {
     const token = localStorage.getItem("token");
@@ -22,13 +22,18 @@ export const CartProvider = ({ children }) => {
     };
   };
 
-
   const fetchCart = async () => {
+    setLoaded(false);
     try {
-      const res = await axios.get("http://localhost:5002/courses/cart", getAuthHeader());
+      const res = await axios.get(
+        "http://localhost:5002/courses/cart",
+        getAuthHeader()
+      );
       setCartItems(res.data);
     } catch (err) {
       console.error("Error fetching cart:", err);
+    } finally {
+      setLoaded(true);
     }
   };
 
@@ -39,7 +44,7 @@ export const CartProvider = ({ children }) => {
         {},
         getAuthHeader()
       );
-      fetchCart();
+      await fetchCart();
     } catch (err) {
       console.error("Error adding to cart:", err.response?.data || err.message);
     }
@@ -51,7 +56,7 @@ export const CartProvider = ({ children }) => {
         `http://localhost:5002/courses/cart/remove/${id}`,
         getAuthHeader()
       );
-      fetchCart();
+      await fetchCart();
     } catch (err) {
       console.error("Error removing from cart:", err);
     }
@@ -59,9 +64,15 @@ export const CartProvider = ({ children }) => {
 
   const cartItemCount = cartItems.length;
 
- 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, cartItemCount }}>
+    <CartContext.Provider value={{
+      cartItems,
+      addToCart,
+      removeFromCart,
+      cartItemCount,
+      loaded,
+      fetchCart
+    }}>
       {children}
     </CartContext.Provider>
   );
