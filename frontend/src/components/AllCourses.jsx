@@ -3,7 +3,7 @@ import axios from "axios";
 import { Box, Typography, Paper, CircularProgress } from "@mui/material";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import CourseCard from "./CourseCard.jsx";
+import CourseCard1 from "./CourseCard1.jsx";
 
 const AllCourses = () => {
   const [courses, setCourses] = useState(null);
@@ -23,8 +23,7 @@ const AllCourses = () => {
   if (courses === null) {
     return (
       <>
-        <Navbar />
-        <Box textAlign="center" mt={8}>
+              <Box textAlign="center" mt={8}>
           <CircularProgress />
         </Box>
       </>
@@ -36,7 +35,7 @@ const AllCourses = () => {
           {courses.length === 0
             ? <Typography>No courses purchased yet.</Typography>
             : courses.map(course => (
-                <CourseCard
+                <CourseCard1
                   key={course._id}
                   course={course}
                   isOwned={true}           

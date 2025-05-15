@@ -140,7 +140,7 @@ const GotoCourse = () => {
           <Divider />
 
           {sections.map((section, sectionIndex) => (
-            <Accordion key={sectionIndex} defaultExpanded>
+            <Accordion key={sectionIndex} >
               <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                 <Box>
                   <Typography variant="subtitle2" fontWeight="bold">

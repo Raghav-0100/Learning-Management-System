@@ -54,11 +54,14 @@ const CourseCard = ({ course, isAdmin, isOwned, onDelete }) => {
           component="img"
           height="160"
           image={`http://localhost:5002${course.image}`}
-          alt={course.title}
+        //  alt={course.title}
         />
         <CardContent>
-          <Typography variant="h6" gutterBottom>{course.title}</Typography>
-          <Typography variant="body2">{course.instructor}</Typography>
+          <Typography variant="body1" gutterBottom sx={{fontWeight:'bold',color:'#202040'}} > {course.title
+     .split(" ")
+     .slice(0, 3)
+     .join(" ")}</Typography>
+          <Typography sx={{ fontSize: '0.7rem'}} color="text.secondary">{course.instructor}</Typography>
           <Box display="flex" alignItems="center" mt={1}>
             <Typography variant="body2" fontWeight="bold" mr={1}>{course.rating}</Typography>
             <Rating value={course.rating} precision={0.5} readOnly size="small" />
@@ -66,7 +69,12 @@ const CourseCard = ({ course, isAdmin, isOwned, onDelete }) => {
           {course.bestseller && (
             <Chip label="Bestseller" size="small" sx={{ mt: 1, bgcolor: '#eceb98', color: '#3d3c0a' }} />
           )}
-          <Typography variant="h6" mt={2}>$ {course.price.toFixed(2)}</Typography>
+          <Box>
+          <Typography variant="body1" mt={2} sx={{fontWeight:'bold',color:'#202040'}}>$ {course.price.toFixed(2)}</Typography>
+           <Typography variant="body1" sx={{ textDecoration: 'line-through', color: 'gray' }}>
+                        $ {(course.price * 1.3).toFixed(2)}
+                      </Typography>
+                      </Box>
         </CardContent>
       </CardActionArea>
 

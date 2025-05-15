@@ -147,6 +147,8 @@ useEffect(() => {
                 label="What You Will Learn (comma separated)"
                 fullWidth
                 size="small"
+                multiline
+                rows={3}
                 name="whatYouWillLearn"
                 value={course.whatYouWillLearn}
                 onChange={handleChange}
@@ -157,6 +159,8 @@ useEffect(() => {
                 label="Course Includes (comma separated)"
                 fullWidth
                 size="small"
+                multiline
+                rows={3}
                 name="courseIncludes"
                 value={course.courseIncludes}
                 onChange={handleChange}

@@ -10,6 +10,7 @@ import {
   CardMedia,
   Divider,
   Stack,
+  CircularProgress
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
@@ -32,7 +33,7 @@ function Shoppincart() {
         variant="h6"
         sx={{ mt: 5, ml: 7, fontFamily: 'Inter, sans-serif' }}
       >
-        Loading your cart…
+        <CircularProgress/>
       </Typography>
     );
   }
@@ -112,9 +113,12 @@ function Shoppincart() {
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
                     By: {course.instructor}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.7 }}>
+                  <Typography variant="body1" sx={{ mt: 0.7,fontWeight:'bold' }}>
                     ${course.price}
                   </Typography>
+                  <Typography variant="body1" sx={{ textDecoration: 'line-through', color: 'gray' }}>
+              $ {(course.price * 1.3).toFixed(2)}
+            </Typography>
                   <Stack direction="row" spacing={2} mt={1}>
                     <Button
                       size="small"
@@ -149,7 +153,6 @@ function Shoppincart() {
               height: 'fit-content',
               mb: 10,
               outline:'none',
-              border:'none'
             }}
           >
             <Typography variant="body1">Total</Typography>

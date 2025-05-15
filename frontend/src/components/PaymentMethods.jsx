@@ -9,15 +9,24 @@ import {
   Stack,
   Paper,
   TextField,
-  List,
-  ListItem,
-  Divider,
+  Alert,
+  Snackbar
 } from "@mui/material";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
 const PaymentPage = () => {
   const navigate = useNavigate();
+
+  const [alert, setAlert] = useState({
+    open: false,
+    severity: 'info',
+    message: ''
+  });
+  const handleCloseAlert = () => {
+    setAlert(prev => ({ ...prev, open: false }));
+  };
+
   const [clientToken, setClientToken] = useState(null);
   const [bInstance, setBInstance] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -40,7 +49,7 @@ const PaymentPage = () => {
         setUserId(user._id);
 
         if (!user.cart?.length) {
-          alert("Cart is empty. Please add a course before proceeding.");
+          setAlert({ open: true, severity: 'warning', message: 'Cart is empty. Please add a course before proceeding.' });
           return;
         }
 
@@ -60,7 +69,7 @@ const PaymentPage = () => {
         setClientToken(clientToken);
       } catch (err) {
         console.error("Setup error:", err);
-        alert("Failed to initialize payment. Please try again.");
+        setAlert({ open: true, severity: 'error', message: 'Failed to initialize payment. Please try again.' });
       }
     };
 
@@ -86,7 +95,7 @@ const PaymentPage = () => {
       })
       .catch((err) => {
         console.error("Drop-in init error:", err);
-        alert("Payment UI failed to load. Please refresh.");
+        setAlert({ open: true, severity: 'error', message: 'Payment UI failed to load. Please refresh.' });
       })
       .finally(() => {
         setLoading(false);
@@ -102,7 +111,10 @@ const PaymentPage = () => {
   };
 
   const handlePayment = async () => {
-    if (!bInstance) return alert("Payment UI not ready");
+    if (!bInstance) {
+      setAlert({ open: true, severity: 'warning', message: 'Payment UI not ready' });
+      return;
+    }
     try {
       const { nonce } = await bInstance.requestPaymentMethod();
   
@@ -118,9 +130,8 @@ const PaymentPage = () => {
       );
   
       if (data.success) {
-        alert("Payment successful! Transaction ID: " + data.transaction.id);
+        setAlert({ open: true, severity: 'success', message: 'Payment successful! Transaction ID: ' + data.transaction.id });
   
-   
         await axios.delete(
           "http://localhost:5002/user/clear-cart",
           { headers: { Authorization: `Bearer ${token}` } }
@@ -128,19 +139,16 @@ const PaymentPage = () => {
   
         setCartCourses([]);
         setTotalAmount(0);
-  
-    
         navigate("/");
       } else {
-        alert("Payment failed: " + data.error);
+        setAlert({ open: true, severity: 'error', message: 'Payment failed: ' + data.error });
       }
     } catch (err) {
       console.error("Payment error:", err);
-      alert(err.response?.data?.error || err.message);
+      setAlert({ open: true, severity: 'error', message: err.response?.data?.error || err.message });
     }
   };
   
-
   return (
     <>
       <Navbar />
@@ -151,9 +159,8 @@ const PaymentPage = () => {
 
         <Box mb={3}>
           <Typography variant="subtitle1">
-            <strong>Total Amount:</strong> $ {totalAmount}
+            <strong>Total Amount:</strong> $ {totalAmount.toFixed(2)}
           </Typography>
-    
         </Box>
 
         <Stack spacing={2} mb={3}>
@@ -213,9 +220,22 @@ const PaymentPage = () => {
             !userId
           }
         >
-          Pay $ {totalAmount}
+          Pay $ {totalAmount.toFixed(2)}
         </Button>
       </Paper>
+
+      {/* Global Snackbar Alert */}
+      <Snackbar
+        open={alert.open}
+        autoHideDuration={6000}
+        onClose={handleCloseAlert}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      >
+        <Alert onClose={handleCloseAlert} severity={alert.severity} sx={{ width: '100%' }}>
+          {alert.message}
+        </Alert>
+      </Snackbar>
+
       <Footer />
     </>
   );

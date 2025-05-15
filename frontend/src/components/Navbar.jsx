@@ -72,9 +72,9 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     paddingLeft: `calc(1em + ${theme.spacing(4)})`,
     transition: theme.transitions.create('width'),
     [theme.breakpoints.up('sm')]: {
-      width: '20ch',
+      width: '19ch',
       '&:focus': {
-        width: '21ch',
+        width: '20ch',
       },
     },
   },

@@ -128,6 +128,8 @@ const { courseId } = useParams();
                 label="Content in box(comma separated)"
                 fullWidth
                 size="small"
+                multiline
+                rows={3}
                 value={courseForm.whatYouWillLearn}
                 onChange={(e) => setCourseForm({ ...courseForm, whatYouWillLearn: e.target.value })}
               />
@@ -136,6 +138,8 @@ const { courseId } = useParams();
                 label="Content inside card component(comma separated)"
                 fullWidth
                 size="small"
+                multiline
+                rows={3}
                 value={courseForm.courseIncludes}
                 onChange={(e) => setCourseForm({ ...courseForm, courseIncludes: e.target.value })}
               />

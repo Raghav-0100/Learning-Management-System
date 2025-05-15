@@ -54,7 +54,7 @@ function Signup() {
           },
         }
       );
-      console.log(data);
+ //     console.log(data);
       toast.success('User registered successfully');
       navigateTo("/Login");
       setUserName("");
