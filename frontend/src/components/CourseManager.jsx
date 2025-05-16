@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Container, Paper, Box, TextField, Button, Typography,
-  MenuItem, Select, InputLabel, FormControl, Snackbar, Alert
+  MenuItem, Select, InputLabel, FormControl, Snackbar, Alert,Grid
 } from '@mui/material';
 import axios from 'axios';
 import Navbar from './Navbar';
@@ -103,17 +103,23 @@ const { courseId } = useParams();
   
 
   return (
-    <div style={{ fontFamily: "Inter, sans-serif" }}>
+    <>
       <Navbar />
-      <div style={{mb:2, display: "flex", flexDirection: "row", alignItems: "flex-start", margin: "3rem 2rem", gap: "3rem", flexWrap: "wrap" }}>
+      
+         <Box sx={{ flexGrow: 1,mb:5,mt:5 }}>
+              <Grid container  justifyContent="center">
+      <Grid item xs={12} sm={12} md={6}>
+      <Box sx={{alignItems: "flex-start", margin: "2rem 1rem",  objectFit: "cover" }}>
         <img
           alt="Update Illustration"
           src="https://frontends.udemycdn.com/components/auth/desktop-illustration-x1.webp"
-          style={{ width: "400px", height: "auto", objectFit: "cover", marginRight: "15px" }}
+          style={{ width: "400px", height: "auto", objectFit: "cover" }}
         />
-
-        <div style={{ flex: 1, minWidth: 300, maxHeight: 900 ,mb:5}}>
-          <Paper elevation={3} sx={{ p: 2, maxWidth: 500, ml: 10,mb:5 }}>
+        </Box>
+</Grid>
+       <Grid item xs={12} sm={12} md={6}>
+        <Box style={{ flex: 1, minWidth: 300, maxHeight: 900 ,mb:5}}>
+          <Paper elevation={3} sx={{ p: 2, maxWidth: 500, ml: 3,mb:5 }}>
             <Typography variant="h4" mb={2} sx={{ fontWeight: "bold", fontFamily: "Inter,sans-serif" }}>Course Management</Typography>
             <Typography variant="h6" mb={2}>Add Course</Typography>
 
@@ -164,9 +170,10 @@ const { courseId } = useParams();
               </Button>
             </Box>
           </Paper>
-        </div>
-      </div>
-
+      </Box>
+          </Grid>
+          </Grid>
+          </Box>
       <Snackbar open={alert.open} autoHideDuration={3000} onClose={() => setAlert({ ...alert, open: false })}>
         <Alert severity={alert.severity} onClose={() => setAlert({ ...alert, open: false })}>
           {alert.message}
@@ -174,7 +181,7 @@ const { courseId } = useParams();
       </Snackbar>
 
 <Footer/>
-    </div>
+    </>
   );
 }
 

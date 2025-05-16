@@ -191,6 +191,7 @@ const PaymentPage = () => {
         </Stack>
 
         <Box mb={3} sx={{ minHeight: 200, position: "relative" }}>
+          {/* <Typography sx={{ml:0,fontWeight:'bold'}}>Payment Methods</Typography> */}
           {loading && (
             <Typography
               sx={{

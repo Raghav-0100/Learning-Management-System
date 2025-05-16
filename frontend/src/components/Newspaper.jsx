@@ -7,7 +7,7 @@ function Newspaper() {
   return (
     <div className="headline-container">
 
-      <div className="headline">
+      <Grid  xs={12} sm={12} md={6} >
          <Typography variant='h4' gutterBottom sx={{fontWeight:"bold",fontFamily: 'Georgia, Times New Roman, Times, serif'}}>
          Top trends for the future of work
          </Typography>
@@ -30,16 +30,17 @@ function Newspaper() {
         >
           Get the report
         </Button>
-      </div>
+      </Grid>
 
-
-      <div className="ub-reports-banner_ub-reports-banner__mPrLw">
+      <Grid  xs={12} sm={12} md={6} >
+        <Box >
         <img
           src="https://cms-images.udemycdn.com/96883mtakkm8/1qvvR0FDKv9chruIpia6Sc/b2af22a0097e47de4e4354237e3f378c/Onsite_Desktop_GLSTR25.png"
           alt="Collage of images for the latest Udemy Business reports"
-           width='800 px' minHeight= '600px'
+          width="100%" minHeight="800px"
         />
-      </div>
+        </Box>
+    </Grid>
     </div>
   );
 }

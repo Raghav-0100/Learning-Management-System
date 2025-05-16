@@ -8,15 +8,22 @@ const HeroWrapper = styled(Box)(({ theme }) => ({
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',
-  width: '1340 px',
-  minHeight: '400px', 
+  width: '100%', 
+  Height:'100%',
+  minHeight: '60vh', 
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   position: 'relative',
-  paddingBottom:'30px',
-  fontFamily: "Inter, sans-serif"
+  padding: '30px 16px',
+  fontFamily: "Inter, sans-serif",
+
+  [theme.breakpoints.down('sm')]: {
+    minHeight: '30vh', 
+    padding: '20px 8px', 
+  }
 }));
+
 
 const HeroSection = () => {
   const [user, setUser] = useState(null);
@@ -37,27 +44,47 @@ const HeroSection = () => {
  
   return (
     <div>
-
+      
       <HeroWrapper>
-        <Container>
-          <Paper
-            sx={{
-              maxWidth: 400,
-              maxHeight: 200,
-              p: 4,
-              backgroundColor: 'white',
-              boxShadow: '0 2px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.08)',
-              fontFamily: "Inter, sans-serif"
-            }}
-          >
-            <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold', fontSize: '2rem' ,fontFamily: 'Georgia, Times New Roman, Times, serif',mb:1}}>
-              Learning that gets you
-            </Typography>
-            <Typography variant="h6" sx={{ color: '#1c1d1f', fontWeight: 'normal',fontFamily: "Inter, sans-serif" }}>
-            Expand your horizons with learning that’s worldwide from  $99.
-            </Typography>
-          </Paper>
-        </Container>
+      <Container maxWidth="md" sx={{ ml: { xs: 0, sm: 2, md: 4 } }}>
+  <Paper
+    sx={{
+      width: '50%',
+      maxWidth: 400,
+      p: { xs: 2, sm: 3, md: 4 }, 
+      backgroundColor: 'white',
+      boxShadow: '0 2px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.08)',
+      fontFamily: "Inter, sans-serif",
+      mr: '70px', 
+    }}
+  >
+    <Typography
+      variant="h6"
+      gutterBottom
+      sx={{
+        fontWeight: 'bold',
+        fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2rem' },
+        fontFamily: 'Georgia, Times New Roman, Times, serif',
+        mb: 1
+      }}
+    >
+      Learning that gets you
+    </Typography>
+    
+    <Typography
+      variant="h6"
+      sx={{
+        color: '#1c1d1f',
+        fontWeight: 'normal',
+        fontSize: { xs: '1rem', sm: '1.1rem' },
+        fontFamily: "Inter, sans-serif"
+      }}
+    >
+      Expand your horizons with learning that’s worldwide from $99.
+    </Typography>
+  </Paper>
+</Container>
+
       </HeroWrapper>
       
       <Box sx={{ textAlign: "center", mt: 4, mb: 4 }}>

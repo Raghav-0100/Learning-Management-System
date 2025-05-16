@@ -48,18 +48,19 @@ const CourseCard = ({ course, isAdmin, isOwned, onDelete }) => {
   };
 
   return (
-    <Card sx={{ maxWidth: 280, height: '100%', display: 'flex', flexDirection: 'column' }}>
+    <Card sx={{    width: { xs: '60%', sm: '40%', md: '20%' }, height: '50%', display: 'flex', flexDirection: 'column' , gap:5}}>
       <CardActionArea sx={{ flexGrow: 1 }} onClick={handleCourse}>
         <CardMedia
           component="img"
-          height="160"
           image={`http://localhost:5002${course.image}`}
+                height="160"
+                width="200"
           alt={course.title}
         />
         <CardContent>
           <Typography variant="body1" gutterBottom sx={{fontWeight:'bold'}}> {course.title
      .split(" ")
-     .slice(0, 4)
+     .slice(0, 3)
      .join(" ")}</Typography>
           <Typography sx={{ fontSize: '0.7rem'}} color="text.secondary">{course.instructor}</Typography>
      

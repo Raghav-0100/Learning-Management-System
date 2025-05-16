@@ -14,6 +14,7 @@ import {
   FormControl,
   Select,
   InputLabel,
+  Grid
 } from "@mui/material";
 import PropTypes from "prop-types";
 import axios from "axios";
@@ -213,7 +214,7 @@ const Profile = () => {
   // width: "100%",
 
   return (
-    <div style={{ fontFamily: "Inter, sans-serif" }}>
+    <>
       <Navbar />
       <Box
         sx={{
@@ -225,7 +226,8 @@ const Profile = () => {
       mb:2
         }}
       >
- 
+
+
         <Paper
           elevation={3}
           sx={{
@@ -415,7 +417,8 @@ const Profile = () => {
             </TabPanel>
           </Box>
         </Paper>
-      </Box>
+      
+              </Box>
 
       <Snackbar
         open={showSuccess}
@@ -428,7 +431,7 @@ const Profile = () => {
       </Snackbar>
 
       <Footer />
-    </div>
+    </>
   );
 };
 

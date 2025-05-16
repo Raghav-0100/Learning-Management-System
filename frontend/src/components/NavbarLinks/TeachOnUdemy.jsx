@@ -6,20 +6,25 @@ import PersonSharpIcon from '@mui/icons-material/PersonSharp';
 import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import { styled } from '@mui/material/styles';
 
-
 const HeroWrapper = styled(Box)(({ theme }) => ({
   backgroundImage: 'url(https://s.udemycdn.com/teaching/billboard-desktop-v4.jpg)',
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',
-  width: '1500 px',
-  minHeight: '500px', 
+  width: '100%', 
+  Height:'100%',
+  minHeight: '80vh', 
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   position: 'relative',
-  paddingBottom:'30px',
-  fontFamily: "Inter, sans-serif"
+  padding: '30px 16px',
+  fontFamily: "Inter, sans-serif",
+
+  [theme.breakpoints.down('sm')]: {
+    minHeight: '30vh', 
+    padding: '20px 8px', 
+  }
 }));
 
 //<img src="https://s.udemycdn.com/teaching/billboard-desktop-v4.jpg" srcset="https://s.udemycdn.com/teaching/billboard-desktop-v4.jpg 1x, https://s.udemycdn.com/teaching/billboard-desktop-2x-v4.jpg 2x" alt="" width="1500" height="500" class="hero-header--billboard--UiSFW " loading="lazy"></img>
@@ -34,6 +39,7 @@ function TeachOnUdemy() {
         <Container>
           <Paper
             sx={{
+              width:'50%',
               maxWidth: 400,
               maxHeight: 300,
               p: 4,
@@ -48,7 +54,7 @@ function TeachOnUdemy() {
             <Typography variant="h6" sx={{ mb:1,color: '#1c1d1f', fontWeight: 'normal',fontFamily: "Inter, sans-serif" }}>
             Become an instructor and change lives — including your own
             </Typography>
-            <Button variant="contained" sx={{textTransform:'none'}} fullWidth>Get Started</Button>
+            <Button variant="contained" sx={{textTransform:'none',alignItems:'center', justifyContent: 'center',}} fullWidth>Get Started</Button>
           </Paper>
         </Container>
       </HeroWrapper>
