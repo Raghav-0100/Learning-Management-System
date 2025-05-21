@@ -1,19 +1,21 @@
-import React from 'react';
+import React,{useState} from 'react';
 import './Newspaper.css';
 import Button from '@mui/material/Button';
 import {Box,Container,Grid,Typography} from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 function Newspaper() {
+  const {t,i18n}=useTranslation();
   return (
     <div className="headline-container">
 
       <Grid  xs={12} sm={12} md={6} >
          <Typography variant='h4' gutterBottom sx={{fontWeight:"bold",fontFamily: 'Georgia, Times New Roman, Times, serif'}}>
-         Top trends for the future of work
+         {t('news.title1')}
          </Typography>
          <Typography variant='body1' paragraph sx={{fontsize:'1.1rem', maxWidth:500,fontFamily:'Inter,san-serif'}}>
-         Our 2025 Global Learning & Skills Trends Report is out now! Find out how to
-         build the skills to keep pace with change.         
+         {t('news.title2')}
+         {t('news.title3')}         
          </Typography>
 
         <Button
@@ -28,7 +30,7 @@ function Newspaper() {
             textTransform:'none'
           }}
         >
-          Get the report
+          {t('news.button')}
         </Button>
       </Grid>
 

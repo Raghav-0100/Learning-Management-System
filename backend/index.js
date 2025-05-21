@@ -18,6 +18,7 @@ import categoryRoute from "./routes/courseCategoryRoute.js";
 import courseContentRoute from './routes/courseContent.js';
 import "./passport.js";
 import braintreeRoutes from "./routes/braintreeRoutes.js";
+import i18n from './i18n.js';
 
 
 
@@ -30,6 +31,10 @@ const app = express();
 
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use(express.json());
+app.use(cookieParser());
+app.use(i18n.init);
+
 
 app.use(cors({
   origin: process.env.FRONTEND_URL,
@@ -39,8 +44,6 @@ app.use(cors({
 }));
 
 
-app.use(express.json());
-app.use(cookieParser());
 
 
 app.use(session({

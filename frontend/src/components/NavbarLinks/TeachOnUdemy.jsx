@@ -1,10 +1,11 @@
-import React from 'react'
+import React,{useState} from 'react'
 import Navbar from '../Navbar'
 import Footer from '../Footer'
 import { Button, Typography, Grid, Box, Container,Paper } from '@mui/material';
 import PersonSharpIcon from '@mui/icons-material/PersonSharp';
 import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import { styled } from '@mui/material/styles';
+import { useTranslation } from 'react-i18next';
 
 const HeroWrapper = styled(Box)(({ theme }) => ({
   backgroundImage: 'url(https://s.udemycdn.com/teaching/billboard-desktop-v4.jpg)',
@@ -27,34 +28,55 @@ const HeroWrapper = styled(Box)(({ theme }) => ({
   }
 }));
 
-//<img src="https://s.udemycdn.com/teaching/billboard-desktop-v4.jpg" srcset="https://s.udemycdn.com/teaching/billboard-desktop-v4.jpg 1x, https://s.udemycdn.com/teaching/billboard-desktop-2x-v4.jpg 2x" alt="" width="1500" height="500" class="hero-header--billboard--UiSFW " loading="lazy"></img>
+
 
 
 function TeachOnUdemy() {
+  const {t,i8n}= useTranslation();
   return (
     <div>
     <Navbar/>
    
     <HeroWrapper>
-        <Container>
-          <Paper
-            sx={{
-              width:'50%',
-              maxWidth: 400,
-              maxHeight: 300,
-              p: 4,
-              backgroundColor: 'white',
-              boxShadow: '0 2px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.08)',
-              fontFamily: "Inter, sans-serif"
-            }}
-          >
-            <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold',   color:'#202040',fontSize: '2rem' ,fontFamily: 'Georgia, Times New Roman, Times, serif',mb:1}}>
-            Come teach with us
+     <Container maxWidth="md" sx={{ ml: { xs: 0, sm: 2, md: 4 } }}>
+      <Paper
+        sx={{
+          width: {xs:'40%',sm:'50%',md:'50%'},
+          maxWidth: 400,
+          p: { xs: 2, sm: 3, md: 4 }, 
+          backgroundColor: 'white',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.08)',
+          fontFamily: "Inter, sans-serif",
+          mr: '70px', 
+        }}
+      >
+           <Typography
+             variant="h6"
+             gutterBottom
+             sx={{
+               fontWeight: 'bold',
+               fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2rem' },
+               fontFamily: 'Georgia, Times New Roman, Times, serif',
+               mb: 1
+             }}
+           >
+            {t('Teach.title1')}
             </Typography>
-            <Typography variant="h6" sx={{ mb:1,color: '#1c1d1f', fontWeight: 'normal',fontFamily: "Inter, sans-serif" }}>
-            Become an instructor and change lives — including your own
+
+            
+            <Typography
+              variant="h6"
+              sx={{
+                color: '#1c1d1f',
+                fontWeight: 'normal',
+                fontSize: { xs: '1rem', sm: '1.1rem' },
+                fontFamily: "Inter, sans-serif"
+              }}
+            >
+            {t('Teach.title2')}
             </Typography>
-            <Button variant="contained" sx={{textTransform:'none',alignItems:'center', justifyContent: 'center',}} fullWidth>Get Started</Button>
+
+            <Button variant="contained" sx={{textTransform:'none',alignItems:'center', justifyContent: 'center',xs:'none'}} fullWidth>{t('Teach.button')}</Button>
           </Paper>
         </Container>
       </HeroWrapper>
@@ -66,7 +88,7 @@ function TeachOnUdemy() {
             color:'#202040',
             mb:2
    }}>
-   So many reasons to start
+              {t('Teach.title4')}
    </Typography>
    
 
@@ -78,8 +100,8 @@ function TeachOnUdemy() {
             color:'#202040'}}>
                  <img src="https://s.udemycdn.com/teaching/value-prop-teach-v3.jpg" srcset="https://s.udemycdn.com/teaching/value-prop-teach-v3.jpg 1x, https://s.udemycdn.com/teaching/value-prop-teach-2x-v3.jpg 2x" alt="" width="100" height="100" loading="lazy"></img>
                  </Typography>
-                 <Typography sx={{fontWeight:'bold',ml:15,mb:2}}>Teach your way</Typography>
-         <Typography>Publish the course you want, in the way you want, and always have control of your own content.</Typography>
+                 <Typography sx={{fontWeight:'bold',ml:15,mb:2}}>{t('Teach.title5')}</Typography>
+         <Typography>{t('Teach.title6')}</Typography>
       
           </Grid>
 
@@ -90,8 +112,8 @@ function TeachOnUdemy() {
                <img src="https://s.udemycdn.com/teaching/value-prop-inspire-v3.jpg" srcset="https://s.udemycdn.com/teaching/value-prop-inspire-v3.jpg 1x, https://s.udemycdn.com/teaching/value-prop-inspire-2x-v3.jpg 2x" alt="" width="100" height="100" loading="lazy"></img>
                  </Typography>
                
-                 <Typography sx={{fontWeight:'bold',ml:15,mt:1,mb:1}}>Teach your way</Typography>
-   <Typography>Publish the course you want, in the way you want, and always have control of your own content.</Typography>
+                 <Typography sx={{fontWeight:'bold',ml:15,mt:1,mb:1}}>{t('Teach.title5')}</Typography>
+   <Typography>{t('Teach.title6')}</Typography>
           </Grid>
 
        
@@ -101,8 +123,8 @@ function TeachOnUdemy() {
                  <img src="https://s.udemycdn.com/teaching/value-prop-get-rewarded-v3.jpg" srcset="https://s.udemycdn.com/teaching/value-prop-get-rewarded-v3.jpg 1x, https://s.udemycdn.com/teaching/value-prop-get-rewarded-2x-v3.jpg 2x" alt="" width="100" height="100" loading="lazy"></img>
                  
                  </Typography>
-                 <Typography sx={{fontWeight:'bold',mt:1,ml:15,mb:1}}>Teach your way</Typography>
-          <Typography>Publish the course you want, in the way you want, and always have control of your own content.</Typography>
+                 <Typography sx={{fontWeight:'bold',mt:1,ml:15,mb:1}}>{t('Teach.title5')}</Typography>
+          <Typography>{t('Teach.title6')}</Typography>
           </Grid>
 
         </Grid>
@@ -111,25 +133,25 @@ function TeachOnUdemy() {
       <img class="here-to-help--teach-image-1--yeGN-" src="https://s.udemycdn.com/teaching/support-1-v3.jpg" srcset="https://s.udemycdn.com/teaching/support-1-v3.jpg 1x, https://s.udemycdn.com/teaching/support-1-2x-v3.jpg 2x" alt="" width="480" height="480" loading="lazy"></img>
   </Typography> 
   <Typography variant='h3'  sx={{mb:1,textAlign:'center',fontWeight:'bold',fontFamily: 'Georgia, Times New Roman, Times, serif',color:'#202040'}}>
-  You won’t have to do it alone
-    </Typography>
+  {t('Teach.title7')}
+     </Typography>
     <Typography sx={{fontFamily:'Inter,sans-serif',textAlign:'center'}}>
-    Our Instructor Support Team is here to answer your questions and review 
+    {t('Teach.title8')} 
       </Typography>
       <Typography sx={{fontFamily:'Inter,sans-serif',textAlign:'center'}}>
-      your test video, while our Teaching Center gives you plenty of resources to 
+      {t('Teach.title9')} 
       </Typography>
       <Typography sx={{fontFamily:'Inter,sans-serif',textAlign:'center'}}>
-      help you through the process. Plus, get the support of experienced 
+      {t('Teach.title10')} 
       </Typography>
       <Typography sx={{fontFamily:'Inter,sans-serif',textAlign:'center',mb:6}}>
-      instructors in our online community.
+      {t('Teach.title11')}
       </Typography>
 
-      <Typography variant='h2' sx={{mt:20,fontWeight:'bold',textAlign:'center',fontFamily: 'Georgia, Times New Roman, Times, serif',color:'#202040'}}>Become an instructor today</Typography>
-      <Typography variant='h5' sx={{mt:2,textAlign:'center',fontFamily: 'Inter,sans-serif',color:'#202040'}}>Join one of the world’s largest online learning</Typography>
-      <Typography variant='h5' sx={{mt:2,textAlign:'center',fontFamily: 'Inter,sans-serif',color:'#202040'}}>marketplaces.</Typography>
-              <Button variant="contained" sx={{textTransform:'none',textAlign:'center',mt:4,ml:74,mb:10}} >Get Started</Button>
+      <Typography variant='h2' sx={{mt:20,fontWeight:'bold',textAlign:'center',fontFamily: 'Georgia, Times New Roman, Times, serif',color:'#202040'}}>{t('Teach.title12')}</Typography>
+      <Typography variant='h5' sx={{mt:2,textAlign:'center',fontFamily: 'Inter,sans-serif',color:'#202040'}}>{t('Teach.title13')}</Typography>
+      <Typography variant='h5' sx={{mt:2,textAlign:'center',fontFamily: 'Inter,sans-serif',color:'#202040'}}>{t('Teach.title14')}</Typography>
+              <Button variant="contained" sx={{textTransform:'none',textAlign:'center',mt:4,ml:74,mb:10}} >{t('Teach.button')}</Button>
    <Footer/>
         </div>
   )

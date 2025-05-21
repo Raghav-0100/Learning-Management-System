@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { generateTokenAndSaveInCookies } from "../jwt/token.js";
 import { userSchema, userloginSchema } from "../model/ValidateSchema.js";
 import { successResponse, errorResponse } from "../response.js";
+import i18n from '../i18n.js';
 
 export const register = async (req, res) => {
   try {
@@ -23,18 +24,19 @@ export const register = async (req, res) => {
     ]);
 
     if (user.length > 0) {
-      return errorResponse(res, 400, "User already registered");
+      return errorResponse(res, 400, res.__('signup.same'));
     }
 
     const hashPassword = await bcrypt.hash(password, 10);
     const newUser = new User({ email, username, password: hashPassword });
     await newUser.save();
 
+
     if (newUser) {
       const token = await generateTokenAndSaveInCookies(newUser._id, res);
 
       return res.status(201).json({
-        message: "User registered successfully",
+        message:res.__('signup.success'),
         token,
         user: {
           email: newUser.email,
@@ -44,7 +46,7 @@ export const register = async (req, res) => {
     }
   } catch (error) {
     console.log(error);
-    return errorResponse(res, 500, "Error registering user");
+    return errorResponse(res,500,res.__('signup.error'))
   }
 };
 
@@ -75,18 +77,18 @@ export const login = async (req, res) => {
     ]);
 
     if (user.length === 0) {
-      return errorResponse(res, 400, "Invalid username/email or password");
+      return errorResponse(res,400,res.__('login.invalidCredentials'));
     }
 
     const isMatch = await bcrypt.compare(password, user[0].password);
     if (!isMatch) {
-      return errorResponse(res, 400, "Invalid username/email or password");
+      return errorResponse(res,400,res.__('login.invalidCredentials'));
     }
 
     const token = await generateTokenAndSaveInCookies(user[0]._id, res);
 
     return res.status(200).json({
-      message: "User logged in successfully",
+      message:res.__('login.success'),
       token,
       user: {
         email: user[0].email,

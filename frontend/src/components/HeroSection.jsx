@@ -2,6 +2,7 @@ import React,{ useEffect, useState } from 'react';
 import { Container, Paper, Typography, Box } from '@mui/material';
 import axios from 'axios';
 import { styled } from '@mui/material/styles';
+import { useTranslation } from 'react-i18next';
 
 const HeroWrapper = styled(Box)(({ theme }) => ({
   backgroundImage: 'url(https://s.udemycdn.com/browse_components/billboard/fallback_banner_image_udlite.jpg)',
@@ -26,6 +27,7 @@ const HeroWrapper = styled(Box)(({ theme }) => ({
 
 
 const HeroSection = () => {
+   const { t, i18n } = useTranslation();
   const [user, setUser] = useState(null);
 
   useEffect(() => {
@@ -49,7 +51,7 @@ const HeroSection = () => {
       <Container maxWidth="md" sx={{ ml: { xs: 0, sm: 2, md: 4 } }}>
   <Paper
     sx={{
-      width: '50%',
+      width: {xs:'40%',sm:'50%',md:'50%'},
       maxWidth: 400,
       p: { xs: 2, sm: 3, md: 4 }, 
       backgroundColor: 'white',
@@ -68,7 +70,7 @@ const HeroSection = () => {
         mb: 1
       }}
     >
-      Learning that gets you
+      {t('Learning that gets you')}
     </Typography>
     
     <Typography
@@ -80,7 +82,7 @@ const HeroSection = () => {
         fontFamily: "Inter, sans-serif"
       }}
     >
-      Expand your horizons with learning that’s worldwide from $99.
+      {t('Expand your horizons with learning that worldwide from $99.')}
     </Typography>
   </Paper>
 </Container>
@@ -89,11 +91,11 @@ const HeroSection = () => {
       
       <Box sx={{ textAlign: "center", mt: 4, mb: 4 }}>
         <Typography variant="h3" sx={{ fontWeight: "bold", color: "#1c1d1f" ,fontFamily: 'Georgia, Times New Roman, Times, serif'}}>
-          All the skills you need in one place
+          {t('All the skills you need in one place')}
         </Typography>
  
         <Typography variant="h6" sx={{ color: "#4a4a4a", mt: 1 ,fontFamily:"Inter,sans-serif"}}>
-          From critical skills to technical topics, LMS supports your professional development.
+          {t('From critical skills to technical topics, LMS supports your professional development.')}
         </Typography>
       </Box>
     </div>

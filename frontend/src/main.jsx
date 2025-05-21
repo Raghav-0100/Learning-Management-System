@@ -6,6 +6,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import { CartProvider } from './components/CartContext';
 import { lightTheme, darkTheme } from './components/theme';
+import './i18n'; 
 
 export const ThemeContext = React.createContext();
 

@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Box,
   Typography,
@@ -14,21 +14,21 @@ import {
   FormControl,
   Select,
   InputLabel,
-  Grid
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import PropTypes from "prop-types";
 import axios from "axios";
 
 import Photo from "./Photo";
 import Subscriptions from "./Subscriptions";
-import PaymentMethods from "./PaymentMethods";
 import Account from "./Account";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import { useTranslation } from "react-i18next";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
-
   return (
     <div
       role="tabpanel"
@@ -44,13 +44,11 @@ function TabPanel(props) {
     </div>
   );
 }
-
 TabPanel.propTypes = {
   children: PropTypes.node,
   index: PropTypes.number.isRequired,
   value: PropTypes.number.isRequired,
 };
-
 function a11yProps(index) {
   return {
     id: `vertical-tab-${index}`,
@@ -58,76 +56,62 @@ function a11yProps(index) {
   };
 }
 
-
 const Profile = () => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
   const [profile, setProfile] = useState({
     FullName: "",
     Email: "",
     Headline: "",
     Bio: "",
     Language: "English",
+    image: "",
   });
+  const {t,i18n}=useTranslation();
   const [profileId, setProfileId] = useState(null);
-
-
   const [showSuccess, setShowSuccess] = useState(false);
   const [tabValue, setTabValue] = useState(0);
 
-
-  const fetchProfile = async () => {
-    try {
-      const token = localStorage.getItem("token");
-      const response = await axios.get("http://localhost:5002/profile/me", {
-        withCredentials: true,
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-  
-      const userProfile = response.data.profile;
-  
-      if (userProfile) {
-        setProfileId(userProfile._id);
-        setProfile({
-          FullName: userProfile.FullName,
-          Email: userProfile.Email,
-          Headline: userProfile.Headline,
-          Bio: userProfile.Bio,
-          Language: userProfile.language,
-          image: userProfile.image, 
-        });
-      }
-    } catch (error) {
-      console.log("No profile found or failed to fetch:", error);
-    }
-  };
-  
   useEffect(() => {
+    async function fetchProfile() {
+      try {
+        const token = localStorage.getItem("token");
+        const { data } = await axios.get("http://localhost:5002/profile/me", {
+          withCredentials: true,
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const userProfile = data.profile;
+        if (userProfile) {
+          setProfileId(userProfile._id);
+          setProfile({
+            FullName: userProfile.FullName,
+            Email: userProfile.Email,
+            Headline: userProfile.Headline,
+            Bio: userProfile.Bio,
+            Language: userProfile.language,
+            image: userProfile.image,
+          });
+        }
+      } catch (e) {
+        console.error("Failed to fetch profile:", e);
+      }
+    }
     fetchProfile();
   }, []);
-  
-  const handleTabChange = (event, newValue) => setTabValue(newValue);
 
-  const handleInputChange = (e) => {
+  const handleTabChange = (_, newValue) => setTabValue(newValue);
+  const handleInputChange = (e) =>
     setProfile({ ...profile, [e.target.name]: e.target.value });
-  };
+  const handleLanguageChange = (e) =>
+    setProfile({ ...profile, Language: e.target.value });
 
-  const handleLanguageChange = (event) => {
-    setProfile({ ...profile, Language: event.target.value });
-  };
+  const handleSave = profileId ? updateProfile : createProfile;
 
-  const handleSaveChanges = () => {
-    createProfile();
-  };
-
-  const handleSaveChanges1 = () => {
-    updateProfile();
-  };
-
-  const createProfile = async () => {
+  async function createProfile() {
     try {
       const token = localStorage.getItem("token");
-      const response = await axios.post(
+      const { data } = await axios.post(
         "http://localhost:5002/profile/create",
         {
           FullName: profile.FullName,
@@ -138,287 +122,223 @@ const Profile = () => {
         },
         {
           withCredentials: true,
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          headers: { Authorization: `Bearer ${token}` },
         }
       );
-  
-   //   console.log("Profile created:", response.data);
       setShowSuccess(true);
-      
- 
-      const savedProfile = response.data.profile;
-      setProfileId(savedProfile._id);
-      setProfile({
-        FullName: savedProfile.FullName,
-        Email: savedProfile.Email,
-        Headline: savedProfile.Headline,
-        Bio: savedProfile.Bio,
-        Language: savedProfile.language,
-      });
-  
-    } catch (error) {
-      console.log("Failed to create profile", error);
+      setProfileId(data.profile._id);
+    } catch (e) {
+      console.error("Failed to create profile:", e);
     }
-  };
-  
-  const updateProfile = async () => {
-    if (!profileId) {
-      console.warn(" No profile ID found. Cannot update.");
-      return;
-    }
-  
-    const updatedFields = {
-      FullName: profile.FullName,
-      Email: profile.Email,
-      Headline: profile.Headline,
-      Bio: profile.Bio,
-      language: profile.Language,
-    };
-  
+  }
+
+  async function updateProfile() {
     try {
       const token = localStorage.getItem("token");
-      const response = await axios.put(
+      await axios.put(
         `http://localhost:5002/profile/update/${profileId}`,
-        updatedFields,
+        {
+          FullName: profile.FullName,
+          Email: profile.Email,
+          Headline: profile.Headline,
+          Bio: profile.Bio,
+          language: profile.Language,
+        },
         {
           withCredentials: true,
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          headers: { Authorization: `Bearer ${token}` },
         }
       );
-  
- //     console.log("Profile updated:", response.data);
       setShowSuccess(true);
-  
-      const updated = response.data.profile;
-      setProfile({
-        FullName: updated.FullName,
-        Email: updated.Email,
-        Headline: updated.Headline,
-        Bio: updated.Bio,
-        Language: updated.language,
-      });
-  
-    } catch (error) {
-      console.log("Failed to update profile", error);
+    } catch (e) {
+      console.error("Failed to update profile:", e);
     }
-  };
-  
-  // p: 3,
-  // display: "flex",
-  // justifyContent: "center",
-  // mt: 2,
-  // width: "100%",
+  }
 
   return (
     <>
       <Navbar />
+
       <Box
         sx={{
-          p: 3,
+          p: 2,
           display: "flex",
           justifyContent: "center",
-          mt: 2,
           width: "100%",
-      mb:2
         }}
       >
-
-
         <Paper
           elevation={3}
           sx={{
-            p: 4,
             display: "flex",
-            flexDirection: "row",
-            alignItems: "flex-start",
-            width: 1000,
-            height: 600,
-            gap: 4,
+            flexDirection: isMobile ? "column" : "row",
+            width: isMobile ? "100%" : 1000,
+            p: isMobile ? 2 : 4,
+            gap: 2,
           }}
         >
-    
-
-          <Box sx={{ width: 200, textAlign: "center"  ,margin: '0 auto',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: 3,
-                    p: 3,
-                   }}>
-          <Avatar
-  alt={profile.FullName || "User"}
-  src={profile.image || "https://www.pngmart.com/files/23/Profile-PNG-Photo.png"}
-  sx={{ width: 80, height: 80, margin: "0 auto", mb: 1 }}
-/>
-
-            <Typography variant="h6" sx={{ fontWeight: "bold", mb: 2 }}>
+        
+          <Box
+            sx={{
+              width: isMobile ? "100%" : 200,
+              display: "flex",
+              flexDirection: "column",      
+              alignItems: "center",
+              gap: 1,
+            }}
+          >
+            <Avatar
+              alt={profile.FullName || "User"}
+              src={
+                profile.image ||
+                "https://www.pngmart.com/files/23/Profile-PNG-Photo.png"
+              }
+              sx={{
+                width: 100,
+                height: 100,
+                mb: 1,
+              }}
+            />
+            <Typography
+              variant="subtitle1"
+              sx={{
+                fontWeight: "bold",
+                textAlign: "center",
+              }}
+            >
               {profile.FullName || "Username"}
             </Typography>
 
             <Tabs
-  orientation="vertical"
-  variant="scrollable"
-  value={tabValue}
-  onChange={handleTabChange}
-  aria-label="Profile Tabs"
-  sx={{
-    borderRight: 1,
-    borderColor: "divider",
-    width: "100%",
-  }}
->
-  <Tab
-    label="Profile"
-    {...a11yProps(0)}
-    sx={{ textTransform: "none",
-      fontSize: "0.9rem",      
-     }}
-  />
-  <Tab
-    label="Photo"
-    {...a11yProps(1)}
-    sx={{ textTransform: "none",
-      fontSize: "0.9rem",    
-     }}
-  />
-  <Tab
-    label="Account Security"
-    {...a11yProps(2)}
-    sx={{ textTransform: "none",
-      fontSize: "0.9rem",    
-     }}
-  />
-  <Tab
-    label="Subscriptions"
-    {...a11yProps(3)}
-    sx={{ textTransform: "none" ,
-      fontSize: "0.9rem",    
-    }}
-  />
-</Tabs>
-
+              orientation="vertical"
+              variant="scrollable"
+              value={tabValue}
+              onChange={handleTabChange}
+              scrollButtons="auto"
+              allowScrollButtonsMobile
+              sx={{
+                borderRight: 1,
+                borderColor: "divider",
+                width: {md:'100%',sm:'80%',xs:'60%'},
+                mt: 2,
+              }}
+            >
+              {["Profile", "Photo", "Account Security", "Subscriptions"].map(
+                (label, idx) => (
+                  <Tab
+                    key={label}
+                    label={label}
+                    {...a11yProps(idx)}
+                    sx={{ textTransform: "none", fontSize: "0.9rem" }}
+                  />
+                )
+              )}
+            </Tabs>
           </Box>
 
           <Box sx={{ flexGrow: 1 }}>
             <TabPanel value={tabValue} index={0}>
-              <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold", ml: 40,fontFamily: 'Georgia, Times New Roman, Times, serif',
-          color:'#202040' }}>
-                Public profile
+              <Typography
+                variant="h6"
+                gutterBottom
+                sx={{
+                  fontWeight: "bold",
+                  fontFamily: "Georgia, Times, serif",
+                  color: "#202040",
+                  alignItems:'centre'
+                }}
+              >
+                {t('Profile.title1')}
               </Typography>
-              <Typography variant="body1" sx={{ color: "#666", mt: 1, ml: 34 }}>
-                Add information about yourself
+              <Typography variant="body2" color="text.secondary" sx={{alignItems:'centre',mb:0.5}}>
+              {t('Profile.title2')}
               </Typography>
 
               <Box
                 component="form"
-                sx={{ "& .MuiTextField-root": { width: "40ch" } }}
+                sx={{
+                  "& .MuiTextField-root": { width: "100%", mb: 2 },
+                  maxWidth: isMobile ? "100%" : "40ch",
+                }}
                 noValidate
                 autoComplete="off"
               >
-                <Typography variant="body1" gutterBottom sx={{ fontWeight: "bold",mb:1 }}>
-                  Basics:
-                </Typography>
-
                 <TextField
-                  fullWidth
-                  label="Full Name"
+                  label= {t('Profile.title3')}
                   name="FullName"
                   size="small"
                   value={profile.FullName}
                   onChange={handleInputChange}
-                  sx={{ mb: 2 }}
                 />
-
                 <TextField
-                  fullWidth
-                  label="Email"
+                  label={t('Profile.title4')}
                   name="Email"
                   size="small"
                   value={profile.Email}
                   onChange={handleInputChange}
-                  sx={{ mb: 2 }}
                 />
-
                 <TextField
-                  fullWidth
-                  label="Headline"
+                  label={t('Profile.title5')}
                   name="Headline"
                   size="small"
                   value={profile.Headline}
                   onChange={handleInputChange}
-                  sx={{ mb: 2 }}
                 />
-
-                <Typography variant="body2" sx={{ color: "#666", mb: 2 }}>
-                  Add a professional headline like "Instructor at Udemy".
-                </Typography>
-
                 <TextField
-                  fullWidth
-                  label="Bio"
+                  label={t('Profile.title6')}
                   name="Bio"
                   size="small"
                   multiline
                   rows={3}
                   value={profile.Bio}
                   onChange={handleInputChange}
-                  sx={{ mb: 2 }}
                 />
-
-                <Typography variant="body2" sx={{ color: "#666", mb: 2 }}>
-                  Links and coupon codes are not permitted in this section.
-                </Typography>
-
-                <FormControl sx={{ minWidth: 120, mb: 2 }} size="small">
-                  <InputLabel id="language-select-label">Language</InputLabel>
+                <FormControl fullWidth size="small">
+                  <InputLabel id="language-select-label">
+                  {t('Profile.title7')}
+                  </InputLabel>
                   <Select
                     labelId="language-select-label"
-                    id="language-select"
                     value={profile.Language}
+                    label="Language"
                     onChange={handleLanguageChange}
                   >
-                    <MenuItem value="English">English</MenuItem>
-                    <MenuItem value="Hindi">Hindi</MenuItem>
-                    <MenuItem value="Punjabi">Punjabi</MenuItem>
-                    <MenuItem value="Japanese">Japanese</MenuItem>
-                    <MenuItem value="Spanish">Spanish</MenuItem>
+                    {["English", "Hindi", "Punjabi", "Japanese", "Spanish"].map(
+                      (lang) => (
+                        <MenuItem key={lang} value={lang}>
+                          {lang}
+                        </MenuItem>
+                      )
+                    )}
                   </Select>
                 </FormControl>
+
+                <Box sx={{ display: "flex", gap: 2, mt: 2 }}>
+                  <Button
+                    variant="contained"
+                    onClick={handleSave}      
+                    sx={{ backgroundColor: "#6d28d2", flex: 1,  width: 120 }}
+                  >
+                    {profileId ? t('Profile.title8'): t('Profile.title9')}
+                  </Button>
+                </Box>
               </Box>
-
-              <Button
-                variant="contained"
-                onClick={handleSaveChanges}
-                sx={{ backgroundColor: "#6d28d2", mb: 8, mr: 20,textTransform:'none' }}
-              >
-                Create Profile
-              </Button>
-
-              <Button
-                variant="contained"
-                onClick={handleSaveChanges1}
-                sx={{ backgroundColor: "#6d28d2", mb: 8, mr: 20,textTransform:'none' }}
-              >
-                Update Profile
-              </Button>
             </TabPanel>
 
             <TabPanel value={tabValue} index={1}>
-            <Photo profileId={profileId} onImageUpload={fetchProfile} />
+              <Photo profileId={profileId} onImageUpload={() => {}} />
             </TabPanel>
+
             <TabPanel value={tabValue} index={2}>
               <Account />
             </TabPanel>
+
             <TabPanel value={tabValue} index={3}>
               <Subscriptions />
             </TabPanel>
           </Box>
         </Paper>
-      
-              </Box>
+      </Box>
 
       <Snackbar
         open={showSuccess}

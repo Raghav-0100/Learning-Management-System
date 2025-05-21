@@ -19,9 +19,11 @@ import CourseCard from "../CourseCard.jsx";
 import Instructors from "./Instructors.jsx";
 import Footer from '../Footer.jsx';
 import axios from 'axios';
+import { useTranslation } from 'react-i18next';
 
 function Courses() {
   const [category, setCategory] = useState("Most popular");
+  const {t,i18n}=useTranslation();
   const [allCourses, setAllCourses] = useState({});
   const [activeStep, setActiveStep] = useState(0);
     const [isAdmin, setIsAdmin] = useState(false);
@@ -55,9 +57,10 @@ function Courses() {
         setOwnedCourseIds(ownedIds);
       } catch (err) {
         console.error("Error setting up CourseSection:", err);
-      } finally {
-        setLoading(false);
       }
+        // } finally {
+      //   setLoading(false);
+      // }
     };
     setup();
   }, [token]);
@@ -143,13 +146,13 @@ function Courses() {
       <NewNavbar />
       <Container sx={{ mt: 8 }}>
             <Typography variant="h3" sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif',mb:4,color:'#202040'}}>
-            Courses
+            {t('course.title1')}
             </Typography>
         <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
-          Courses to get you started
+          {t('course.title2')}
         </Typography>
         <Typography variant="h6" gutterBottom sx={{color:'#666'}}>
-          Explore courses from experienced, real-world experts.
+          {t('course.title3')}
         </Typography>
 
         <Tabs
@@ -167,7 +170,7 @@ function Courses() {
 
         <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
           <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
-            Explore {category} Courses
+            {t('course.title4')} {category} {t('course.title1')}
           </Typography>
 
           <Box sx={{ position: "relative", mt: 3, fontFamily: 'Inter, sans-serif' }}>

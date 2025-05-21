@@ -6,10 +6,12 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import { useTranslation } from 'react-i18next';
 
 const AddCourseContent = () => {
   const { courseId } = useParams();  
-  const navigate = useNavigate();    
+  const navigate = useNavigate();
+  const {t,i18n}=useTranslation();    
   const [alert, setAlert] = useState({ open: false, message: '', severity: 'success' });
 
   const [sections, setSections] = useState([
@@ -79,13 +81,13 @@ const AddCourseContent = () => {
     <>
       <Navbar />
       <Box sx={{ p: 4 }}>
-        <Typography variant="h4" mb={2}>Add Course Content</Typography>
+        <Typography variant="h4" mb={2}>{t('coursecontent.title1')}</Typography>
 
         {sections.map((section, sectionIndex) => (
           <Box key={sectionIndex} sx={{ mb: 4, p: 2, border: '1px solid #ccc', borderRadius: 2 }}>
             <Stack direction="row" spacing={2} alignItems="center" mb={2}>
               <TextField
-                label="Section Title"
+                label={t('coursecontent.title2')}
                 value={section.title}
                 onChange={(e) => handleSectionChange(sectionIndex, 'title', e.target.value)}
                 fullWidth
@@ -93,7 +95,7 @@ const AddCourseContent = () => {
 
               />
               <TextField
-                label="Section Duration"
+                label={t('coursecontent.title3')}
                 value={section.duration}
                 onChange={(e) => handleSectionChange(sectionIndex, 'duration', e.target.value)}
                 fullWidth
@@ -104,11 +106,11 @@ const AddCourseContent = () => {
               </IconButton>
             </Stack>
 
-            <Typography variant="h6" mb={1}>Lectures</Typography>
+            <Typography variant="h6" mb={1}>{t('coursecontent.title4')}</Typography>
             {section.lectures.map((lecture, lectureIndex) => (
               <Stack direction="row" spacing={2} key={lectureIndex} mb={1}>
                 <TextField
-                  label="Lecture Title"
+                  label={t('coursecontent.title5')}
                   value={lecture.title}
                   onChange={(e) => handleLectureChange(sectionIndex, lectureIndex, 'title', e.target.value)}
                   fullWidth
@@ -116,7 +118,7 @@ const AddCourseContent = () => {
 
                 />
                 <TextField
-                  label="Lecture Duration"
+                  label={t('coursecontent.title6')}
                   value={lecture.duration}
                   onChange={(e) => handleLectureChange(sectionIndex, lectureIndex, 'duration', e.target.value)}
                   fullWidth
@@ -133,7 +135,7 @@ const AddCourseContent = () => {
               startIcon={<AddIcon />}
               sx={{ mt: 1 }}
             >
-              Add Lecture
+            {t('coursecontent.title7')}
             </Button>
           </Box>
         ))}
@@ -144,7 +146,7 @@ const AddCourseContent = () => {
           variant="outlined"
           sx={{ mb:8 }}
         >
-          Add Section
+          {t('coursecontent.title8')}
         </Button>
 
         <Button
@@ -152,7 +154,7 @@ const AddCourseContent = () => {
           onClick={handleSubmit}
           sx={{mb:8,ml:5}}
         >
-          Save Content
+          {t('coursecontent.title9')}
         </Button>
       </Box>
 

@@ -1,9 +1,11 @@
-import React, { useRef } from 'react';
+import React, { useRef,useState } from 'react';
 import { Box, TextField, Button } from '@mui/material';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import { useTranslation } from 'react-i18next';
 
 const ImageUploadField = ({ courseForm, setCourseForm }) => {
   const fileInputRef = useRef(null);
+  const {t,i18n}=useTranslation();
 
   const handleFileChange = (e) => {
     if (e.target.files[0]) {
@@ -15,7 +17,7 @@ const ImageUploadField = ({ courseForm, setCourseForm }) => {
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
       <TextField
         fullWidth
-        label="Image Name"
+        label={t('coursemanager.title12')}
         value={courseForm.image ? courseForm.image.name : ''}
         size="small"
         variant="outlined"
@@ -36,7 +38,7 @@ const ImageUploadField = ({ courseForm, setCourseForm }) => {
         startIcon={<CloudUploadIcon />}
         onClick={() => fileInputRef.current.click()}
       >
-        Upload
+        {t('coursemanager.title13')}
       </Button>
     </Box>
   );

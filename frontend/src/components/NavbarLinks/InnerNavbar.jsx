@@ -11,7 +11,7 @@ import AdbIcon from '@mui/icons-material/Adb';
 import axios from 'axios';
 
 function InnerNavbar() {
-  const { courseId } = useParams();  // Get courseId from URL
+  const { courseId } = useParams();  
   const [course, setCourse] = useState(null);
   const [anchorElNav, setAnchorElNav] = useState(null);
   const [anchorElUser, setAnchorElUser] = useState(null);
@@ -24,7 +24,6 @@ function InnerNavbar() {
             Authorization: `Bearer ${localStorage.getItem("token")}`
           }
         });
-  //      console.log("Fetched course for navbar:", res.data);
         setCourse(res.data);
       } catch (err) {
         console.error("Failed to fetch course:", err);

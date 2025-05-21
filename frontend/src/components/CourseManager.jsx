@@ -8,12 +8,13 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import { useParams,useNavigate } from 'react-router-dom';
 import ImageUploadField from './ImageUploadField';
-
+import { useTranslation } from 'react-i18next'; 
 
 
 function CourseManager() {
 const { courseId } = useParams();
   const navigate = useNavigate();
+  const {t,i18n}= useTranslation();
   const [courses, setCourses] = useState([]);
   const [courseForm, setCourseForm] = useState({
     title: '',
@@ -105,7 +106,6 @@ const { courseId } = useParams();
   return (
     <>
       <Navbar />
-      
          <Box sx={{ flexGrow: 1,mb:5,mt:5 }}>
               <Grid container  justifyContent="center">
       <Grid item xs={12} sm={12} md={6}>
@@ -120,18 +120,18 @@ const { courseId } = useParams();
        <Grid item xs={12} sm={12} md={6}>
         <Box style={{ flex: 1, minWidth: 300, maxHeight: 900 ,mb:5}}>
           <Paper elevation={3} sx={{ p: 2, maxWidth: 500, ml: 3,mb:5 }}>
-            <Typography variant="h4" mb={2} sx={{ fontWeight: "bold", fontFamily: "Inter,sans-serif" }}>Course Management</Typography>
-            <Typography variant="h6" mb={2}>Add Course</Typography>
+            <Typography variant="h4" mb={2} sx={{ fontWeight: "bold", fontFamily: "Inter,sans-serif" }}>{t('coursemanager.title1')}</Typography>
+            <Typography variant="h6" mb={2}>{t('coursemanager.title2')}</Typography>
 
             <Box display="flex" flexDirection="column" gap={2}>
-              <TextField label="Title" fullWidth size="small" value={courseForm.title} onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })} />
-              <TextField label="Subtitle" fullWidth size="small" value={courseForm.subtitle} onChange={(e) => setCourseForm({ ...courseForm, subtitle: e.target.value })} />
-              <TextField label="Instructor" fullWidth size="small" value={courseForm.instructor} onChange={(e) => setCourseForm({ ...courseForm, instructor: e.target.value })} />
-              <TextField label="Rating" type="number" fullWidth size="small" value={courseForm.rating} onChange={(e) => setCourseForm({ ...courseForm, rating: e.target.value })} />
-              <TextField label="Price" type="number" fullWidth size="small" value={courseForm.price} onChange={(e) => setCourseForm({ ...courseForm, price: e.target.value })} />
+              <TextField label={t('coursemanager.title3')} fullWidth size="small" value={courseForm.title} onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })} />
+              <TextField label={t('coursemanager.title4')} fullWidth size="small" value={courseForm.subtitle} onChange={(e) => setCourseForm({ ...courseForm, subtitle: e.target.value })} />
+              <TextField label={t('coursemanager.title5')} fullWidth size="small" value={courseForm.instructor} onChange={(e) => setCourseForm({ ...courseForm, instructor: e.target.value })} />
+              <TextField label={t('coursemanager.title6')} type="number" fullWidth size="small" value={courseForm.rating} onChange={(e) => setCourseForm({ ...courseForm, rating: e.target.value })} />
+              <TextField label={t('coursemanager.title7')} type="number" fullWidth size="small" value={courseForm.price} onChange={(e) => setCourseForm({ ...courseForm, price: e.target.value })} />
 
               <TextField
-                label="Content in box(comma separated)"
+                label={t('coursemanager.title8')}
                 fullWidth
                 size="small"
                 multiline
@@ -141,7 +141,7 @@ const { courseId } = useParams();
               />
 
               <TextField
-                label="Content inside card component(comma separated)"
+                label={t('coursemanager.title9')}
                 fullWidth
                 size="small"
                 multiline
@@ -153,7 +153,7 @@ const { courseId } = useParams();
               <ImageUploadField courseForm={courseForm} setCourseForm={setCourseForm} />
 
               <FormControl fullWidth size="small">
-                <InputLabel>Category</InputLabel>
+                <InputLabel>{t('coursemanager.title10')}</InputLabel>
                 <Select
                   value={courseForm.category}
                   label="Category"
@@ -166,7 +166,7 @@ const { courseId } = useParams();
               </FormControl>
 
               <Button variant="contained" onClick={handleAddCourse} sx={{ mt: 2, textTransform: 'none' }}>
-                Add Course
+              {t('coursemanager.title11')}
               </Button>
             </Box>
           </Paper>

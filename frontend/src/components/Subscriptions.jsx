@@ -9,27 +9,28 @@ import {
   Snackbar,
   Alert,
 } from "@mui/material";
-
+import { useTranslation } from "react-i18next";
 
 function Subscriptions() {
+  const {t,i18n}=useTranslation();
   return (
     <div>
         <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold",fontFamily: 'Georgia, Times New Roman, Times, serif',
           color:'#202040' }}>
-            Subsriptions
+            {t('Sub.title1')}
         </Typography>
         <Typography variant="body1" gutterBottom >
-        Manage your Udemy subscriptions
+        {t('Sub.title2')}
         </Typography>
 
         <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold", mt:5 }}>
-         Active Plans
+        {t('Sub.title3')}
         </Typography>
 
           <Box
                 sx={{
                   width: '100%',
-                  maxWidth: 600,
+                  maxWidth: 1000,
                   maxHeight:'100%',
                   height: 200,
                   border: '1px solid #ccc',
@@ -44,7 +45,7 @@ function Subscriptions() {
               
                   <img
     
-                    alt="You don’t have any Active subscriptions"
+                    alt=  {t('Sub.title4')}
                     style={{ maxWidth: '100%', maxHeight: '100%', borderRadius: '8px' }}
                   />
             

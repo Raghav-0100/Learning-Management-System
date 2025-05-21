@@ -17,9 +17,11 @@ import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
 import SwipeableViews from "react-swipeable-views";
 import CourseCard from "./CourseCard.jsx";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 const CourseSection = () => {
   const navigate = useNavigate();
+  const {t,i18n}=useTranslation();
   const [category, setCategory] = useState("");
   const [allCourses, setAllCourses] = useState({});
   const [activeStep, setActiveStep] = useState(0);
@@ -116,13 +118,16 @@ const CourseSection = () => {
   return (
     <Container sx={{ mt: 8, fontFamily: "Inter, sans-serif" }}>
       <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
-        A broad selection of courses
+        {t('A broad selection of courses')}
       </Typography>
 
       <Tabs
         value={category}
         onChange={handleTabChange}
         sx={{ mb: 4, textTransform: "none" }}
+        variant="scrollable"
+        scrollButtons="auto"
+        allowScrollButtonsMobile
       >
         {categories.map(cat => (
           <Tab key={cat} label={cat} value={cat} sx={{ textTransform: "none" }} />
@@ -131,7 +136,7 @@ const CourseSection = () => {
 
       <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
         <Typography variant="h5" gutterBottom sx={{mb:2}}>
-          Explore {category} Courses
+          {t('Explore')} {category} {t('Courses')}
         </Typography>
 
         <SwipeableViews

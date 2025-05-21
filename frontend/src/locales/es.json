@@ -1,0 +1,385 @@
+{
+    "Signup": "Registrarse",
+    "Username": "Nombre de usuario",
+    "Email": "Correo electrónico",
+    "Password": "Contraseña",
+    "Change Language": "Cambiar idioma",
+    "English": "Inglés",
+    "Spanish": "Español",
+    "Already have an account?": "¿Ya tienes una cuenta?",
+    "Login": "Iniciar sesión",
+    "User registered successfully": "Usuario registrado con éxito",
+    "User registration failed": "Error en el registro del usuario",
+    "identifier":"Correo electrónico or Nombre de usuario",
+    "New-user?":"ienes una?",
+    "Log in to continue your":"Inicia sesión para continuar",
+    "learning journey":"viaje de aprendizaje",
+    "Other login options":"Otras opciones de inicio de sesión.",
+    "Dont have an account?":"No tienes una cuenta?",
+     "Sign up":"Regístrate.",
+    "Either Username or Email":"Nombre de usuario o correo electrónico",
+     "Sign up with email": "Regístrate con correo electrónico",
+     "Send me special offers and learning tips": "Envíame ofertas especiales y consejos de aprendizaje",
+     "Full Name": "Nombre completo",
+     "Other Sign in options": "Otras opciones de inicio de sesión",
+     "Log in": "Iniciar sesión",
+        "Learning that gets you": "Aprendizaje que te impulsa",
+        "Expand your horizons with learning that worldwide from $99.": "Amplía tus horizontes con formación disponible en todo el mundo desde $99.",
+        "All the skills you need in one place": "Todas las habilidades que necesitas en un solo lugar",
+        "From critical skills to technical topics, LMS supports your professional development.": "Desde competencias esenciales hasta temas técnicos, LMS respalda tu desarrollo profesional.",
+        "Udemy Business": "Udemy para Empresas",
+        "Teach on Udemy": "Enseña en Udemy",
+        "Get the app": "Obtén la aplicación",
+        "About us": "Sobre nosotros",
+        "Contact us": "Contáctanos",
+        "Careers": "Carreras",
+        "Blog": "Blog",
+        "Help and Support": "Ayuda y soporte",
+        "Affiliate": "Afiliado",
+        "Investors": "Inversionistas",
+        "Terms": "Términos",
+        "Privacy policy": "Política de privacidad",
+        "Cookie settings": "Configuración de cookies",
+        "Site map": "Mapa del sitio",
+        "Accessibility statement": "Declaración de accesibilidad",
+            "A broad selection of courses": "Una amplia selección de cursos",
+            "Explore": "Explorar",
+            "Courses": "Cursos",       
+        "Hello":"Mehr als 16.000 Unternehmen und Millionen von Nutzer:innen auf der ganzen Welt vertrauen uns",
+            "news": {
+              "title1": "Principales tendencias para el futuro del trabajo",
+              "title2": "¡Nuestro Informe Global de Tendencias de Aprendizaje y Habilidades 2025 ya está disponible! Descubre cómo",
+              "title3": "Desarrollar las habilidades para mantenerse al ritmo del cambio.",
+              "button": "Obtener el informe"
+            }          ,
+
+                "Plans": {
+                  "title1": "Elige un plan para el éxito",
+                  "title2": "¿No quieres comprar cursos uno por uno? Elige un plan que te ayude a ti, a tu equipo o a tu organización a lograr resultados más rápido.",
+                  "button": "Comparar planes y características",
+                  "Card1": {
+                    "title1": "Plan Personal",
+                    "title2": "Para ti",
+                    "title3": "Individual",
+                    "price": "Desde $850 por mes",
+                    "title4": "Facturación mensual o anual. Cancela en cualquier momento.",
+                    "title5": "Iniciar suscripción",
+                    "title6": "Acceso a más de 12 000 cursos principales",
+                    "title7": "Preparación para certificaciones",
+                    "title8": "Recomendaciones enfocadas en objetivos",
+                    "title9": "Ejercicios de codificación con IA"
+                  },
+                    "Card2": {
+                      "title1": "Plan de Equipo",
+                      "title2": "Para tu equipo",
+                      "title3": "personas",
+                      "price": "Desde $2000 por mes",
+                      "title4": "Facturación mensual o anual. Cancela en cualquier momento.",
+                      "title5": "Iniciar suscripción",
+                      "title6": "Acceso a más de 12 000 cursos principales",
+                      "title7": "Preparación para certificaciones",
+                      "title8": "Recomendaciones enfocadas en objetivos",
+                      "title9": "Ejercicios de codificación con IA",
+                      "title10": "Informes de análisis y adopción"
+                    },
+                        "Card3": {
+                          "title1": "Plan Empresarial",
+                          "title2": "Para toda tu organización",
+                          "title3": "Más de 20 personas",
+                          "price": "Contacta con ventas para precios",
+                          "title4": "Cancela en cualquier momento.",
+                          "title5": "Solicitar una demostración",
+                          "title6": "Acceso a más de 12 000 cursos principales",
+                          "title7": "Preparación para certificaciones",
+                          "title8": "Recomendaciones enfocadas en objetivos",
+                          "title9": "Ejercicios de codificación con IA",
+                          "title10": "Informes de análisis y adopción",
+                          "title11": "Equipo de atención al cliente dedicado",
+                          "title12": "Contenido personalizable",
+                          "title13": "Formación técnica práctica con complemento",
+                          "title14": "Servicios estratégicos de implementación con complemento"
+                        }
+                    },
+                        "Teach": {
+                          "title1": "Ven a enseñar con nosotros",
+                          "title2": "Conviértete en instructor y cambia vidas, incluida la tuya",
+                          "button": "Comenzar",
+                          "title4": "Tantas razones para empezar",
+                          "title5": "Enseña a tu manera",
+                          "title6": "Publica el curso que quieras, como quieras, y mantén siempre el control de tu contenido.",
+                          "title7": "No tendrás que hacerlo solo",
+                          "title8": "Nuestro equipo de soporte para instructores está aquí para responder tus preguntas y revisar",
+                          "title9": "tu video de prueba, mientras que nuestro Centro de Enseñanza te brinda muchos recursos para",
+                          "title10": "ayudarte durante el proceso. Además, recibe el apoyo de instructores con experiencia",
+                          "title11": "en nuestra comunidad en línea.",
+                          "title12": "Conviértete en instructor hoy",
+                          "title13": "Únete a uno de los mayores",
+                          "title14": "mercados de aprendizaje en línea del mundo."
+                        }   ,
+                        "shop": {
+                            "title1": "Carrito de Compras",
+                            "title2": "Curso",
+                            "title3": "en el carrito",
+                            "title4": "Tu carrito está vacío. ¡Sigue comprando para encontrar un curso!",
+                            "title5": "Seguir comprando",
+                            "title6": "Eliminar",
+                            "title7": "Guardar para más tarde",
+                            "title8": "Mover a la lista de deseos",
+                            "title9": "de descuento",
+                            "title10": "Proceder al pago",
+                            "title11": "Aún no se te cobrará",
+                            "title12": "Promociones",
+                            "title13": "Aplicar",
+                             "title14":"Total"
+                          }  ,
+                          
+                            "Profile": {
+                              "title1": "Perfil público",
+                              "title2": "Agrega información sobre ti",
+                              "title3": "Nombre completo",
+                              "title4": "Correo electrónico",
+                              "title5": "Titular",
+                              "title6": "Biografía",
+                              "title7": "Idioma",
+                              "title8": "Actualizar perfil",
+                              "title9": "Crear perfil"
+                            }                  
+                            ,
+                                "Photo": {
+                                  "title1": "Foto",
+                                  "title2": "Agrega una buena foto tuya para tu perfil.",
+                                  "title3": "Aún no se ha subido ninguna imagen",
+                                  "title4": "Nombre del archivo",
+                                  "title5": "Cancelar",
+                                  "title6": "Subir",
+                                  "title7": "Guardar"
+                                },
+                                "Account": {
+                                  "title1": "Cuenta",
+                                  "title2": "Edita la configuración de tu cuenta y cambia tu contraseña aquí.",
+                                  "title3": "Introduce la contraseña actual",
+                                  "title4": "Introduce la nueva contraseña",
+                                  "title5": "Cambiar contraseña",
+                                  "title6": "¡Contraseña cambiada con éxito!",
+                                  "title7":"Correo electrónico"
+                                },
+                                "Sub": {
+                                  "title1": "Suscripciones",
+                                  "title2": "Gestiona tus suscripciones de Udemy",
+                                  "title3": "Planes activos",
+                                  "title4": "No tienes ninguna suscripción activa"
+                                },
+                        
+                                    "course": {
+                                      "title1": "Cursos",
+                                      "title2": "Cursos para empezar",
+                                      "title3": "Explora cursos de expertos con experiencia en el mundo real.",
+                                      "title4": "Explorar"
+                                    },
+                                        "Instructors": {
+                                          "title1": "Instructores populares",
+                                          "title2": "Estos expertos del mundo real están altamente valorados por estudiantes como tú.",
+                                          "title3": "Calificación del instructor",
+                                          "title4": "estudiantes",
+                                          "title5": "cursos"
+                                        },
+                                            "coursemanager": {
+                                              "title1": "Gestión de cursos",
+                                              "title2": "Agregar curso",
+                                              "title3": "Título",
+                                              "title4": "Subtítulo",
+                                              "title5": "Instructor",
+                                              "title6": "Calificación",
+                                              "title7": "Precio",
+                                              "title8": "Contenido en caja (separado por comas)",
+                                              "title9": "Contenido dentro del componente de tarjeta (separado por comas)",
+                                              "title10": "Categoría",
+                                              "title11": "Agregar curso",
+                                              "title12": "Nombre de la imagen",
+                                              "title13": "Subir"                                            
+                                            }                   ,
+                                        
+                                                "Learn": {
+                                                  "title1": "Mi aprendizaje",
+                                                  "title2": "Todos los cursos",
+                                                  "title3": "Mis listas",
+                                                  "title4": "Lista de deseos",
+                                                  "title5": "Certificaciones",
+                                                  "title6": "Archivados",
+                                                    "title7": "¡Organiza y accede a tus cursos más rápido!",
+                                                    "title8": "Ve a la pestaña Todos los cursos",
+                                                    "title9": "para crear una lista.",
+                                                    "title10":"Explora cursos ahora"  ,
+                                                    "title11": "Concéntrate solo en los cursos que te importan.",
+                                                    "title12": "Ve a la pestaña Todos los cursos",
+                                                    "title13": "pestaña para archivar",
+                                                        "title14": "Mis insignias",
+                                                        "title15": "Has obtenido y subido 0 insignias",
+                                                        "title16": "Importar nueva insignia",
+                                                        "title17": "Actualmente, no hay insignias subidas en tu perfil. Comienza tu camino hacia tus objetivos de certificación o",
+                                                        "title18": "Subir insignias de terceros",
+                                                        "title19": "a tu perfil e impresiona a tus compañeros con tus logros. ¡Comienza a prepararte para tu próximo certificado hoy!"                                                                                                                               
+                                                },
+                                                
+                                                  "logoAlt": "Logotipo de Udemy",
+                                                  "pages": {
+                                                    "explore": "Explorar",
+                                                    "courses": "Cursos",
+                                                    "plansPricing": "Planes y precios",
+                                                    "teach": "Enseñar en Udemy",
+                                                    "manageCourses": "Gestión de cursos",
+                                                    "myLearning": "Mi aprendizaje"
+                                                  },
+                                                  "searchPlaceholder": "Buscar cualquier cosa…",
+                                                  "buttons": {
+                                                    "login": "Iniciar sesión",
+                                                    "signup": "Regístrate"
+                                                  },
+                                                  "settings": {
+                                                    "profile": "Perfil",
+                                                    "logout": "Cerrar sesión"
+                                                  },
+                                                  "categories": {
+                                                    "Design": "Diseño",
+                                                    "Development": "Desarrollo",
+                                                    "Marketing": "Marketing",
+                                                    "Writing": "Redacción",
+                                                    "Video & Animation": "Vídeo y animación",
+                                                    "Music & Audio": "Música y audio",
+                                                    "Business": "Negocios",
+                                                    "AI Services": "Servicios IA",
+                                                    "Lifestyle": "Estilo de vida",
+                                                    "Tech Support": "Soporte técnico"
+                                                  },
+                                                  "services": {
+                                                    "UI/UX": "UI/UX",
+                                                    "Logo Design": "Diseño de logotipo",
+                                                    "Banner Design": "Diseño de banners",
+                                                    "Graphic Design": "Diseño gráfico",
+                                                    "Web Development": "Desarrollo web",
+                                                    "App Development": "Desarrollo de apps",
+                                                    "React.js": "React.js",
+                                                    "Node.js": "Node.js",
+                                                    "SEO": "SEO",
+                                                    "Email Marketing": "Email marketing",
+                                                    "Social Media": "Redes sociales",
+                                                    "Ads": "Anuncios",
+                                                    "Blog Writing": "Redacción de blogs",
+                                                    "Copywriting": "Copywriting",
+                                                    "Technical Writing": "Redacción técnica",
+                                                    "Proofreading": "Corrección de estilo",
+                                                    "Video Editing": "Edición de vídeo",
+                                                    "2D Animation": "Animación 2D",
+                                                    "3D Animation": "Animación 3D",
+                                                    "Explainers": "Vídeos explicativos",
+                                                    "Voice Over": "Locución",
+                                                    "Music Production": "Producción musical",
+                                                    "Mixing & Mastering": "Mezcla y masterización",
+                                                    "Podcast Editing": "Edición de podcasts",
+                                                    "Virtual Assistant": "Asistente virtual",
+                                                    "Data Entry": "Entrada de datos",
+                                                    "Market Research": "Investigación de mercado",
+                                                    "Business Plans": "Planes de negocio",
+                                                    "Chatbot Dev": "Desarrollo de chatbots",
+                                                    "Data Annotation": "Anotación de datos",
+                                                    "AI Training": "Entrenamiento de IA",
+                                                    "Model Tuning": "Ajuste de modelos",
+                                                    "Fitness Coaching": "Entrenamiento físico",
+                                                    "Cooking Lessons": "Clases de cocina",
+                                                    "Life Coaching": "Coaching de vida",
+                                                    "Meditation": "Meditación",
+                                                    "IT Support": "Soporte TI",
+                                                    "Troubleshooting": "Resolución de problemas",
+                                                    "Remote Help": "Ayuda remota",
+                                                    "Cloud Setup": "Configuración en la nube"
+                                                  },
+  "design": {
+   "title1": "Cursos de diseño",
+   "title2": "Cursos para iniciarte",
+   "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+   "title4": "Explora cursos de diseño"
+  },
+  "newnavbar": {
+  "Design": "Diseño",
+  "Web development": "Desarrollo web",
+  "Software Testing": "Pruebas de software",
+  "Game development": "Desarrollo de juegos",
+  "Business": "Negocios",
+  "Mobile development": "Desarrollo móvil",
+  "Marketing": "Marketing",
+  "AI Services": "Servicios de IA",
+  "LifeStyle": "Estilo de vida"
+},
+"development": {
+  "title1": "Cursos de desarrollo",
+  "title2": "Cursos para iniciarte",
+  "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+  "title4": "Explora cursos de desarrollo"
+}
+,"marketing": {
+  "title1": "Cursos de marketing",
+  "title2": "Cursos para iniciarte",
+  "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+  "title4": "Explora cursos de marketing"
+},
+"Writing": {
+  "title1": "Cursos de escritura",
+  "title2": "Cursos para iniciarte",
+  "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+  "title4": "Explora cursos de escritura"
+},
+"Video": {
+  "title1": "Cursos de vídeo y animación",
+  "title2": "Cursos para iniciarte",
+  "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+  "title4": "Explora cursos de vídeo y animación"
+},
+"Music": {
+  "title1": "Cursos de música y audio",
+  "title2": "Cursos para iniciarte",
+  "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+  "title4": "Explora cursos de música y audio"
+},
+"Business": {
+  "title1": "Cursos de negocios",
+  "title2": "Cursos para iniciarte",
+  "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+  "title4": "Explora cursos de negocios"
+},
+"AiServices": {
+  "title1": "Cursos de servicios de IA",
+  "title2": "Cursos para iniciarte",
+  "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+  "title4": "Explora cursos de servicios de IA"
+},
+"LifeStyle": {
+  "title1": "Cursos de estilo de vida",
+  "title2": "Cursos para iniciarte",
+  "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+  "title4": "Explora cursos de estilo de vida"
+},
+"TechSupport": {
+  "title1": "Soporte técnico",
+  "title2": "Cursos para iniciarte",
+  "title3": "Explora cursos impartidos por expertos con experiencia en el mundo real.",
+  "title4": "Explora cursos de soporte técnico"
+},
+"Coursecard": {
+  "Update": "Actualizar",
+  "Delete": "Eliminar",
+  "View Course": "Ver curso",
+  "Go to Cart": "Ir al carrito",
+  "Add to Cart": "Agregar al carrito"
+},
+"coursecontent": {
+  "title1": "Agregar contenido del curso",
+  "title2": "Título de la sección",
+  "title3": "Duración de la sección",
+  "title4": "Clases",
+  "title5": "Título de la clase",
+  "title6": "Duración de la clase",
+  "title7": "Agregar clase",
+  "title8": "Agregar sección",
+  "title9": "Guardar contenido"
+}
+}

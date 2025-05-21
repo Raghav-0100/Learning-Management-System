@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState,useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Typography,
@@ -19,11 +19,12 @@ import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import Navbar from "./Navbar";
 import Footer from './Footer';
 import { useCart } from './CartContext';
+import { useTranslation } from 'react-i18next';
 
 function Shoppincart() {
+  const{t,i18n}= useTranslation();
   const { cartItems, loaded, removeFromCart, fetchCart } = useCart();
 
-  // always refresh when this page mounts
   useEffect(() => {
     fetchCart();
   }, []);
@@ -54,11 +55,13 @@ function Shoppincart() {
           fontFamily: "Inter, sans-serif",
         }}
       >
-        Shopping Cart
+      {t('shop.title1')}
       </Typography>
 
       <Typography variant="body1" sx={{ fontWeight: "bold", mt: 3, ml: 7 }}>
-        {cartItems.length} Course{cartItems.length !== 1 ? "s" : ""} in cart
+        {cartItems.length}       {t('shop.title2')}
+        {cartItems.length !== 1 ? "s" : ""}       {t('shop.title3')}
+
       </Typography>
 
       <Divider sx={{ width: "90%", ml: 7, mt: 1, mb: 3 }} />
@@ -76,7 +79,7 @@ function Shoppincart() {
           </div>
 
           <Typography sx={{ mt: 2, fontSize: '1.1rem', fontWeight: 'bold' }}>
-            Your cart is empty. Keep shopping to find a course!
+          {t('shop.title4')}
           </Typography>
 
           <Link to="/" style={{ textDecoration: 'none' }}>
@@ -91,7 +94,7 @@ function Shoppincart() {
                 '&:hover': { backgroundColor: '#5a21b6' },
               }}
             >
-              Keep Shopping
+                    {t('shop.title5')}
             </Button>
           </Link>
         </Box>
@@ -130,13 +133,13 @@ function Shoppincart() {
               </Typography>
               <Stack direction="row" spacing={1} mt={1} flexWrap="wrap">
                 <Button size="small" color="secondary" startIcon={<DeleteIcon />} onClick={() => removeFromCart(course._id)} sx={{ textTransform: 'none' }}>
-                  Remove
+                {t('shop.title6')}
                 </Button>
                 <Button size="small" sx={{ textTransform: 'none' }} startIcon={<FavoriteBorderIcon />}>
-                  Save for Later
+                {t('shop.title7')}
                 </Button>
                 <Button size="small" sx={{ textTransform: 'none' }} startIcon={<BookmarkBorderIcon />}>
-                  Move to Wishlist
+                {t('shop.title8')}
                 </Button>
               </Stack>
             </CardContent>
@@ -146,7 +149,6 @@ function Shoppincart() {
       ))}
     </Grid>
 
-    {/* Summary section */}
     <Grid item xs={12} md={4}>
       <Box
         sx={{
@@ -157,14 +159,14 @@ function Shoppincart() {
           height: 'fit-content'
         }}
       >
-        <Typography variant="body1">Total</Typography>
+        <Typography variant="body1">{t('shop.title14')}</Typography>
         <Typography variant="h4" sx={{ fontWeight: 'bold', color: 'black' }}>
           ${total.toFixed(2)}
         </Typography>
         <Typography variant="body1" sx={{ textDecoration: 'line-through', color: 'gray' }}>
           ${(total * 1.3).toFixed(2)}
         </Typography>
-        <Typography variant="body1">30% off</Typography>
+        <Typography variant="body1">{t('shop.title9')}</Typography>
 
         <Link to='/Payment'>
           <Button
@@ -179,18 +181,18 @@ function Shoppincart() {
               textTransform: 'none'
             }}
           >
-            Proceed to Checkout
+                  {t('shop.title10')}
           </Button>
         </Link>
 
         <Typography variant="body2" sx={{ color: '#666', mb: 2, fontSize: '0.75rem', mt: 1 }}>
-          You won't be charged yet
+        {t('shop.title11')}
         </Typography>
 
         <Divider sx={{ my: 1 }} />
 
         <Typography variant="subtitle2" sx={{ mb: 1 }}>
-          Promotions
+        {t('shop.title12')}
         </Typography>
 
         <Stack direction="row" spacing={1}>
@@ -210,7 +212,7 @@ function Shoppincart() {
               textTransform: 'none'
             }}
           >
-            Apply
+                  {t('shop.title13')}
           </Button>
         </Stack>
       </Box>

@@ -1,12 +1,14 @@
-import React from 'react';
+import React,{useState} from 'react';
 import { Box, Container, Typography, Grid } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 const Companies = () => {
+  const {t,i18n}=useTranslation();
   return (
     <Box sx={{ backgroundColor: '#f7f9fa', py: 4 }}>
       <Container>
         <Typography variant="body1" color="text.secondary" align="center" gutterBottom>
-          Trusted by over 14,400 companies and millions of learners around the world
+          {t('Hello')}
         </Typography>
         <Grid container spacing={4} justifyContent="center" alignItems="center">
           <Grid item><img src="https://s.udemycdn.com/partner-logos/v4/nasdaq-dark.svg" alt="Nasdaq" height="44" /></Grid>

@@ -1,15 +1,17 @@
-import React from 'react'
+import React,{useState} from 'react'
 import {Button,Typography} from "@mui/material";
 import {Link} from "react-router-dom"
+import { useTranslation } from 'react-i18next';
 
 function Certifications() {
+  const {t,i18n}=useTranslation();
   return (
     <div>
         <Typography variant="h6" gutterBottom sx={{ml:5, mt:5,fontWeight:"bold"}}>
-                 My badges
+                 {t('Learn.title14')}
                      </Typography>
                      <Typography variant="body1" gutterBottom sx={{ml:5,mt:3}}>
-                     You have earned and uploaded <strong>0 badges</strong>
+                     {t('Learn.title15')}
                      </Typography>
 
                      <Button variant="contained" 
@@ -21,16 +23,16 @@ function Certifications() {
                        fontWeight: "bold" ,
                        textTransform:"none"
                     }}>
-                      Import new Badge
+                        {t('Learn.title16')}
                     </Button>
                      <Typography variant="body1" gutterBottom sx={{ml:5}}>
-                     Currently, there are no badges uploaded to your profile. Begin your journey towards your certification goals or 
+                     {t('Learn.title17')}
                      </Typography>
                      <Typography variant="body1" gutterBottom sx={{ml:5}}>
                      <Link href="#" sx={{ color: "#6a1b9a", fontWeight: "bold", textDecoration: "none",fontFamily:"Inter,san-serif" }}>
-                     Upload third party
+                     {t('Learn.title18')}
                     </Link>{" "}
-                   badges to your profile and impress your peers with your accomplishments. Start preparing for your next certificate today!
+                    {t('Learn.title19')}
                      </Typography>
 
      

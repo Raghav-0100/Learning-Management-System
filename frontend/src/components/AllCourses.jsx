@@ -4,9 +4,11 @@ import { Box, Typography, Paper, CircularProgress } from "@mui/material";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CourseCard1 from "./CourseCard1.jsx";
+import { useTranslation } from "react-i18next";
 
 const AllCourses = () => {
   const [courses, setCourses] = useState(null);
+  const {t,i18n}=useTranslation();
   const token = localStorage.getItem("token");
 
   useEffect(() => {

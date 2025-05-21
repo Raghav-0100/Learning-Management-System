@@ -16,12 +16,18 @@ import Footer from './Footer';
 import GoogleIcon from '@mui/icons-material/Google';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import AppleIcon from '@mui/icons-material/Apple';
-
+import { useTranslation } from 'react-i18next';
+import FormGroup from '@mui/material/FormGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
+  
 function Login() {
+  const { t, i18n } = useTranslation();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   const [showSuccess, setShowSuccess] = useState(false);
+  const [checked, setChecked] = useState(false);
 
   const navigateTo = useNavigate();
 
@@ -54,10 +60,11 @@ function Login() {
     }
   
     try {
-      console.log("Sending login request with:", formData);
-  
+  //    console.log("Sending login request with:", formData);
+      const lang = localStorage.getItem('language') || 'en';
+      
       const { data } = await axios.post(
-        'http://localhost:5002/user/Login',
+        'http://localhost:5002/user/Login?lang=${lang}',
         {
           identifier,
           password,
@@ -66,6 +73,7 @@ function Login() {
           withCredentials: true,
           headers: {
             'Content-Type': 'application/json',
+              'Accept-Language': lang
           },
         }
       );
@@ -104,6 +112,14 @@ function Login() {
     window.open("http://localhost:5002/auth/google", "_self");
   };
 
+
+  const handleLanguageChange = (event) => {
+    const newLanguage = event.target.checked ? 'es' : 'en';
+    i18n.changeLanguage(newLanguage);
+    localStorage.setItem('language',newLanguage);
+    setChecked(event.target.checked);
+  };
+
   return (
     <div style={{ fontFamily: 'Inter, sans-serif' }}>
       <Navbar />
@@ -116,6 +132,7 @@ function Login() {
           marginTop: '3rem',
           gap: '3rem',
           marginBottom: '2rem',
+          outline:'none',border:'none'
         }}
       >
         <img
@@ -126,18 +143,18 @@ function Login() {
 
         <Paper
           elevation={3}
-          sx={{ padding: '2rem', width: '400px', textAlign: 'center' }}
+          sx={{ padding: '2rem', width: '400px', textAlign: 'center' ,outline:'none',border:'none'}}
         >
           <Typography variant="h5" gutterBottom sx={{ fontWeight: 'bold' }}>
-            Log in to continue your
+            {t('Log in to continue your')}
           </Typography>
           <Typography variant="h5" gutterBottom sx={{ fontWeight: 'bold' }}>
-            learning journey
+            {t('learning journey')}
           </Typography>
 
           <TextField
             fullWidth
-            label="Either Username or Email"
+            label={t('Either Username or Email')}
             name="identifier"
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
@@ -151,7 +168,7 @@ function Login() {
 
           <TextField
             fullWidth
-            label="Password"
+            label={t('Password')}
             name="password"
             type="password"
             value={password}
@@ -177,9 +194,15 @@ function Login() {
               textTransform:'none',
             }}
           >
-            Login
+         {t('Login')}
           </Button>
 
+          <FormGroup>
+              <FormControlLabel
+                control={<Checkbox checked={checked} onChange={handleLanguageChange} />}
+                label={checked ? t('English') : t('Spanish')}
+              />
+            </FormGroup>
           <Divider
             sx={{
               mt: 3,
@@ -190,7 +213,7 @@ function Login() {
             }}
           >
             <Typography variant="body2" sx={{ color: '#666' }}>
-              Other login options
+              {t('Other login options')}
             </Typography>
           </Divider>
 
@@ -212,7 +235,7 @@ function Login() {
             gutterBottom
             sx={{ mt: 3, fontWeight: 'bold' }}
           >
-            Don't have an account? <Link to="/Signup">Sign up</Link>
+           {t('Dont have an account?')} <Link to="/Signup">{t('Sign up')}</Link>
           </Typography>
         </Paper>
       </div>

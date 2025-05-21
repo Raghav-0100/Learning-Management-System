@@ -17,9 +17,11 @@ import axios from 'axios';
 import CourseCard from "./CourseCard.jsx";
 import Instructors from "./NavbarLinks/Instructors.jsx";
 import Footer from './Footer.jsx';
+import { useTranslation } from 'react-i18next';
 
 
 function  Lifestyle() {
+  const {t,i18n}=useTranslation();
   const [courses, setCourses] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -100,18 +102,18 @@ function  Lifestyle() {
        <NewNavbar/>
       <Container sx={{ mt: 8 }}>
                      <Typography variant="h3"sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif',mb:4,color:'#202040'}}>
-                     Lifestyle Courses
+                     {t('LifeStyle.title1')}
                             </Typography>
         <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
-          Courses to get you started
+        {t('LifeStyle.title2')}
         </Typography>
         <Typography variant="h6" gutterBottom>
-          Explore courses from experienced, real-world experts.
+        {t('LifeStyle.title3')}
         </Typography>
 
         <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
           <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
-            Explore Lifestyle Courses
+          {t('LifeStyle.title4')}
           </Typography>
 
           <Box sx={{ mt: 3, fontFamily: 'inter san seriff' }}>

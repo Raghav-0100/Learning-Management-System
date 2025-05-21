@@ -1,0 +1,11 @@
+{
+	"login": {
+		"success": "User logged in successfully",
+		"invalidCredentials": "Invalid username/email or password"
+	},
+	"signup": {
+        "success": "User register succesfully",
+		"error": "error registering user",
+        "same":"User is already registered "
+	}
+}

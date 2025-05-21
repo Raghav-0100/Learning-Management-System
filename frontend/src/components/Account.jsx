@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 function Account() {
   const [profile, setProfile] = useState({
@@ -17,7 +18,7 @@ function Account() {
     password: "",
     newpassword: "",
   });
-
+  const {t,i18n} =useTranslation();
   const [showSuccess, setShowSuccess] = useState(false);
   const [showError, setShowError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -65,23 +66,25 @@ function Account() {
               p: 3,
               maxWidth: 600,
               margin: '0 auto',
-              border: '1px solid #ddd',
+              // border: '1px solid #ddd',
               borderRadius: '8px',
               backgroundColor: '#f8f9fa',
-              fontFamily: 'Inter, sans-serif'
+              fontFamily: 'Inter, sans-serif',
+              border:'none',
+              outline:'none'
             }}
             >
       <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold", ml: 2 ,fontFamily: 'Georgia, Times New Roman, Times, serif',
           color:'#202040'}}>
-        Account
+         {t('Account.title1')}
       </Typography>
       <Typography variant="body1" sx={{ color: "#666", ml: 3, mb: 2 }}>
-        Edit your account settings & change your password here.
+      {t('Account.title2')}
       </Typography>
 
       <TextField
         fullWidth
-        label="Email"
+        label=   {t('Account.title7')}
         name="email"
         size="small"
         value={profile.email}
@@ -98,7 +101,7 @@ function Account() {
 
       <TextField
         fullWidth
-        label="Enter current password"
+        label=  {t('Account.title3')}
         name="password"
         type="password"
         size="small"
@@ -109,7 +112,7 @@ function Account() {
 
       <TextField
         fullWidth
-        label="Enter new password"
+        label=  {t('Account.title4')}
         name="newpassword"
         type="password"
         size="small"
@@ -123,7 +126,7 @@ function Account() {
         onClick={handleSaveChanges}
         sx={{ backgroundColor: "#6d28d2" }}
       >
-        Change Password
+       {t('Account.title5')}
       </Button>
 
       <Snackbar
@@ -132,7 +135,7 @@ function Account() {
         onClose={() => setShowSuccess(false)}
       >
         <Alert onClose={() => setShowSuccess(false)} severity="success">
-          Password changed successfully!
+        {t('Account.title6')}
         </Alert>
       </Snackbar>
 

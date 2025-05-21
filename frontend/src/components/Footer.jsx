@@ -1,31 +1,35 @@
-import React from 'react'
+import React,{useState} from 'react'
 import { Link } from 'react-router-dom'
 import './Footer.css'
+import { useTranslation } from 'react-i18next';
+
 
 export default function Footer() {
+
+  const { t, i18n } = useTranslation();
     return (
         <footer className='footer' id='_footer'>
             <div className='topFooter'>
                 <div className='_links'>
-                    <Link className='Links' to="/">Udemy Business</Link>
-                    <Link className='Links' to="/">Teach on Udemy</Link>
-                    <Link className='Links' to="/">Get the app</Link>
-                    <Link className='Links' to="/">About us</Link>
-                    <Link className='Links' to="/">Contact us</Link>
+                    <Link className='Links' to="/">{t('Udemy Business')}</Link>
+                    <Link className='Links' to="/">{t('Teach on Udemy')}</Link>
+                    <Link className='Links' to="/">{t('Get the app')}</Link>
+                    <Link className='Links' to="/">{t('About us')}</Link>
+                    <Link className='Links' to="/">{t('Contact us')}</Link>
                 </div>
                 <div className='_links'>
-                    <Link className='Links' to="/">Careers</Link>
-                    <Link className='Links' to="/">Blog</Link>
-                    <Link className='Links' to="/">Help and Support</Link>
-                    <Link className='Links' to="/">Affiliate</Link>
-                    <Link className='Links' to="/">Investors</Link>
+                    <Link className='Links' to="/">{t('Careers')}</Link>
+                    <Link className='Links' to="/">{t('Blog')}</Link>
+                    <Link className='Links' to="/">{t('Help and Support')}</Link>
+                    <Link className='Links' to="/">{t('Affiliate')}</Link>
+                    <Link className='Links' to="/">{t('Investors')}</Link>
                 </div>
                 <div className='_links'>
-                    <Link className='Links' to="/">Terms</Link>
-                    <Link className='Links' to="/">Privacy policy</Link>
-                    <Link className='Links' to="/">Cookie settings</Link>
-                    <Link className='Links' to="/">Site map</Link>
-                    <Link className='Links' to="/">Accessibility statement</Link>
+                    <Link className='Links' to="/">{t('Terms')}</Link>
+                    <Link className='Links' to="/">{t('Privacy policy')}</Link>
+                    <Link className='Links' to="/">{t('Cookie settings')}</Link>
+                    <Link className='Links' to="/">{t('Site map')}</Link>
+                    <Link className='Links' to="/">{t('Accessibility statement')}</Link>
                 </div>
                 <div className='button'>
                     <button className='Globe_Button'>

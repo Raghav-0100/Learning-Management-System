@@ -11,7 +11,7 @@ import {
   IconButton,
   Grid,
 } from "@mui/material";
-
+import { useTranslation } from 'react-i18next';
 
 
 const instructors = [
@@ -52,14 +52,15 @@ const instructors = [
   
   
 function Instructors() {
+  const {t,i18n}=useTranslation();
   return (
     <div>
     <Box sx={{ mt: 6,p:10 }}>
   <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
-    Popular Instructors
+    {t('Instructors.title1')}
   </Typography>
   <Typography variant="subtitle1" gutterBottom sx={{ color: "gray" }}>
-    These real-world experts are highly rated by learners like you.
+  {t('Instructors.title2')}
   </Typography>
 
   <Grid container spacing={2} sx={{ mt: 2 }}>
@@ -90,13 +91,13 @@ function Instructors() {
           <Box>
             <Typography variant="body2">
               <strong>{instructor.rating} ⭐</strong>{" "}
-              <span style={{ color: "#b4690e" }}>Instructor Rating</span>
+              <span style={{ color: "#b4690e" }}>{t('Instructors.title3')}</span>
             </Typography>
             <Typography variant="body2">
-              <strong>{instructor.students}</strong> students
+              <strong>{instructor.students}</strong> {t('Instructors.title4')}
             </Typography>
             <Typography variant="body2">
-              <strong>{instructor.courses}</strong> courses
+              <strong>{instructor.courses}</strong> {t('Instructors.title5')}
             </Typography>
           </Box>
         </Box>

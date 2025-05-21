@@ -17,10 +17,11 @@ import axios from 'axios';
 import CourseCard from "./CourseCard.jsx";
 import Instructors from "./NavbarLinks/Instructors.jsx";
 import Footer from './Footer.jsx';
-
+import { useTranslation } from 'react-i18next';
 
 
 function VideoAnimation() {
+  const {t,i18n}=useTranslation();
   const [courses, setCourses] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -101,18 +102,18 @@ function VideoAnimation() {
        <NewNavbar/>
       <Container sx={{ mt: 8 }}>
         <Typography variant="h3"sx={{ fontWeight: "bold", fontFamily: 'Georgia, Times New Roman, Times, serif',mb:4,color:'#202040'}}>
-          Video & Animation Courses
+          {t('Video.title1')}
         </Typography>
         <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold" }}>
-          Courses to get you started
+        {t('Video.title2')}
         </Typography>
         <Typography variant="h6" gutterBottom>
-          Explore courses from experienced, real-world experts.
+        {t('Video.title3')}
         </Typography>
 
         <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>
           <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
-            Explore Video & Animation Courses
+          {t('Video.title4')}
           </Typography>
 
           <Box sx={{ mt: 3, fontFamily: 'inter san seriff' }}>

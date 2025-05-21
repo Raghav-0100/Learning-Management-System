@@ -22,6 +22,7 @@ import Badge, { badgeClasses } from '@mui/material/Badge';
 import Stack from '@mui/material/Stack';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
 import Courses from './Courses';
+import { useTranslation } from 'react-i18next';
 
 const banners = [
     { id: 1, image: "https://s.udemycdn.com/browse_components/billboard/fallback_banner_image_udlite.jpg" },
@@ -85,21 +86,21 @@ const banners = [
 
 
 const pages = [
-  { name: 'Design', path: '/category/all/Design' },
-  { name: 'Web development', path: '/category/all/Development' },
-  { name: 'Web development', path: '/category/all/Development' },
-  { name: 'Software Testing', path: '/category/all/Development' },
-  { name: 'Game development', path: '/category/all/Development' },
-  { name: 'Business', path: '/category/all/Business' },
-  { name: 'Mobile development', path: '/category/all/Development' },
-  { name: 'Marketing', path: '/category/all/Marketing' },
-  { name: 'AI Services', path: '/category/all/AIServices' },
-  { name: 'LifeStyle', path: '/category/all/Lifestyle' },
+  { name: 'newnavbar.Design', path: '/category/all/Design' },
+  { name: 'newnavbar.Web development', path: '/category/all/Development' },
+  { name: 'newnavbar.Web development', path: '/category/all/Development' },
+  { name: 'newnavbar.Software Testing', path: '/category/all/Development' },
+  { name: 'newnavbar.Game development', path: '/category/all/Development' },
+  { name: 'newnavbar.Business', path: '/category/all/Business' },
+  { name: 'newnavbar.Mobile development', path: '/category/all/Development' },
+  { name: 'newnavbar.Marketing', path: '/category/all/Marketing' },
+  { name: 'newnavbar.AI Services', path: '/category/all/AIServices' },
+  { name: 'newnavbar.LifeStyle', path: '/category/all/Lifestyle' },
  
 ];
 
 function newNavbar() {
-
+    const {t,i18n}=useTranslation();
     const [anchorElNav, setAnchorElNav] = React.useState(null);
     const [anchorElUser, setAnchorElUser] = React.useState(null);
     const [loading, setLoading] = React.useState(true);
@@ -164,7 +165,7 @@ function newNavbar() {
             >
               {pages.map((page) => (
                 <MenuItem key={page} onClick={handleCloseNavMenu}>
-                  <Typography sx={{ textAlign: 'center' }}>{page.name}</Typography>
+                  <Typography sx={{ textAlign: 'center' }}>{t(page.name)}</Typography>
                 </MenuItem>
               ))}
             </Menu>
@@ -200,7 +201,7 @@ function newNavbar() {
         onClick={handleCloseNavMenu}
         sx={{ml:1, my: 2, color: 'black', display: 'block', textTransform: 'none',p:1 }}
       >
-        {page.name}
+        {t(page.name)}
       </Button>
     </Link>
   ))}

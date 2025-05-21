@@ -1,0 +1,395 @@
+{
+    "Signup": "Signup",
+    "Username": "Username",
+    "Email": "Email",
+    "Password": "Password",
+    "Change Language": "Change Language",
+    "English": "English",
+    "Spanish": "Spanish",
+    "Already have an account?": "Already have an account?",
+    "Login": "Login",
+    "User registered successfully": "User registered successfully",
+    "User registration failed": "User registration failed",
+    "identifier":"Email or Username",
+    "New-user?":"New user?",
+    "Log in to continue your":"Log in to continue your",
+    "learning journey":"learning journey",
+    "Other login options":"Other login options",
+     "Dont have an account?": "Dont have an account?",
+     "Either Username or Email":"Either Username or Email",
+     "Password":"Password",
+     "Sign up with email":"Sign up with email",
+     "Send me special offers and learning tips":"Send me special offers and learning tips",
+     "Full Name":"Full Name",
+     "Email":"Email",
+     "Password":"Password",
+     "Signup":"Signup",
+     "Other Sign in options":"Other Sign in options",
+     "Already have an account?":"Already have an account?",
+     "Log in":"Log in",
+     "Learning that gets you":"Learning that gets you",
+     "Expand your horizons with learning that worldwide from $99.":"Expand your horizons with learning that worldwide from $99.",
+     "All the skills you need in one place":"All the skills you need in one place",
+     "From critical skills to technical topics, LMS supports your professional development.":"From critical skills to technical topics, LMS supports your professional development.",
+     "Udemy Business":"Udemy Business",
+     "Teach on Udemy":"Teach on Udemy",
+     "Get the app":"Get the app",
+     "About us":"About us",
+     "Contact us":"Contact us",
+     "Careers":"Careers",
+     "Blog":"Blog",
+     "Help and Support":"Help and Support",
+     "Affiliate":"Affiliate",
+     "Investors":"Investors",
+     "Terms":"Terms",
+     "Privacy policy":"Privacy policy",
+     "Cookie settings":"Cookie settings",
+     "Site map":"Site map",
+     "Accessibility statement":"Accessibility statement",
+     "A broad selection of courses":"A broad selection of courses",
+     "Explore":"Explore",
+     "Courses":"Courses",
+     "Hello":"Trusted by over 14,400 companies and millions of learners around the world",
+    "news":{
+       "title1": "Top trends for the future of work",
+       "title2":"Our 2025 Global Learning & Skills Trends Report is out now! Find out how to",
+       "title3":"build the skills to keep pace with change.",
+       "button":"Get the report"
+    },
+
+        "Plans": {
+          "title1": "Choose a plan for success",
+          "title2": "Don't want to buy courses one by one? Pick a plan to help you, your team, or your organization achieve outcomes faster.",
+          "button": "Compare Plans and features",
+          "Card1": {
+            "title1": "Plan Personal",
+            "title2":"For you",
+            "title3":"Individual",
+            "price":"Starting at $850 per month",
+            "title4":"Billed monthly or annually. Cancel anytime.",
+            "title5":"Start Subscription",
+            "title6":"Access to 12,000+ top courses",
+            "title7":"Certification prep",
+            "title8":"Goal-focused recommendations",
+            "title9":"AI-powered coding exercises"
+          },
+          "Card2":{
+            "title1": "Team Plan",
+            "title2":"For your team",
+            "title3":"people",
+            "price":"Starting at $2000 per month",
+            "title4":"Billed monthly or annually. Cancel anytime.",
+            "title5":"Start Subscription",
+            "title6":"Access to 12,000+ top courses",
+            "title7":"Certification prep",
+            "title8":"Goal-focused recommendations",
+            "title9":"AI-powered coding exercises",
+            "title10":"Analytics and adoption reports"
+          },
+          "Card3":{
+            "title1": "Enterprise Plan",
+            "title2":"For your whole organization",
+            "title3":"More than 20 people",
+            "price":"Contact sales for pricing",
+            "title4":"Cancel anytime.",
+            "title5":"Request a demo",
+            "title6":"Access to 12,000+ top courses",
+            "title7":"Certification prep",
+            "title8":"Goal-focused recommendations",
+            "title9":"AI-powered coding exercises",
+            "title10":"Analytics and adoption reports",
+            "title11":"Dedicated customer success team",
+            "title12":"Customizable content",
+            "title13":"Hands-on tech training with add-on",
+            "title14":"Strategic implementation services with add-on"
+          }
+        },
+            
+       "Teach":{
+        "title1":"Come teach with us",
+        "title2":"Become an instructor and change lives — including your own",
+        "button":"Get Started",
+        "title4":"So many reasons to start",
+        "title5":"Teach your way",
+        "title6":"Publish the course you want, in the way you want, and always have control of your own content.",
+        "title7":"You won’t have to do it alone",
+        "title8":"Our Instructor Support Team is here to answer your questions and review", 
+        "title9":"your test video, while our Teaching Center gives you plenty of resources to,", 
+        "title10":"help you through the process. Plus, get the support of experienced,",
+        "title11":"instructors in our online community.,",
+        "title12":"Become an instructor today",
+        "title13":"Join one of the world’s largest online learning",
+        "title14":"marketplaces."
+       },
+
+       "shop":{
+        "title1":"Shopping Cart",
+        "title2":"Course",
+        "title3":"in cart",
+        "title4":"Your cart is empty. Keep shopping to find a course!",
+        "title5":"Keep Shopping",
+        "title6":"Remove",
+        "title7":"Save for Later",
+        "title8":"Move to Wishlist",
+        "title9":"off",
+        "title10":"Proceed to Checkout",
+        "title11":"You won't be charged yet",
+        "title12":"Promotions",
+        "title13":"Apply",
+        "title14":"Total"
+       },
+
+             
+       "Profile":{
+       "title1":"Public profile",
+        "title2":"Add information about yourself",
+        "title3":"Full Name",
+        "title4":"Email",
+        "title5":"Headline",
+        "title6":"Bio",
+        "title7":"Language",
+        "title8":"Update Profile",
+        "title9":"Create Profile"              
+       },
+       "Photo":{
+        "title1":"Photo",
+        "title2":"Add a nice photo of yourself for your profile.",
+        "title3":"No image uploaded yet",
+        "title4":"File Name",
+        "title5":"Cancel",
+        "title6":"Upload",
+        "title7":"Save" 
+       }
+,
+       "Account":{
+        "title1":"Account",
+        "title2":"Edit your account settings & change your password here.",
+        "title3":"Enter current password",
+        "title4":"Enter new password",
+        "title5":"Change Password",
+        "title6":"Password changed successfully!",
+        "title7":"Email"
+       }
+       ,
+       "Sub":{
+        "title1":"Subsriptions",
+        "title2":"Manage your Udemy subscriptions",
+        "title3":"Active Plans",
+        "title4":"You dont have any Active subscriptions"
+       },
+       "course":{
+        "title1":"Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":"Explore" 
+
+       },
+       "Instructors":{
+        "title1":"Popular Instructors",
+        "title2":"These real-world experts are highly rated by learners like you.",
+        "title3":"Instructor Rating",
+        "title4":"students",
+        "title5":"courses"
+       },
+       "coursemanager":{
+        "title1":"Course Management",
+        "title2":"Add Course",
+        "title3":"Title",
+        "title4":"Subtitle", 
+        "title5":"Instructor",
+        "title6":"Rating", 
+        "title7":"Price",
+        "title8":"Content in box(comma separated)",
+        "title9":"Content inside card component(comma separated)",
+        "title10":"Category",
+        "title11":"Add Course",
+        "title12":"Image Name",
+        "title13":"Upload"
+       },
+       "Learn":{
+        "title1":"My Learning",
+        "title2":"All Courses",
+        "title3":"My Lists", 
+        "title4":"Wishlist", 
+        "title5":"Certifications",
+        "title6":"Archived",
+        "title7":"Organize and access your courses faster!",
+        "title8":"Go to the All Courses tab",
+        "title9":"to create a list.",
+        "title10":"Browse courses now",
+         "title11":"Focus on only the courses that matter to you.",
+        "title12":"Go to the All Courses tab",
+        "title13":"tab to archive",
+        "title14":"My badges",
+        "title15":"You have earned and uploaded 0 badges",
+        "title16":"Import new Badge",
+        "title17":"Currently, there are no badges uploaded to your profile. Begin your journey towards your certification goals or",
+        "title18":"Upload third party",
+        "title19":"badges to your profile and impress your peers with your accomplishments. Start preparing for your next certificate today!"
+       },
+
+        "logoAlt": "Udemy logo",
+        "pages": {
+          "explore": "Explore",
+          "courses": "Courses",
+          "plansPricing": "Plans & Pricing",
+          "teach": "Teach on Udemy",
+          "manageCourses": "Course Management",
+          "myLearning": "My Learning"
+        },
+        "searchPlaceholder": "Search for anything…",
+        "buttons": {
+          "login": "Log in",
+          "signup": "Sign up"
+        },
+        "settings": {
+          "profile": "Profile",
+          "logout": "Logout"
+        },
+        "categories": {
+          "Design": "Design",
+          "Development": "Development",
+          "Marketing": "Marketing",
+          "Writing": "Writing",
+          "Video & Animation": "Video & Animation",
+          "Music & Audio": "Music & Audio",
+          "Business": "Business",
+          "AI Services": "AI Services",
+          "Lifestyle": "Lifestyle",
+          "Tech Support": "Tech Support"
+        },
+        "services": {
+          "UI/UX": "UI/UX",
+          "Logo Design": "Logo Design",
+          "Banner Design": "Banner Design",
+          "Graphic Design": "Graphic Design",
+          "Web Development": "Web Development",
+          "App Development": "App Development",
+          "React.js": "React.js",
+          "Node.js": "Node.js",
+          "SEO": "SEO",
+          "Email Marketing": "Email Marketing",
+          "Social Media": "Social Media",
+          "Ads": "Ads",
+          "Blog Writing": "Blog Writing",
+          "Copywriting": "Copywriting",
+          "Technical Writing": "Technical Writing",
+          "Proofreading": "Proofreading",
+          "Video Editing": "Video Editing",
+          "2D Animation": "2D Animation",
+          "3D Animation": "3D Animation",
+          "Explainers": "Explainers",
+          "Voice Over": "Voice Over",
+          "Music Production": "Music Production",
+          "Mixing & Mastering": "Mixing & Mastering",
+          "Podcast Editing": "Podcast Editing",
+          "Virtual Assistant": "Virtual Assistant",
+          "Data Entry": "Data Entry",
+          "Market Research": "Market Research",
+          "Business Plans": "Business Plans",
+          "Chatbot Dev": "Chatbot Dev",
+          "Data Annotation": "Data Annotation",
+          "AI Training": "AI Training",
+          "Model Tuning": "Model Tuning",
+          "Fitness Coaching": "Fitness Coaching",
+          "Cooking Lessons": "Cooking Lessons",
+          "Life Coaching": "Life Coaching",
+          "Meditation": "Meditation",
+          "IT Support": "IT Support",
+          "Troubleshooting": "Troubleshooting",
+          "Remote Help": "Remote Help",
+          "Cloud Setup": "Cloud Setup"
+        },
+      
+      "design":{
+        "title1":"Design Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":"Explore Design Courses"
+      },
+      "newnavbar":{
+  "Design":"Design",
+  "Web development":"Web development",
+  " Web development'":"Web development",
+  "Software Testing'":"Software Testing",
+  "Game development":"Game development",
+  "Business":"Business",
+  "Mobile development":"Mobile development",
+   "Marketing":"Marketing", 
+  "AI Services":"AI Services",  
+  "LifeStyle":"LifeStyle" 
+      },
+      "development":{
+        "title1":"Development Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":"Explore Development Courses"
+      },
+      "marketing":{
+        "title1":"Marketing Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+         "title4":"Explore Marketing Courses"
+      },
+      "Writing":{
+        "title1":"Writing Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":"Explore Writing Courses"
+      },
+      "Video":{
+        "title1":"Video & Animation Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":"Explore Video & Animation Courses"
+      },
+      "Music":{
+        "title1":"Music Audio Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":"Explore MusicAudio Courses"
+      },
+      "Business":{
+        "title1":"Business  Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":"Explore Business  Courses"
+      },
+      "AiServices":{
+        "title1":"AI Services Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":"Explore AI Services Courses"
+      },
+      "LifeStyle":{
+        "title1":"Lifestyle Courses",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":" Explore Lifestyle Courses"
+      },
+      "TechSupport":{
+        "title1":"Tech Support",
+        "title2":"Courses to get you started",
+        "title3":"Explore courses from experienced, real-world experts.",
+        "title4":"Explore TechSupport Courses"
+      },
+      "Coursecard":{
+        "Update":"Update",
+        "Delete":"Delete",
+        "View Course":"View Course",
+         "Go to Cart":"Go to Cart",
+        "Add to Cart":"Add to Cart"
+      },
+      "coursecontent":{
+        "title1":"Add Course Content",
+        "title2":"Section Title",
+        "title3":"Section Duration",
+        "title4":"Lectures",
+        "title5":"Lecture Title",
+        "title6":"Lecture Duration",
+        "title7":"Add Lecture",
+         "title8":"Add Section",
+        "title9":"Save Content"
+      }
+    
+}

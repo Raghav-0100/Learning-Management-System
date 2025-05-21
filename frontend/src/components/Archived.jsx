@@ -1,7 +1,9 @@
 import React from "react";
 import { Typography, Box, Link } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 function Archived() {
+    const {t,i18n}=useTranslation();
   return (
     <Box
     sx={{
@@ -17,13 +19,13 @@ function Archived() {
 >
     <Box>
         <Typography variant="h6" sx={{ fontWeight: "bold",fontFamily:"Inter,san-serif" }}>
-        Focus on only the courses that matter to you.
+        {t('Learn.title11')}
         </Typography>
         <Typography variant="body1">
             <Link href="#" sx={{ color: "#6a1b9a", fontWeight: "bold", textDecoration: "none",fontFamily:"Inter,san-serif" }}>
-                Go to the All Courses tab
+            {t('Learn.title12')}
             </Link>{" "}
-            tab to archive
+            {t('Learn.title13')}
         </Typography>
     </Box>
 </Box>

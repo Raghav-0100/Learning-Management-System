@@ -1,0 +1,11 @@
+{
+	"login": {
+		"success": "Usuario ha iniciado sesión con éxito",
+		"invalidCredentials": "Nombre de usuario, correo electrónico o contraseña no válidos"
+	},
+        "signup": {
+          "success": "Usuario registrado con éxito",
+          "error":   "Error al registrar al usuario",
+          "same":    "Usuario ya está registrado"
+        }      
+}

@@ -4,6 +4,7 @@ import { Box, TextField, Button, Typography, Snackbar, Alert } from '@mui/materi
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import DeleteIcon from '@mui/icons-material/Delete';
 import axios from 'axios';
+import { useTranslation } from 'react-i18next';
 
 const VisuallyHiddenInput = styled('input')({
   clip: 'rect(0 0 0 0)',
@@ -18,6 +19,7 @@ const VisuallyHiddenInput = styled('input')({
 });
 
 function Photo({ profileId ,onImageUpload}) {
+  const {t,i18n}=useTranslation();
   const [previewImage, setPreviewImage] = useState(null);
   const [fileName, setFileName] = useState('');
   const [imageFile, setImageFile] = useState(null);
@@ -114,18 +116,19 @@ if (onImageUpload) {
         p: 3,
         maxWidth: 600,
         margin: '0 auto',
-        border: '1px solid #ddd',
+        border:'none',
         borderRadius: '8px',
         backgroundColor: '#f8f9fa',
-        fontFamily: 'Inter, sans-serif'
+        fontFamily: 'Inter, sans-serif',
+        outline:'none',
       }}
     >
       <Typography variant="h5" sx={{ fontWeight: 'bold', fontFamily: 'Georgia, Times New Roman, Times, serif',
           color:'#202040' }}>
-        Photo
+        {t('Photo.title1')}
       </Typography>
       <Typography variant="body1" sx={{ color: '#666' }}>
-        Add a nice photo of yourself for your profile.
+      {t('Photo.title2')}
       </Typography>
 
       <Box
@@ -149,7 +152,7 @@ if (onImageUpload) {
           />
         ) : (
           <Typography variant="body2" sx={{ color: '#999' }}>
-            No image uploaded yet
+             {t('Photo.title3')}
           </Typography>
         )}
       </Box>
@@ -157,7 +160,7 @@ if (onImageUpload) {
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, width: '100%' }}>
         <TextField
           fullWidth
-          label="File Name"
+          label= {t('Photo.title4')}
           value={fileName}
           size="small"
           variant="outlined"
@@ -172,7 +175,7 @@ if (onImageUpload) {
             startIcon={<DeleteIcon />}
             onClick={handleCancelUpload}
           >
-            Cancel
+             {t('Photo.title5')}
           </Button>
         ) : (
           <Button
@@ -181,7 +184,7 @@ if (onImageUpload) {
             sx={{ backgroundColor: '#6d28d2', color: '#fff' }}
             startIcon={<CloudUploadIcon />}
           >
-            Upload
+            {t('Photo.title6')}
             <VisuallyHiddenInput
               type="file"
               accept="image/*"
@@ -197,7 +200,7 @@ if (onImageUpload) {
         startIcon={<CloudUploadIcon />}
         onClick={handleSaveChanges}
       >
-        Save
+        {t('Photo.title7')}
       </Button>
 
       <Snackbar

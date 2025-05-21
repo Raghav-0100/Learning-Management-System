@@ -273,15 +273,12 @@ const CoursePage = () => {
                         }}
                         onClick={() => handleToggle(sectionIndex, lectureIndex)}
                       >
-                        <ListItemIcon sx={{ minWidth:30 }}>
-                        </ListItemIcon>
                    
                         <ListItemText
 
                          primary={
-                           <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center',mr:5 }}>
-                           <Divider fullWidth/>
-                             <OndemandVideoIcon fontSize="small" sx={{ mr: 0.5 }} />
+                           <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center',mr:5}}>
+                             <OndemandVideoIcon fontSize="small" sx={{mr:1}} />
                              {lecture.title}
                            </Typography>
                          }

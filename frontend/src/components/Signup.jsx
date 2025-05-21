@@ -20,10 +20,12 @@ import Login from './Login';
 import GoogleIcon from '@mui/icons-material/Google';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import AppleIcon from '@mui/icons-material/Apple';
+import { useTranslation } from 'react-i18next';
 
 
 function Signup() {
   const [username, setUserName] = useState("");
+    const { t, i18n } = useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
@@ -40,8 +42,10 @@ function Signup() {
       return;
     }
     try {
+      const lang = localStorage.getItem('language') || 'en';
+      
       const { data } = await axios.post(
-        "http://localhost:5002/user/Signup",
+        "http://localhost:5002/user/Signup?lang=${lang}",
         {
           username,
           email,
@@ -51,10 +55,11 @@ function Signup() {
           withCredentials: true,
           headers: {
             "Content-Type": "application/json",
+            'Accept-Language': lang
           },
         }
       );
- //     console.log(data);
+
       toast.success('User registered successfully');
       navigateTo("/Login");
       setUserName("");
@@ -139,7 +144,7 @@ function Signup() {
             gutterBottom
             sx={{ fontWeight: 'bold', fontFamily: 'Inter, sans-serif' }}
           >
-            Sign up with email
+            {t('Sign up with email')}
           </Typography>
 
 <FormGroup>
@@ -147,14 +152,14 @@ function Signup() {
     control={<Checkbox defaultChecked />}
     label={
       <Typography variant="body2" sx={{ fontFamily: 'Inter, sans-serif', color: '#666',mr:8 }}>
-        Send me special offers and learning tips
+        {t('Send me special offers and learning tips')}
       </Typography>
     }
   />
 </FormGroup>
           <TextField
             fullWidth
-            label="Full Name"
+            label={t('Full Name')}
             name="Username"
             value={username}
             onChange={(e) => setUserName(e.target.value)}
@@ -167,7 +172,7 @@ function Signup() {
               )}
           <TextField
             fullWidth
-            label="Email"
+            label={t('Email')}
             name="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -180,7 +185,7 @@ function Signup() {
               )}
           <TextField
             fullWidth
-            label="Password"
+            label={t('Password')}
             name="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -204,7 +209,7 @@ function Signup() {
               textTransform:'none',
             }}
           >
-            Signup
+            {t('Signup')}
           </Button>
 
           <Divider
@@ -223,7 +228,7 @@ function Signup() {
       color: '#666',
     }}
     >
-    Other Sign in options
+    {t('Other Sign in options')}
     </Typography>
    </Divider>
 
@@ -240,7 +245,7 @@ function Signup() {
             <Typography   variant="body2"
                       gutterBottom
                       sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 'bold',mt:2,mr:7,ml:4 }}>
-                    Already have an account?<Link to='/Login'>Log in</Link>
+                    {t('Already have an account?')}<Link to='/Login'>{t('Log in')}</Link>
                       </Typography>
                 
         </Paper>

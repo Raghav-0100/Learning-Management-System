@@ -1,7 +1,9 @@
-import React from "react";
+import React,{useState} from "react";
 import { Typography, Box, Link } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 function MyLists() {
+    const {t,i18n}=useTranslation();
     return (
         <Box
             sx={{
@@ -17,13 +19,13 @@ function MyLists() {
         >
             <Box>
                 <Typography variant="h6" sx={{ fontWeight: "bold",fontFamily:"Inter,san-serif" }}>
-                    Organize and access your courses faster!
+                    {t('Learn.title7')}
                 </Typography>
                 <Typography variant="body1">
                     <Link href="#" sx={{ color: "#6a1b9a", fontWeight: "bold", textDecoration: "none",fontFamily:"Inter,san-serif" }}>
-                        Go to the All Courses tab
+                    {t('Learn.title8')}
                     </Link>{" "}
-                    to create a list.
+                    {t('Learn.title9')}
                 </Typography>
             </Box>
         </Box>
