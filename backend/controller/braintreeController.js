@@ -1,15 +1,16 @@
 import { gateway } from "../utils1/braintreeGateway.js";
 import Payment from "../model/Payment.js"; 
 import User from "../model/UserModel.js";
-
+import { successResponse, errorResponse } from "../response.js";
+import i18n from '../i18n.js';
 
 export const generateToken = async (req, res) => {
   try {
     const { clientToken } = await gateway.clientToken.generate({});
     res.json({ clientToken });
   } catch (err) {
-    console.error("Braintree token error:", err);
-    res.status(500).json({ error: "Failed to generate client token" });
+  //  console.error("Braintree token error:", err);
+    res.status(500).json({ error: res.__('generateToken.error') });
   }
 };
 

@@ -1,6 +1,7 @@
 import Course from '../model/Course.js';
-import { errorResponse } from '../response.js';
 import User from '../model/UserModel.js';
+import { successResponse, errorResponse } from "../response.js";
+import i18n from '../i18n.js';
 
 export const addCourse = async (req, res) => {
   try {
@@ -21,7 +22,7 @@ export const addCourse = async (req, res) => {
     res.status(201).json(savedCourse);  
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: 'Failed to create course' });
+    res.status(500).json({ error: res.__('addCourse.error') });
   }
 };
 
@@ -29,9 +30,9 @@ export const addCourse = async (req, res) => {
 export const deleteCourse = async (req, res) => {
   try {
     await Course.findByIdAndDelete(req.params.id);
-    res.status(200).json({ message: 'Course deleted' });
+    res.status(200).json({ message: res.__('deleteCourse.success') });
   } catch (error) {
-    res.status(500).json({ error: 'Failed to delete course' });
+    res.status(500).json({ error: res.__('deleteCourse.error') });
   }
 };
 
@@ -40,28 +41,19 @@ export const getCourses = async (req, res) => {
     const courses = await Course.find().populate('category');
     res.status(200).json(courses);
   } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch courses' });
+    res.status(500).json({ error: res.__(getCourses.error)});
   }
 };
-
-// export const getCourses = async (req, res) => {
-//   try {
-//     const courses = await Course.find(); // no populate
-//     res.status(200).json(courses);
-//   } catch (error) {
-//     res.status(500).json({ error: 'Failed to fetch courses' });
-//   }
-// };
 
 export const getCourse = async (req, res) => {
   try {
     const course = await Course.findById(req.params.courseId);
     if (!course) {
-      return res.status(404).json({ error: 'Course not found' });
+      return res.status(404).json({ error: res.__(getCourse.error1) });
     }
     res.status(200).json(course);
   } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch course' });
+    res.status(500).json({ error: res.__(getCourse.error2) });
   }
 };
 
@@ -119,16 +111,16 @@ export const updateCourse = async (req, res) => {
     );
 
     if (!updatedCourse) {
-      return res.status(404).json({ error: "Course not found" });
+      return res.status(404).json({ error: res.__('updatedCourse.error1')});
     }
 
     res.status(200).json({
-      message: "Course updated successfully",
+      message: res.__('updatedCourse.success'),
       course: updatedCourse
     });
   } catch (error) {
-    console.error("Update error:", error);
-    res.status(400).json({ error: "Error updating course" });
+    //console.error("Update error:", error);
+    res.status(400).json({ error: res.__('updatedCourse.error2') });
   }
 };
 
@@ -139,8 +131,8 @@ export const getCoursesByCategory = async (req, res) => {
     const courses = await Course.find({ category: categoryName });
     res.status(200).json(courses);
   } catch (error) {
-    console.error("Error fetching category courses:", error);
-    res.status(500).json({ error: 'Failed to fetch category courses' });
+    //console.error("Error fetching category courses:", error);
+    res.status(500).json({ error: res.__('getCoursesByCategory.error') });
   }
 };
 
@@ -150,7 +142,7 @@ export const addToCart = async (req, res) => {
    // console.log("User before saving cart:", req.user);
 
     if (!req.user) {
-      return res.status(404).json({ errors: "User not found" });
+      return res.status(404).json({ errors: res.__('addToCart.error1') });
     }
 
     if (!req.user.cart.includes(courseId)) {
@@ -158,9 +150,9 @@ export const addToCart = async (req, res) => {
       await req.user.save();
     }
 
-    res.json({ message: "Course added", cart: req.user.cart });
+    res.json({ message: res.__('addToCart.success'), cart: req.user.cart });
   } catch (error) {
-    res.status(500).json({ errors: "Error adding course: " + error.message });
+    res.status(500).json({ errors: res.__('addToCart.error2') + error.message });
   }
 };
 
@@ -170,7 +162,7 @@ export const removeFromCart = async (req, res) => {
     const user = await User.findById(req.user._id);
 
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: res.__('removeFromCart.error1')});
     }
 
     const courseId = req.params.courseId;
@@ -179,10 +171,10 @@ export const removeFromCart = async (req, res) => {
     user.cart = user.cart.filter(id => id && id.toString() !== courseId);
     await user.save();
 
-    res.json({ message: 'Course removed from cart', cart: user.cart });
+    res.json({ message: res.__('removeFromCart.success'), cart: user.cart });
   } catch (err) {
-    console.error("Error removing from cart:", err);
-    res.status(500).json({ message: "Something went wrong" });
+ //   console.error("Error removing from cart:", err);
+    res.status(500).json({ message: res.__('removeFromCart.error2')});
   }
 };
 
@@ -198,7 +190,7 @@ export const searchCourses = async (req, res) => {
     const { query } = req.query;
 
     if (!query) {
-      return res.status(400).json({ error: "Search query is missing" });
+      return res.status(400).json({ error: res.__('searchCourses.error1') });
     }
 
     const results = await Course.find({
@@ -212,7 +204,7 @@ export const searchCourses = async (req, res) => {
 
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Failed to search courses" });
+    res.status(500).json({ error: res.__('searchCourses.error2') });
   }
 };
 
@@ -224,6 +216,6 @@ export const getmultiple= async (req, res) =>{
     res.json({ courses });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Failed to fetch course details" });
+    res.status(500).json({ error: res.__('getmultiple.error') });
   }
 };

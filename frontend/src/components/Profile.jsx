@@ -223,7 +223,7 @@ const Profile = () => {
                 mt: 2,
               }}
             >
-              {["Profile", "Photo", "Account Security", "Subscriptions"].map(
+              {[t('UserProfile.title1'), t('UserProfile.title2'), t('UserProfile.title3'), t('UserProfile.title4')].map(
                 (label, idx) => (
                   <Tab
                     key={label}

@@ -1,7 +1,7 @@
 import Profile from "../model/ProfileModel.js";
-import { errorResponse } from "../response.js";
 import mongoose from 'mongoose';
-
+import { successResponse, errorResponse } from "../response.js";
+import i18n from '../i18n.js';
 
 export const createProfile = async (req, res) => {
   try {
@@ -16,15 +16,15 @@ export const createProfile = async (req, res) => {
     });
 
     const newProfile = await profile.save();
-    console.log("New Profile Created: ", newProfile);
+ //   console.log("New Profile Created: ", newProfile);
     
     res.status(201).json({
-      message: 'profileCreated',
+      message: res.__('createProfile.success'),
       profile: newProfile
     });
   } catch (error) {
     console.log(error);
-    errorResponse(res, 400, "Error occurring in profile creation");
+    errorResponse(res, 400, res.__('createProfile.error'));
   }
 };
 
@@ -46,16 +46,16 @@ export const updateProfile = async (req, res) => {
     );
 
     if (!updatedProfile) {
-      return errorResponse(res, 404, "Profile not found");
+      return errorResponse(res, 404, res.__('updateProfile.error1'));
     }
 
     res.json({
-      message: 'profileUpdated',
+      message: res.__('updateProfile.success'),
       profile: updatedProfile
     });
   } catch (error) {
     console.log(error);
-    errorResponse(res, 400, "Error occurring in profile updating");
+    errorResponse(res, 400, res.__('updateProfile.error2'));
   }
 };
 
@@ -65,13 +65,13 @@ export const getProfile = async (req, res) => {
     const profile = await Profile.findOne({ user: userId });
 
     if (!profile) {
-      return res.status(404).json({ message: "Profile not found" });
+      return res.status(404).json({ message: res.__('getProfile.error1')});
     }
 
     res.json({ profile });
   } catch (error) {
     console.log(error);
-    errorResponse(res, 500, "Error fetching profile");
+    errorResponse(res, 500, res.__('getProfile.error2'));
   }
 };
 
@@ -80,11 +80,11 @@ export const uploadImageProfile = async (req, res) => {
     const id = req.params.id;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ error: "Invalid profile ID" });
+      return res.status(400).json({ error: res.__('uploadImageProfile.error1') });
     }
 
     if (!req.file) {
-      return res.status(400).json({ error: "No file uploaded" });
+      return res.status(400).json({ error: res.__('uploadImageProfile.error2') });
     }
 
     const imageBase64 = req.file.buffer.toString("base64");
@@ -97,12 +97,12 @@ export const uploadImageProfile = async (req, res) => {
     );
 
     if (!updatedProfile) {
-      return res.status(404).json({ error: "Profile not found" });
+      return res.status(404).json({ error: res.__('uploadImageProfile.error3') });
     }
 
-    res.status(200).json({ message: "Image updated", profile: updatedProfile });
+    res.status(200).json({ message: res.__('uploadImageProfile.success'), profile: updatedProfile });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Error uploading image" });
+    res.status(500).json({ error: res.__('uploadImageProfile.error4') });
   }
 };

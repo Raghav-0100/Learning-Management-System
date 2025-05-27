@@ -6,10 +6,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 i18n.configure({
-  locales: ['en', 'es'],
+  locales: ['en','es'],
   directory: path.join(__dirname, 'locales'),
   defaultLocale: 'en',
-  objectNotation: true
+  objectNotation: true,          
+  autoReload: true,
+  updateFiles: false,
 });
 
 export default i18n;
+

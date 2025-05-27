@@ -5,7 +5,7 @@
     "Password": "Password",
     "Change Language": "Change Language",
     "English": "English",
-    "Spanish": "Spanish",
+    "Spanish": "Español",
     "Already have an account?": "Already have an account?",
     "Login": "Login",
     "User registered successfully": "User registered successfully",
@@ -390,6 +390,48 @@
         "title7":"Add Lecture",
          "title8":"Add Section",
         "title9":"Save Content"
-      }
+      },
+      "CourseSection":{
+		    "Development":"Development",
+        "Design":"Design",
+        "Writing":"Writing",
+        "Marketing":"Marketing",
+        "VideoAnimation":"VideoAnimation",
+        "MusicAudio":"MusicAudio",
+        "Business":"Business",
+        "AIServices":"AI Services",
+        "Lifestyle":"Lifestyle",
+        "TechSupport":"Tech Support"
+	},
+  "UserProfile":{
+    "title1":"Profile",
+    "title2":"Photo",
+    "title3":"Account Security",
+    "title4":"Subscriptions"
+  },
+  
+  "Course":{
+    "title1":"Created by",
+    "Last updated":"Last updated",
+    "English":"English",
+    "What youll learn":"What you'll learn",
+    "Coding Exercises":"Coding Exercises",
+    "This course includes our updated":"This course includes our updated",
+    "coding exercises so you can":"coding exercises so you can",
+    "practice your skills as you learn.":"practice your skills as you learn.",
+    "Course content":"Course content",
+    "See a demo":"See a demo",
+    "lectures":"lectures",
+    "Go to course":"Go to course",
+    "Buy Now":"Buy Now",
+    "This course includes:":"This course includes:",
+    "Share":"Share",
+    "Gift this course":"Gift this course",
+    "Apply Coupon":"Apply Coupon",
+    "Training 5 or more people?":"Training 5 or more people?",
+    "Get your team access to 27,000+ top Udemy courses anytime, anywhere.":"Get your team access to 27,000+ top Udemy courses anytime, anywhere.",
+    "Try Udemy Business":"Try Udemy Business",
+    "30-Day Money-Back Guarantee":"30-Day Money-Back Guarantee"
+  }
     
 }

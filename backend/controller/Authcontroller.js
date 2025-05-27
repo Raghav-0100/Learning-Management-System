@@ -117,7 +117,7 @@ export const logout = (req, res, next) => {
     });
   } catch (error) {
     console.log(error);
-    return errorResponse(res, 500, "Error logging out user");
+    return errorResponse(res, 500,res.__('logout.error'));
   }
 };
 
@@ -127,20 +127,20 @@ export const changePassword = async (req, res) => {
     const { currentPassword, newPassword } = req.body;
 
     const user = await User.findOne({ email: req.user.email }).select("+password");
-    if (!user) return errorResponse(res, 404, "User not found");
+    if (!user) return errorResponse(res, 404, res.__('changePassword.error1'));
 
     const isMatch = await bcrypt.compare(currentPassword, user.password);
-    if (!isMatch) return errorResponse(res, 401, "Current password is incorrect");
+    if (!isMatch) return errorResponse(res, 401,  res.__('changePassword.error2'));
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
     user.password = hashedPassword;
 
     await user.save();
 
-    res.status(200).json({ message: "Password updated successfully" });
+    res.status(200).json({message:res.__('changePassword.success')});
   } catch (error) {
     console.log(error);
-    errorResponse(res, 500, "Error changing password");
+    errorResponse(res, 500,  res.__('changePassword.error'));
   }
 };
 
@@ -163,7 +163,7 @@ export const updateCourseProgress = async (req, res) => {
   }
 
   await user.save();
-  res.json({ message: 'Progress saved' });
+  res.json({ message: res.__('updateCourseProgress.success') });
 };
 
 export const getUsers = async (req, res) => {
@@ -173,20 +173,20 @@ export const getUsers = async (req, res) => {
     const profile = await User.findById(userId).populate("cart"); 
 
     if (!profile) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: res.__('getUsers.error1')});
     }
 
     res.json({ user: profile });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Error fetching profile" });
+    res.status(500).json({ error:  res.__('getUsers.error2') });
   }
 };
 
 export const clearCart = async (req, res) => {
   try {
     if (!req.user || !req.user._id) {
-      return res.status(401).json({ error: "Unauthorized – user not found" });
+      return res.status(401).json({ error: res.__('clearCart.error1') });
     }
 
     const user = await User.findByIdAndUpdate(
@@ -196,17 +196,17 @@ export const clearCart = async (req, res) => {
     );
 
     if (!user) {
-      return res.status(404).json({ error: "User not found" });
+      return res.status(404).json({ error: res.__('clearCart.error2')  });
     }
 
     return res.status(200).json({
       success: true,
-      message: "Cart cleared",
+      message: res.__('clearCart.success') ,
       cart: user.cart,
     });
   } catch (error) {
-    console.error("Error Clearing Cart:", error);
-    return res.status(500).json({ error: "Error clearing cart" });
+  //  console.error("Error Clearing Cart:", error);
+    return res.status(500).json({ error: res.__('clearCart.error3')  });
   }
 };
 
@@ -216,11 +216,11 @@ export const getOwnedCourses = async (req, res) => {
     const user = await User.findById(req.user._id)
       .populate("ownedCourses");
     if (!user) {
-      return res.status(404).json({ error: "User not found" });
+      return res.status(404).json({ error: res.__('getOwnedCourses.error1') });
     }
     res.json({ ownedCourses: user.ownedCourses });
   } catch (err) {
-    console.error("Error fetching owned courses:", err);
-    res.status(500).json({ error: "Failed to fetch owned courses" });
+   // console.error("Error fetching owned courses:", err);
+    res.status(500).json({ error: res.__('getOwnedCourses.error2') });
   }
 };

@@ -7,5 +7,105 @@
         "success": "User register succesfully",
 		"error": "error registering user",
         "same":"User is already registered "
+	},
+	"logout":{
+		"error":"Error logging out user"
+	},
+	"changePassword":{
+		"error1":"User not found",
+		"error2":"Current password is incorrect",
+		"success": "Password updated successfully",
+		"error": "Error changing password"
+	},
+	"updateCourseProgress":{
+		"success":"Progress saved"
+	},
+	"getUsers":{
+		"error1":"User not found",
+		"error2":"Error fetching profile"
+	},
+	"clearCart":{
+       "error1":"Unauthorized user not found",
+	   "error2":"User not found",
+	   "success":"Cart cleared",
+	   "error3":"Error clearing cart"
+	},
+	"getOwnedCourses":{
+		"error1":"User not found",
+		"error2":"Failed to fetch owned courses"
+	},
+	"generateToken":{
+   "error":"Failed to generate client token"
+	},
+	"addCourseContent":{
+		"error":"Failed to add course content"
+	},
+	"getCourseContent":{
+		"error1":"Course content not found", 
+		"error2":"Failed to fetch course content"
+	},
+	"updateCourseContent":{
+		"error1":"Course content not found" ,
+		"success":"Course content updated successfully",
+		"error2":"Failed to update course content"
+	},
+	"createProfile":{
+		"success":"profileCreated",
+		"error":"Error occurring in profile creation"
+	},
+	"updateProfile":{
+	   "error1":"Profile not found",
+	   "success":"profileUpdated",
+	   "error2":"Error occurring in profile updating"
+	},
+	"getProfile":{
+       "error1":"Profile not found",
+	   "error2":"Error fetching profile"
+	},
+	"uploadImageProfile":{
+		 "error1":"Invalid profile ID",
+		 "error2":"No file uploaded",
+		 "error3":"Profile not found",
+		 "success":"Image updated",
+		 "error4":"Error uploading image"
+	},
+	 "addCourse":{
+		"error":"Failed to create course"
+	 },
+	 "deleteCourse":{
+		"success":"Course deleted",
+		"error":"Failed to delete course"
+	 },
+	 "getCourses":{
+		"error":"Failed to fetch courses"
+	 },
+	 "getCourse":{
+		"error1":"Course not found",
+		"error2":"Failed to fetch course"
+	 },
+	 "updatedCourse":{
+	    "error1":"Course not found" ,
+		 "success":"Course updated successfully",
+		 "error2":"Error updating course" 
+	},
+	"getCoursesByCategory":{
+		"error":"Failed to fetch category courses"
+	},
+	"addToCart":{
+		"error1":"User not found",
+		"success":"Course added",
+		 "error2":"Error adding course: "
+	},
+	"removeFromCart":{
+		"error1":"User not found",
+		"success":"Course removed from cart",
+		"error2":"Something went wrong"
+	},
+	"searchCourses":{
+		"error1":"Search query is missing", 
+		"error2":"Failed to search courses" 
+	},
+	"getmultiple":{
+		"error":"Failed to fetch course details"
 	}
 }

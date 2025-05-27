@@ -4,7 +4,7 @@
     "Email": "Correo electrónico",
     "Password": "Contraseña",
     "Change Language": "Cambiar idioma",
-    "English": "Inglés",
+    "English": "English",
     "Spanish": "Español",
     "Already have an account?": "¿Ya tienes una cuenta?",
     "Login": "Iniciar sesión",
@@ -381,5 +381,48 @@
   "title7": "Agregar clase",
   "title8": "Agregar sección",
   "title9": "Guardar contenido"
+},
+"CourseSection":{
+		"Development":"Desarrollo",
+        "Design":"Diseño",
+        "Writing":"Escritura",
+        "Marketing":"Marketing",
+        "VideoAnimation":"Animación de Video",
+        "MusicAudio":"Música y Audio",
+        "Business":"Negocios",
+        "AIServices":"Servicios de IA",
+        "Lifestyle":"Estilo de Vida",
+        "TechSupport":"Soporte Técnico"
+	},
+  "UserProfile": {
+  "title1": "Perfil",
+  "title2": "Foto",
+  "title3": "Seguridad de la cuenta",
+  "title4": "Suscripciones"
+},
+"Course": {
+  "title1": "Creado por",
+  "Last updated": "Última actualización",
+  "English": "Inglés",
+  "What youll learn": "Lo que aprenderás",
+  "Coding Exercises": "Ejercicios de codificación",
+  "This course includes our updated": "Este curso incluye nuestras actualizaciones de",
+  "coding exercises so you can": "ejercicios de codificación para que puedas",
+  "practice your skills as you learn.": "practicar tus habilidades mientras aprendes.",
+  "Course content": "Contenido del curso",
+  "See a demo": "Ver una demostración",
+  "lectures": "clases",
+  "Go to course": "Ir al curso",
+  "Buy Now": "Comprar ahora",
+  "This course includes:": "Este curso incluye:",
+  "Share": "Compartir",
+  "Gift this course": "Regala este curso",
+  "Apply Coupon": "Aplicar cupón",
+  "Training 5 or more people?": "¿Formando a 5 o más personas?",
+  "Get your team access to 27,000+ top Udemy courses anytime, anywhere.": "Brinda a tu equipo acceso a más de 27,000 cursos destacados de Udemy en cualquier momento y lugar.",
+  "Try Udemy Business": "Prueba Udemy Business",
+  "30-Day Money-Back Guarantee":"30-Day Money-Back Guarantee"
 }
+
+
 }

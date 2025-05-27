@@ -17,17 +17,14 @@ import GoogleIcon from '@mui/icons-material/Google';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import AppleIcon from '@mui/icons-material/Apple';
 import { useTranslation } from 'react-i18next';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
-  
+
 function Login() {
   const { t, i18n } = useTranslation();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   const [showSuccess, setShowSuccess] = useState(false);
-  const [checked, setChecked] = useState(false);
+  ///const [checked, setChecked] = useState(false);
 
   const navigateTo = useNavigate();
 
@@ -78,12 +75,12 @@ function Login() {
         }
       );
   
-      console.log("Login response data:", data);
-      console.log("JWT Token received:", data.token);
+      // console.log("Login response data:", data);
+      // console.log("JWT Token received:", data.token);
   
       if (data.token) {
         localStorage.setItem('token', data.token);
-        console.log("Token stored in localStorage:", localStorage.getItem("token"));
+      //  console.log("Token stored in localStorage:", localStorage.getItem("token"));
       } else {
         console.warn("Token was not received in response.");
       }
@@ -113,12 +110,6 @@ function Login() {
   };
 
 
-  const handleLanguageChange = (event) => {
-    const newLanguage = event.target.checked ? 'es' : 'en';
-    i18n.changeLanguage(newLanguage);
-    localStorage.setItem('language',newLanguage);
-    setChecked(event.target.checked);
-  };
 
   return (
     <div style={{ fontFamily: 'Inter, sans-serif' }}>
@@ -197,12 +188,7 @@ function Login() {
          {t('Login')}
           </Button>
 
-          <FormGroup>
-              <FormControlLabel
-                control={<Checkbox checked={checked} onChange={handleLanguageChange} />}
-                label={checked ? t('English') : t('Spanish')}
-              />
-            </FormGroup>
+  
           <Divider
             sx={{
               mt: 3,

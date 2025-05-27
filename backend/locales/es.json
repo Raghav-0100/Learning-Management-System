@@ -7,5 +7,105 @@
           "success": "Usuario registrado con éxito",
           "error":   "Error al registrar al usuario",
           "same":    "Usuario ya está registrado"
-        }      
+        },
+          "logout": {
+            "error": "Error al cerrar sesión del usuario"
+          },
+          "changePassword": {
+            "error1": "Usuario no encontrado",
+            "error2": "La contraseña actual es incorrecta",
+            "success": "Contraseña actualizada con éxito",
+            "error": "Error al cambiar la contraseña"
+          },
+          "updateCourseProgress": {
+            "success": "Progreso guardado"
+          },
+          "getUsers": {
+            "error1": "Usuario no encontrado",
+            "error2": "Error al obtener perfil"
+          },
+          "clearCart": {
+            "error1": "Usuario no autorizado",
+            "error2": "Usuario no encontrado",
+            "success": "Carrito vaciado",
+            "error3": "Error al vaciar el carrito"
+          },
+          "getOwnedCourses": {
+            "error1": "Usuario no encontrado",
+            "error2": "Error al obtener cursos adquiridos"
+          },
+          "generateToken": {
+            "error": "Error al generar token de cliente"
+          },
+          "addCourseContent": {
+            "error": "Error al agregar contenido del curso"
+          },
+          "getCourseContent": {
+            "error1": "Contenido del curso no encontrado",
+            "error2": "Error al obtener contenido del curso"
+          },
+          "updateCourseContent": {
+            "error1": "Contenido del curso no encontrado",
+            "success": "Contenido del curso actualizado con éxito",
+            "error2": "Error al actualizar contenido del curso"
+          },
+          "createProfile": {
+            "success": "Perfil creado",
+            "error": "Error al crear perfil"
+          },
+          "updateProfile": {
+            "error1": "Perfil no encontrado",
+            "success": "Perfil actualizado",
+            "error2": "Error al actualizar el perfil"
+          },
+          "getProfile": {
+            "error1": "Perfil no encontrado",
+            "error2": "Error al obtener perfil"
+          },
+          "uploadImageProfile": {
+            "error1": "ID de perfil inválido",
+            "error2": "No se subió ningún archivo",
+            "error3": "Perfil no encontrado",
+            "success": "Imagen actualizada",
+            "error4": "Error al subir la imagen"
+          },
+          "addCourse": {
+            "error": "Error al crear el curso"
+          },
+          "deleteCourse": {
+            "success": "Curso eliminado",
+            "error": "Error al eliminar el curso"
+          },
+          "getCourses": {
+            "error": "Error al obtener cursos"
+          },
+          "getCourse": {
+            "error1": "Curso no encontrado",
+            "error2": "Error al obtener curso"
+          },
+          "updateCourse": {
+            "error1": "Curso no encontrado",
+            "success": "Curso actualizado con éxito",
+            "error2": "Error al actualizar el curso"
+          },
+          "getCoursesByCategory": {
+            "error": "Error al obtener cursos por categoría"
+          },
+          "addToCart": {
+            "error1": "Usuario no encontrado",
+            "success": "Curso agregado",
+            "error2": "Error al agregar el curso: "
+          },
+          "removeFromCart": {
+            "error1": "Usuario no encontrado",
+            "success": "Curso eliminado del carrito",
+            "error2": "Algo salió mal"
+          },
+          "searchCourses": {
+            "error1": "Falta la consulta de búsqueda",
+            "error2": "Error al buscar cursos"
+          },
+          "getmultiple": {
+            "error": "Error al obtener detalles del curso"
+          }              
 }

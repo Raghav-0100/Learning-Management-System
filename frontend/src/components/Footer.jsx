@@ -2,11 +2,24 @@ import React,{useState} from 'react'
 import { Link } from 'react-router-dom'
 import './Footer.css'
 import { useTranslation } from 'react-i18next';
-
+import FormGroup from '@mui/material/FormGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
+import LanguageIcon from '@mui/icons-material/Language';
+  
 
 export default function Footer() {
 
   const { t, i18n } = useTranslation();
+  const [checked, setChecked] = useState(false);
+
+   const handleLanguageChange = (event) => {
+        const newLanguage = event.target.checked ? 'es' : 'en';
+        i18n.changeLanguage(newLanguage);
+        localStorage.setItem('language',newLanguage);
+        setChecked(event.target.checked);
+      };
+
     return (
         <footer className='footer' id='_footer'>
             <div className='topFooter'>
@@ -31,13 +44,19 @@ export default function Footer() {
                     <Link className='Links' to="/">{t('Site map')}</Link>
                     <Link className='Links' to="/">{t('Accessibility statement')}</Link>
                 </div>
-                <div className='button'>
-                    <button className='Globe_Button'>
-                        <span className="material-symbols-outlined">language</span>
-                        <span> English</span>
-                    </button>
+   
+                <FormGroup>
+                    {/* < LanguageIcon /> */}
+              <FormControlLabel
+              sx={{color:'white'}}
+                control={<Checkbox sx={{color:'white'}} checked={checked} onChange={handleLanguageChange} />}
+                label={checked ? t('English') : t('Spanish')}
+              />
+            </FormGroup>
+                        
                 </div>
-            </div>
+
+    
 
             <Link className='bottomFooter' to="#">
                 <img src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy-inverted.svg" alt="udemy logo"/>

@@ -130,8 +130,8 @@ const CourseSection = () => {
         allowScrollButtonsMobile
       >
         {categories.map(cat => (
-          <Tab key={cat} label={cat} value={cat} sx={{ textTransform: "none" }} />
-        ))}
+          <Tab key={cat} label= {t(`CourseSection.${cat}`)} value={cat} sx={{ textTransform: "none" }} />
+       ))}
       </Tabs>
 
       <Paper sx={{ p: 4, mb: 4, border: "1px solid #d1d7dc" }}>

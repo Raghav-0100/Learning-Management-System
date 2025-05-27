@@ -18,6 +18,7 @@ import NewReleasesOutlinedIcon from '@mui/icons-material/NewReleasesOutlined';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import OndemandVideoIcon from '@mui/icons-material/OndemandVideo';
+import { useTranslation } from 'react-i18next';
 
 const CoursePage = () => {
   const { courseId } = useParams(); 
@@ -29,7 +30,7 @@ const CoursePage = () => {
     const [sections, setSections] = useState([]);
     const [checkedLectures, setCheckedLectures] = useState({});
     const [selectedTab, setSelectedTab] = useState(0);
-  
+   const {t,i18n}=useTranslation();
 
   const token = localStorage.getItem("token");
    
@@ -168,23 +169,23 @@ const CoursePage = () => {
         </Typography>
 
         <Typography variant="body2" sx={{ mt: 1 }}>
-          Created by {course.instructor}
+          {t('Course.title1')} {course.instructor}
         </Typography>
 </Box>
             <Box sx={{ display: 'flex', alignItems: 'center',mb:2 }}>
             <NewReleasesOutlinedIcon sx={{ml:5,fontSize:'medium'}}/>
-            <Typography variant="body2" sx={{ml:1,fontSize:'medium'}}>Last updated 05/2025</Typography>
+            <Typography variant="body2" sx={{ml:1,fontSize:'medium'}}>{t('Course.Last updated')} 05/2025</Typography>
               <StarIcon sx={{ color: '#facc15',ml:2,fontSize:'medium' }} />
               <Typography variant="body2" sx={{ml:1}}>{course.rating || 0}</Typography>
               <PeopleIcon sx={{ml:3,fontSize:'medium'}}/>
               <Typography variant="body2" sx={{ml:1,fontSize:'medium'}}>{5575}</Typography>
               <LanguageIcon  sx={{ml:2,fontSize:'medium'}}/>
-              <Typography variant="body2" sx={{ml:1,fontSize:'medium'}}>English</Typography>
+              <Typography variant="body2" sx={{ml:1,fontSize:'medium'}}>{t('Course.English')}</Typography>
             </Box>
 
             <Paper variant="outlined" sx={{ mt: 4, p: 3 ,ml:5}}>
               <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>
-                What you'll learn
+                {t('Course.What youll learn')}
               </Typography>
               <Grid container spacing={1}>
                 {course.whatYouWillLearn.map((item, i) => (
@@ -200,11 +201,11 @@ const CoursePage = () => {
 
  <Grid container spacing={4} >
     <Grid item xs={12} sm={6} md={4}>
-            <Typography variant="h5" sx={{mt:5,fontWeight:'bold',ml:6}}>Coding Exercises</Typography>
-            <Typography  sx={{ml:7,fontSize:'0.8rem',mt:2}} color='text.secondary'>This course includes our updated </Typography>
-            <Typography sx={{ml:7,fontSize:'0.8rem'}} color='text.secondary'>coding exercises so you can </Typography> 
-            <Typography sx={{ml:7,fontSize:'0.8rem'}} color='text.secondary'>  practice your skills as you learn.</Typography>
-            <Button sx={{color:'#6d28d2',textTransform:'none',ml:6,mt:2,fontSize:'0.8rem'}}>See a demo</Button>
+            <Typography variant="h5" sx={{mt:5,fontWeight:'bold',ml:6}}>{t('Course.Coding Exercises')}</Typography>
+            <Typography  sx={{ml:7,fontSize:'0.8rem',mt:2}} color='text.secondary'>{t('Course.This course includes our updated')}</Typography>
+            <Typography sx={{ml:7,fontSize:'0.8rem'}} color='text.secondary'>{t('Course.coding exercises so you can')}</Typography> 
+            <Typography sx={{ml:7,fontSize:'0.8rem'}} color='text.secondary'>{t('Course.practice your skills as you learn.')}</Typography>
+            <Button sx={{color:'#6d28d2',textTransform:'none',ml:6,mt:2,fontSize:'0.8rem'}}>{t('Course.See a demo')}</Button>
             </Grid>
                     <Grid item xs={12} sm={6} md={4}>
             <Typography sx={{mt:5,ml:15}}>
@@ -212,7 +213,7 @@ const CoursePage = () => {
             </Typography>
               </Grid>
           </Grid>
-      <Typography variant="h5" sx={{mt:5,fontWeight:'bold',ml:6}}>Course content</Typography>
+      <Typography variant="h5" sx={{mt:5,fontWeight:'bold',ml:6}}>{t('Course.Course content')}</Typography>
 
       <Box
       sx={{
@@ -221,22 +222,6 @@ const CoursePage = () => {
         mt:4,
         mb:6
       }}
-          // variant="permanent"
-          // anchor="left"
-          // position="fixed"
-          // sx={{
-          //   width: 360,
-          //   flexShrink: 0,
-          //   '& .MuiDrawer-paper': {
-          //     width: 360,
-          //     bgcolor: '#f8fafc',
-          //     top: '77px',
-          //     height: 'calc(100vh - 64px)',
-          //     overflowY: 'auto',
-          //     p: 2,
-          //     ml:6,
-          //   },
-          // }}
         >
     
           <Divider />
@@ -252,7 +237,7 @@ const CoursePage = () => {
                   </Grid>
                   <Grid>
                   <Typography variant="caption" color="text.secondary" >
-                    {section.lectures.length} lectures | {section.duration}
+                    {section.lectures.length} {t('Course.lectures')} | {section.duration}
                   </Typography>
                   </Grid>
                   {/* <Divider  sx={{mt:1, width:'100%'}}/> */}
@@ -305,7 +290,6 @@ const CoursePage = () => {
             </Accordion>
           ))}
         </Box>
-
     </Grid>
 
           {/* RIGHT SIDE */}
@@ -327,7 +311,7 @@ const CoursePage = () => {
                     sx={{ backgroundColor: '#6d28d2', textTransform: 'none',fontWeight:'bold'}}
                     onClick={handleGoToCourse}
                   >
-                    Go to course
+                    {t('Course.Go to course')}
                   </Button>):(
                       <Button
                       fullWidth
@@ -335,14 +319,14 @@ const CoursePage = () => {
                       sx={{backgroundColor: '#6d28d2', color:'white',textTransform: 'none',fontWeight:'bold' }}
                       onClick={handleAddToCart}
                     >
-                       Buy Now
+                       {t('Course.Buy Now')}
                       </Button>
                   )
                   }
-       <Typography textAlign={'center'} sx={{ fontSize: '0.7rem',mt:1}} color="text.secondary">30-Day Money-Back Guarantee </Typography>
+       <Typography textAlign={'center'} sx={{ fontSize: '0.7rem',mt:1}} color="text.secondary">{t('Course.30-Day Money-Back Guarantee')}</Typography>
                   <Divider sx={{ my: 2 }} />
 
-                  <Typography variant="subtitle2" sx={{ mb: 1 }}>This course includes:</Typography>
+                  <Typography variant="subtitle2" sx={{ mb: 1 }}>{t('This course includes:')}</Typography>
                   <List dense>
                     {course.courseIncludes.map((item, idx) => (
                       <ListItem key={idx} sx={{ py: 0 }}>
@@ -358,25 +342,25 @@ const CoursePage = () => {
 
                   <Stack direction="row" spacing={2}>
                     <Typography variant="body2" sx={{ textDecoration: 'underline', cursor: 'pointer' }}>
-                      Share
+                      {t('Course.Share')}
                     </Typography>
                     <Typography variant="body2" sx={{ textDecoration: 'underline', cursor: 'pointer' }}>
-                      Gift this course
+                       {t('Course.Gift this course')}
                     </Typography>
                     <Typography variant="body2" sx={{ textDecoration: 'underline', cursor: 'pointer' }}>
-                      Apply Coupon
+                       {t('Course.Apply Coupon')}
                     </Typography>
                   </Stack>
 
                   <Paper variant="outlined" sx={{ mt: 3, p: 2, textAlign: 'center' }}>
                     <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-                      Training 5 or more people?
+                       {t('Course.Training 5 or more people?')}
                     </Typography>
                     <Typography variant="caption">
-                      Get your team access to 27,000+ top Udemy courses anytime, anywhere.
+                      {t('Course.Get your team access to 27,000+ top Udemy courses anytime, anywhere.')}
                     </Typography>
                     <Button fullWidth variant="outlined" sx={{ mt: 1 }}>
-                      Try Udemy Business
+                       {t('Course.Try Udemy Business')}
                     </Button>
                   </Paper>
                 </CardContent>
